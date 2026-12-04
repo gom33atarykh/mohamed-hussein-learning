@@ -1,0 +1,3159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة الأستاذ محمد حسين التعليمية — بوابة الجغرافيا والتاريخ والرخصة المهنية، الدروس والاختبارات والحصص التفاعلية المباشرة." />
+  <meta property="og:title" content="منصة الأستاذ محمد حسين التعليمية" />
+  <meta property="og:description" content="بوابة الجغرافيا والتاريخ والرخصة المهنية — الدروس والاختبارات والحصص التفاعلية المباشرة" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
+  <title>منصة الأستاذ محمد حسين التعليمية | الجغرافيا والتاريخ والرخصة المهنية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a; --primary-light: #1e293b; --accent: #0d9488; --accent-hover: #0f766e;
+      --gold: #d97706; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --danger: #dc2626; --success: #16a34a; --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(15,23,42,.08), 0 8px 10px -6px rgba(15,23,42,.04);
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .hero { position: relative; background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f766e 100%); color: #fff; padding: 20px 20px 26px; overflow: hidden; border-bottom: 4px solid var(--gold); }
+    .hero::after { content: "🌍"; position: absolute; left: -20px; bottom: -35px; font-size: 180px; opacity: .07; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-with-qr { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-qr-card { background: #fff; padding: 5px; border-radius: 12px; border: 2px solid var(--gold); text-align: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: .2s; flex-shrink: 0; }
+    .hero-qr-card:hover { transform: scale(1.04); }
+    .hero-qr-card img { width: 68px; height: 68px; display: block; border-radius: 6px; }
+    .hero-qr-card span { display: block; color: #0f172a; font-size: .68rem; font-weight: 800; margin-top: 2px; line-height: 1.1; }
+    .brand h1 { margin: 0; font-size: 1.55rem; font-weight: 800; }
+    .brand p { margin: 4px 0 0; color: #cbd5e1; font-size: .9rem; }
+    .auth-box { position: relative; z-index: 10; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 10px; border: none; font-weight: 700; font-size: .9rem; cursor: pointer; transition: .2s; text-decoration: none; }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; } .btn-primary:hover { background: var(--accent-hover); }
+    .btn-gold { background: var(--gold); color: #fff; } .btn-gold:hover { background: #b45309; }
+    .btn-dark { background: var(--primary); color: #fff; } .btn-dark:hover { background: var(--primary-light); }
+    .btn-outline { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+    .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-sm { padding: 6px 11px; font-size: .82rem; border-radius: 8px; }
+    .nav-wrap { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .nav-tabs { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; }
+    .tab-btn { padding: 13px 18px; background: transparent; border: none; border-bottom: 3px solid transparent; font-weight: 700; font-size: .98rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-btn.live-tab { color: var(--gold); } .tab-btn.live-tab.active { color: #b45309; border-bottom-color: var(--gold); }
+    .container { max-width: 1240px; margin: 22px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 4px; font-size: .88rem; color: var(--primary-light); }
+    .input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: .95rem; background: #fff; }
+    .input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .res-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; transition: .2s; }
+    .res-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .78rem; font-weight: 700; background: #f0fdfa; color: var(--accent-hover); border: 1px solid #ccfbf1; }
+
+    /* شارة الطالب المتصل والطالب الذي خرج من النشاط أثناء البث */
+    .participant-badge-online { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .participant-badge-exited { background: #fee2e2; color: #b91c1c; border: 1.5px solid #dc2626; font-weight: 800; animation: pulseExit 1.5s infinite; }
+    @keyframes pulseExit {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+    }
+
+    /* تبويبات القوائم (1-9 للشعب + 10 للمجموعات التعلم التعاوني) */
+    .section-tabs-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .sec-tab-btn { padding: 8px 13px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 800; font-size: .86rem; cursor: pointer; color: var(--primary); transition: .15s; position: relative; }
+    .sec-tab-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .sec-tab-btn.groups-tab { border-color: var(--accent); color: var(--accent-hover); }
+    .sec-tab-btn.groups-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sec-tab-btn.is-enabled-roster { box-shadow: 0 0 0 2px #16a34a; }
+
+    .quick-sec-pill { padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; font-weight: 800; font-size: .82rem; cursor: pointer; transition: .15s; }
+    .quick-sec-pill:hover { background: rgba(255,255,255,.22); }
+    .quick-sec-pill.active { background: var(--gold); color: #fff; border-color: #fde68a; box-shadow: 0 2px 10px rgba(217,119,6,.5); }
+    .quick-sec-pill.coop-pill { border-color: #5eead4; background: rgba(13,148,136,.28); }
+    .quick-sec-pill.coop-pill.active { background: var(--accent); color: #fff; border-color: #99f6e4; box-shadow: 0 2px 10px rgba(13,148,136,.6); }
+
+    .subject-sub-bar { display: flex; gap: 10px; margin-bottom: 18px; background: #fff; padding: 10px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.03); flex-wrap: wrap; }
+    .sub-pill { flex: 1; min-width: 180px; padding: 12px 18px; border-radius: 10px; border: 2px solid transparent; background: #f8fafc; font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--muted); transition: .2s; text-align: center; }
+    .sub-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sub-pill.quiz-pill.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .gform-card { background: #fff; border: 1px solid #cbd5e1; border-top: 6px solid var(--gold); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.04); }
+    .gform-q-item { background: #f8fafc; border: 1px solid var(--border); border-right: 4px solid var(--accent); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+
+    .student-stage .q-title { font-size: 1.55rem !important; font-weight: 800; line-height: 1.5; color: #0f172a; }
+    .student-stage .q-body { font-size: 1.2rem !important; line-height: 1.7; color: #1e293b; }
+    .student-stage .option-item { font-size: 1.18rem !important; padding: 15px 18px !important; }
+    .student-stage select.input, .student-stage textarea.input { font-size: 1.12rem !important; padding: 12px !important; }
+
+    .slide-stage { background: #fff; border: 2px solid #cbd5e1; border-radius: 16px; padding: 22px; min-height: 430px; position: relative; box-shadow: 0 8px 30px rgba(0,0,0,.05); }
+    .slide-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .ppt-image-box { width: 100%; background: #f1f5f9; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin: 10px 0; min-height: 240px; }
+    .ppt-image-box img { width: 100%; max-height: 580px; object-fit: contain; display: block; }
+    .embed-frame { width: 100%; height: 580px; border: 1px solid var(--border); border-radius: 12px; background: #fff; display: block; }
+
+    /* وضع السبورة الذكية ملء الشاشة للمعلم */
+    .smartboard-fullscreen-active .ws-grid { grid-template-columns: 1fr !important; }
+    .smartboard-fullscreen-active .ws-sidebar-col { display: none !important; }
+    .smartboard-fullscreen-active .slide-stage { min-height: 76vh; font-size: 1.15rem; }
+    .smartboard-fullscreen-active .embed-frame { height: 74vh !important; }
+    .smartboard-fullscreen-active .ppt-image-box img { max-height: 74vh !important; }
+    .filter-pill-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .filter-pill { padding: 6px 13px; border-radius: 20px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-weight: 700; font-size: .84rem; cursor: pointer; transition: .15s; }
+    .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* إطار البوربوينت بدون أي شريط أزرار يحجز مساحة الشاشة */
+    .smartboard-ppt-wrap { position: relative; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; touch-action: pan-y; }
+
+    .option-item { display: flex; align-items: center; gap: 12px; padding: 11px 15px; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 9px; cursor: pointer; font-weight: 600; transition: .15s; background: #fff; }
+    .option-item:hover { border-color: var(--accent); background: #f0fdfa; }
+    .option-item.selected { border-color: var(--accent); background: #ccfbf1; }
+    .option-item.correct { border-color: var(--success); background: #dcfce7; }
+    .option-item.locked-opt { cursor: not-allowed; opacity: .82; }
+
+    /* استيكر ملون لإجابات الأسئلة النصية */
+    .colorful-sticker { position: relative; border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; border: 2px solid rgba(15,23,42,.12); box-shadow: 0 8px 18px rgba(15,23,42,.1); transition: .2s; }
+    .colorful-sticker:hover { transform: scale(1.015); }
+    .sticker-pin-icon { position: absolute; top: -10px; left: 14px; font-size: 1.35rem; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+    .sticker-author { font-weight: 800; font-size: .92rem; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sticker-body { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+
+    /* خريطة كبيرة وواضحة تدعم التحريك والتكبير وتثبيت الدبوس */
+    .map-hotspot-wrap { position: relative; display: block; width: 100%; max-width: 100%; margin: 10px auto; border: 3px solid var(--primary); border-radius: 14px; overflow: hidden; cursor: crosshair; background: #e2e8f0; box-shadow: 0 10px 25px rgba(15,23,42,.12); min-height: 360px; }
+    .map-pan-zoom-inner { position: relative; width: 100%; transform-origin: center center; transition: transform .06s ease-out; }
+    .map-hotspot-wrap img { width: 100%; height: auto; min-height: 340px; max-height: 76vh; object-fit: contain; display: block; margin: 0 auto; user-select: none; -webkit-user-drag: none; background: #fff; }
+    .map-hotspot-wrap iframe { width: 100%; height: 520px; border: 0; display: block; background: #e5e7eb; }
+    .map-click-overlay { position: absolute; inset: 0; z-index: 12; cursor: crosshair; background: transparent; }
+    .map-click-overlay.pan-mode { pointer-events: none; cursor: grab; }
+    .map-pin { position: absolute; z-index: 20; width: 42px; height: 42px; margin-left: -21px; margin-top: -42px; font-size: 38px; line-height: 1; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.75)); transition: left .08s ease, top .08s ease; }
+
+    .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; padding: 13px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; }
+    .match-scrambled-pill { background: #fff; border: 2px dashed #94a3b8; padding: 9px 14px; border-radius: 10px; font-weight: 700; color: var(--primary); }
+    .word-chip { display: inline-block; padding: 6px 14px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; border-radius: 20px; font-weight: 700; margin: 4px; font-size: 1.05rem; }
+    .scoreboard-card { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border-radius: 14px; padding: 15px; margin-bottom: 16px; border-top: 4px solid var(--gold); }
+    .score-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: .9rem; }
+    .slide-pill { padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; cursor: pointer; font-weight: 700; font-size: .82rem; }
+    .slide-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .share-bar { background: #f0fdfa; border: 1px solid #99f6e4; padding: 10px 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .qr-box { background: #fff; padding: 6px; border-radius: 10px; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .qr-modal { position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .qr-modal-inner { background: #fff; padding: 24px; border-radius: 20px; text-align: center; max-width: 390px; width: 100%; }
+
+    /* ريموت تحكم المعلم على الجوال للتنقل بين الأنشطة */
+    .mobile-remote-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff; padding: 10px 12px; z-index: 9500; border-top: 3px solid var(--gold); box-shadow: 0 -6px 24px rgba(0,0,0,.35); }
+    .mobile-remote-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; max-width: 640px; margin: 0 auto; }
+    .mobile-remote-row .btn { flex: 1; padding: 11px 10px; font-size: .92rem; }
+
+    .hidden { display: none !important; }
+    .toast { position: fixed; top: 20px; left: 20px; background: var(--primary); color: #fff; padding: 11px 18px; border-radius: 10px; font-weight: 700; z-index: 9999; box-shadow: 0 10px 25px rgba(0,0,0,.25); border-right: 4px solid var(--gold); }
+    @media (max-width: 860px) {
+      .ws-grid, .match-row { grid-template-columns: 1fr !important; }
+      .mobile-remote-bar.active-remote { display: block; }
+      body.has-mobile-remote { padding-bottom: 75px; }
+      .embed-frame { height: 380px; }
+      .map-hotspot-wrap iframe { height: 380px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-with-qr">
+      <div class="hero-qr-card" onclick="openPlatformQrModal()" title="اضغط لتكبير باركود دخول الطلاب للمنصة">
+        <img id="heroPlatformQrImg" src="" alt="باركود المنصة" />
+        <span>امسح للدخول</span>
+      </div>
+      <div class="brand">
+        <h1>منصة الأستاذ محمد حسين التعليمية</h1>
+        <p>بوابة الجغرافيا والتاريخ والرخصة المهنية — الدروس والاختبارات والحصص التفاعلية المباشرة</p>
+      </div>
+    </div>
+    <div class="auth-box" id="authBox">
+      <button type="button" class="btn btn-gold" id="btnLogin" onclick="loginWithGoogle()"><span>🔐 دخول المعلم</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="geography" onclick="switchTab('geography')">🌍 الجغرافيا</button>
+    <button class="tab-btn" data-tab="history" onclick="switchTab('history')">🏛️ التاريخ</button>
+    <button class="tab-btn" data-tab="license" onclick="switchTab('license')">🎓 الرخصة المهنية</button>
+    <button class="tab-btn live-tab" data-tab="lessons" onclick="switchTab('lessons')">⚡ حصص دراسية تفاعلية</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- 1. قسم المواد الدراسية -->
+  <section id="subjectSection">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 id="sectionTitle" style="margin:0; font-size:1.4rem;">🌍 بوابة الجغرافيا</h2>
+        <p style="margin:2px 0 0; color:var(--muted); font-size:.9rem;">تنقّل بين الدروس والملفات المرفوعة وتحميلها أو تبويب الاختبارات التفاعلية ونماذج جوجل وملفات PDF</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-light btn-sm hidden" id="btnTogglePdfDownloadPerm" onclick="togglePublicPdfDownloadPermission()">🔓 تحميل PDF للطلاب والزوار: مسموح</button>
+        <button class="btn btn-primary hidden" id="btnShowAddRes" onclick="toggleAddResourceForm()">➕ رفع ملف / درس جديد</button>
+        <button class="btn btn-gold hidden" id="btnShowAddQuiz" onclick="openSubjectQuizBuilder()">➕ إضافة اختبار للمادة</button>
+      </div>
+    </div>
+
+    <div class="subject-sub-bar">
+      <button class="sub-pill active" id="subPillFiles" onclick="switchSubjectSubView('files')">📂 الدروس والملفات المرفوعة</button>
+      <button class="sub-pill quiz-pill" id="subPillQuizzes" onclick="switchSubjectSubView('quizzes')">📝 اختبارات المادة (جوجل فورم / PDF / تفاعلي)</button>
+    </div>
+
+    <!-- أ) عرض الدروس والملفات -->
+    <div id="subjectFilesView">
+      <div id="addResourceCard" class="card hidden" style="border-right:4px solid var(--accent);">
+        <h3 style="margin-top:0;">رفع درس أو ملف جديد في <span id="resTargetSubjectLabel"></span></h3>
+        <div class="grid-2">
+          <div class="form-group"><label>عنوان الدرس أو الملف</label><input type="text" id="resTitle" class="input" placeholder="مثال: تضاريس المملكة العربية السعودية" /></div>
+          <div class="form-group"><label>نوع المحتوى</label>
+            <select id="resType">
+              <option value="ملف PDF">ملف PDF / مذكرة (قابل للتحميل للطلاب)</option>
+              <option value="عرض تقديمي">عرض تقديمي (PowerPoint / Google Slides)</option>
+              <option value="خريطة تفاعلية">خريطة / صورة تعليمية</option>
+              <option value="فيديو شرح">فيديو شرح</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>رابط الملف أو العرض (من Google Drive مع مشاركة «أي شخص لديه الرابط»)</label><input type="url" id="resUrl" class="input" placeholder="https://drive.google.com/file/d/..." /></div>
+        <div class="form-group"><label>وصف مختصر</label><input type="text" id="resDesc" class="input" /></div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" onclick="saveResource()">💾 حفظ ونشر الملف</button>
+          <button class="btn btn-light" onclick="toggleAddResourceForm()">إلغاء</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <input type="text" id="searchInput" class="input" style="max-width:340px;" placeholder="🔍 ابحث في الدروس والملفات..." oninput="renderResources()" />
+        <div class="filter-pill-bar" id="resourceTypeFilterBar">
+          <button type="button" class="filter-pill active" data-rtype="all" onclick="setResourceTypeFilter('all')">الكل</button>
+          <button type="button" class="filter-pill" data-rtype="ملف PDF" onclick="setResourceTypeFilter('ملف PDF')">📑 ملفات PDF</button>
+          <button type="button" class="filter-pill" data-rtype="عرض تقديمي" onclick="setResourceTypeFilter('عرض تقديمي')">🖥️ عروض تقديمية</button>
+          <button type="button" class="filter-pill" data-rtype="خريطة تفاعلية" onclick="setResourceTypeFilter('خريطة تفاعلية')">🗺️ خرائط</button>
+          <button type="button" class="filter-pill" data-rtype="فيديو شرح" onclick="setResourceTypeFilter('فيديو شرح')">🎬 فيديو</button>
+        </div>
+      </div>
+      <div id="resourcesGrid" class="grid-3"></div>
+    </div>
+
+    <!-- ب) عرض اختبارات المادة -->
+    <div id="subjectQuizzesView" class="hidden">
+      <div id="subjectQuizBuilder" class="gform-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin:0; color:var(--primary);">📝 إضافة اختبار جديد في <span id="qzTargetSubjectLabel"></span></h3>
+          <button class="btn btn-light btn-sm" onclick="document.getElementById('subjectQuizBuilder').classList.add('hidden')">إغلاق</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>نوع الاختبار</label>
+            <select id="qzMode" onchange="toggleQuizBuilderMode()">
+              <option value="google_form_link">🔗 رابط اختبار Google Forms (نموذج جوجل)</option>
+              <option value="pdf_exam">📑 ملف اختبار PDF (رابط Google Drive / مباشر)</option>
+              <option value="interactive_form">📋 اختبار تفاعلي مدمج (أسئلة وتصحيح فوري)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الدرس / الملف المرتبط (اختياري)</label>
+            <select id="qzLinkedResource"></select>
+          </div>
+          <div class="form-group">
+            <label>عنوان الاختبار</label>
+            <input type="text" id="qzTitle" class="input" placeholder="مثال: اختبار الفصل الأول - المناخ" />
+          </div>
+        </div>
+
+        <div class="form-group"><label>وصف أو تعليمات الاختبار للزائر</label><input type="text" id="qzDesc" class="input" placeholder="اضغط لفتح الاختبار أو تحميل الملف..." /></div>
+
+        <div id="qzExternalUrlGroup" class="form-group">
+          <label id="qzExternalUrlLabel">رابط اختبار Google Forms (نموذج جوجل)</label>
+          <input type="url" id="qzExternalUrl" class="input" placeholder="https://docs.google.com/forms/d/e/..." />
+        </div>
+
+        <div id="qzInteractiveQuestionsGroup" class="hidden">
+          <div id="gfQuestionsList"></div>
+          <button type="button" class="btn btn-dark btn-sm" onclick="appendGoogleFormQuestionBlock()">➕ إضافة سؤال جديد للنموذج</button>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-primary" onclick="saveSubjectQuiz()">✅ حفظ ونشر الاختبار للزوار</button>
+          <button type="button" class="btn btn-light" onclick="document.getElementById('subjectQuizBuilder').classList.add('hidden')">إلغاء</button>
+        </div>
+      </div>
+
+      <div id="subjectQuizzesGrid" class="grid-3"></div>
+      <div id="activePublicQuizPlayer" class="gform-card hidden"></div>
+    </div>
+  </section>
+
+  <!-- 2. قسم الحصص الدراسية التفاعلية -->
+  <section id="lessonsSection" class="hidden">
+    <div class="share-bar">
+      <div>
+        <strong>🌐 رابط دخول الطلاب للمنصة:</strong>
+        <span dir="ltr" style="color:var(--accent-hover); font-weight:800; margin-right:6px;">https://mohamed-hussein-learning.web.app</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" onclick="openPlatformQrModal()">📱 عرض باركود المنصة</button>
+        <button class="btn btn-primary btn-sm" onclick="copyPlatformUrl()">📋 نسخ رابط المنصة</button>
+      </div>
+    </div>
+
+    <!-- واجهة دخول الطالب: مرتبطة مباشرة بقائمة الفصل المفعّلة -->
+    <div id="studentJoinView" class="card" style="max-width:560px; margin:20px auto; text-align:center; border-top:5px solid var(--gold);">
+      <div style="font-size:2.5rem;">⚡</div>
+      <h2 style="margin:6px 0;">الانضمام إلى حصة تفاعلية</h2>
+      <p style="color:var(--muted); margin-bottom:16px;">أدخل كود الحصة (أو امسح الباركود) ثم اختر اسمك من قائمة الفصل المفعّلة للدخول فوراً</p>
+
+      <div class="form-group" style="text-align:right;">
+        <label>1. كود الحصة</label>
+        <input type="text" id="lessonCodeInput" class="input" style="text-transform:uppercase; font-weight:800; letter-spacing:2px; text-align:center; font-size:1.2rem;" placeholder="مثال: GEO101" oninput="watchLessonRosterLive()" onchange="watchLessonRosterLive()" onkeyup="watchLessonRosterLive()" onpaste="setTimeout(watchLessonRosterLive, 30)" />
+        <div id="studentLessonMatchHint" style="font-size:.82rem; font-weight:700; margin-top:5px; color:var(--muted);"></div>
+      </div>
+
+      <div id="activeRosterSelectBox" class="form-group" style="text-align:right; background:#f0fdfa; padding:14px; border-radius:12px; border:1px solid #99f6e4;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <label id="studentRosterSectionTitle" style="color:var(--accent-hover); font-size:.98rem; margin:0;">2. اختر اسمك من قائمة الفصل المفعّلة:</label>
+          <span id="studentActiveRosterBadge" class="badge" style="background:#fff; color:var(--primary);">قائمة الفصل المفعّلة</span>
+        </div>
+        <select id="studentRosterDropdown" class="input" style="font-weight:800; font-size:1.08rem;">
+          <option value="">-- اختر اسمك من قائمة الفصل المفعّلة --</option>
+        </select>
+        <div id="studentEmptyRosterHint" class="hidden" style="color:#b45309; font-size:.84rem; font-weight:700; margin-top:6px;">
+          ⏳ لم يقم المعلم بإضافة أسماء في قائمة الفصل المفعّلة بعد، يرجى الانتظار.
+        </div>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%; padding:13px; font-size:1.1rem; margin-top:8px;" onclick="joinLessonAsStudent()">🚀 دخول الحصة الآن</button>
+    </div>
+
+    <!-- غرفة الحصة للطالب -->
+    <div id="studentLiveRoom" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--primary); color:#fff;">
+        <div>
+          <span class="badge" style="background:var(--gold); color:#fff; border:none;" id="stLessonBadge">كود: ---</span>
+          <strong id="stLessonTitle" style="margin-right:10px; font-size:1.15rem;">عنوان الحصة</strong>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="background:rgba(255,255,255,.15); padding:5px 12px; border-radius:20px; font-weight:800;">🏆 نقاطك الخاصة: <span id="stMyTotalPoints">0</span></span>
+          <span id="stNameDisplay" style="color:#cbd5e1; font-size:.9rem;">👤 الطالب</span>
+          <button class="btn btn-danger btn-sm" onclick="leaveStudentLesson(false)">خروج</button>
+        </div>
+      </div>
+
+      <div id="stClosedNotice" class="card hidden" style="text-align:center; padding:40px;">
+        <h3>🔒 انتهت هذه الحصة التفاعلية</h3>
+        <p style="color:var(--muted);">قام المعلم بإغلاق الجلسة. شكراً لمشاركتك!</p>
+      </div>
+
+      <div id="stPrepWaitingNotice" class="card hidden" style="text-align:center; padding:45px; border-top:5px solid var(--gold);">
+        <div style="font-size:3rem;">⏳</div>
+        <h3>يقوم المعلم الآن بمراجعة وتجهيز الأنشطة...</h3>
+        <p style="color:var(--muted);">ستظهر الشرائح والأنشطة على شاشتك تلقائياً فور بدء العرض.</p>
+      </div>
+
+      <div id="stActiveGrid" style="max-width:960px; margin:0 auto;">
+        <div id="stSlideContainer" class="slide-stage student-stage"></div>
+      </div>
+    </div>
+
+    <!-- لوحة المعلم -->
+    <div id="teacherStudioView" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-right:5px solid var(--gold);">
+        <div>
+          <h2 style="margin:0;">إدارة الحصص الدراسية التفاعلية</h2>
+          <p style="margin:2px 0 0; color:var(--muted);">القائمة المفعّلة حالياً: <strong id="teacherGlobalActiveRosterLabel" style="color:var(--accent-hover);">1. شعبة 1</strong> — متابعة حضور وخروج الطلاب لحظياً</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-dark" onclick="toggleNineSectionsManager()">👥 القوائم (1-9) و (10) المجموعات التعلم التعاوني</button>
+          <button class="btn btn-gold" onclick="openCreateLessonForm()">➕ إنشاء حصة تفاعلية جديدة</button>
+        </div>
+      </div>
+
+      <!-- إدارة القوائم من 1 إلى 9 للشعب + القائمة رقم 10 باسم المجموعات التعلم التعاوني -->
+      <div id="nineSectionsManagerCard" class="card hidden" style="border-right:5px solid var(--accent); background:#f8fafc;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; color:var(--primary);">👥 إدارة القوائم (1-9 للشعب) و (10. المجموعات التعلم التعاوني)</h3>
+          <button class="btn btn-light btn-sm" onclick="document.getElementById('nineSectionsManagerCard').classList.add('hidden')">إغلاق</button>
+        </div>
+        <p style="margin:0 0 10px; color:var(--muted); font-size:.88rem;">اختر أي قائمة (1-9 للشعب أو <strong>10. المجموعات التعلم التعاوني</strong>) لكتابة الأسماء ثم اضغط <strong>«حفظ وتفعيل القائمة»</strong> لربطها مباشرة بشاشة دخول الطلاب.</p>
+        <div id="nineSectionsTabButtons" class="section-tabs-bar"></div>
+        <div class="grid-2" style="grid-template-columns: 1fr 2fr; align-items:end;">
+          <div class="form-group">
+            <label id="secTabLabelFieldTitle">عنوان القائمة</label>
+            <input type="text" id="secTabCustomLabel" class="input" placeholder="شعبة 1" />
+          </div>
+          <div class="form-group">
+            <label>عدد الأسماء المسجلة في هذه القائمة: <strong id="secTabCountDisplay">0</strong> | الحالة: <strong id="secTabEnabledStateText" style="color:var(--accent-hover);">---</strong></label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label id="secTabTextareaTitle">الأسماء المسجلة في <span id="secTabActiveNameLabel">شعبة 1</span> (كل اسم في سطر):</label>
+          <textarea id="secTabNamesTextarea" rows="6" class="input" placeholder="اكتب الأسماء هنا (كل اسم في سطر)..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="saveCurrentSectionTab(true)">✅ حفظ جميع القوائم وتفعيل هذه الشعبة للطلاب</button>
+          <button type="button" class="btn btn-dark" onclick="saveCurrentSectionTab(false)">💾 حفظ جميع القوائم فقط</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="cleanAndSortCurrentSectionNames()">🧹 تنظيف وترتيب الأسماء</button>
+          <button type="button" class="btn btn-light" onclick="document.getElementById('nineSectionsManagerCard').classList.add('hidden')">إغلاق</button>
+        </div>
+      </div>
+
+      <!-- إنشاء حصة جديدة -->
+      <div id="createLessonCard" class="card hidden" style="background:#fffbeb; border:1px solid #fde68a;">
+        <h3 style="margin-top:0; color:#92400e;">إعداد حصة تفاعلية جديدة</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>عنوان الحصة / النشاط</label><input type="text" id="newLessonTitle" class="input" placeholder="مثال: تضاريس العالم العربي" /></div>
+          <div class="form-group"><label>كود الحصة (تعيين يدوي)</label><input type="text" id="newLessonCode" class="input" style="text-transform:uppercase; font-weight:800;" placeholder="GEO202" /></div>
+          <div class="form-group"><label>المسار</label>
+            <select id="newLessonSubject"><option value="الجغرافيا">الجغرافيا</option><option value="التاريخ">التاريخ</option><option value="الرخصة المهنية">الرخصة المهنية</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>اختر القائمة المفعّلة للحصة (1-9 للشعب أو 10. المجموعات التعلم التعاوني):</label>
+          <select id="newLessonSectionSelect" class="input"></select>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" onclick="createNewLesson()">✅ إنشاء الحصة وتوليد الباركود</button>
+          <button class="btn btn-light" onclick="document.getElementById('createLessonCard').classList.add('hidden')">إلغاء</button>
+        </div>
+      </div>
+
+      <div id="teacherLessonsList" class="grid-3"></div>
+
+      <div id="teacherActiveWorkspace" class="hidden" style="margin-top:20px;">
+        <div class="card" style="background:var(--primary); color:#fff;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div class="qr-box" onclick="openQrModal(activeLessonCode)" title="اضغط لتكبير الباركود للطلاب">
+                <img id="wsQrImg" src="" alt="QR" style="width:74px; height:74px; display:block;" />
+              </div>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="badge" style="background:var(--gold); color:#fff; border:none;">كود الحصة: <span id="wsCode"></span></span>
+                  <span class="badge" id="wsActiveSectionBadge" style="background:#0f766e; color:#fff; border:none;">القائمة المفعّلة: ---</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                  <h2 id="wsTitle" style="margin:0; font-size:1.25rem;"></h2>
+                  <button class="btn btn-outline btn-sm" onclick="renameActiveLesson()">✏️ تعديل اسم الحصة</button>
+                </div>
+                <div style="margin-top:4px; font-size:.84rem; color:#cbd5e1;">رابط الدخول المباشر: <span id="wsDirectLinkText" dir="ltr" style="color:#fbbf24; font-weight:700;"></span></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="btnToggleSmartboardFs" onclick="toggleSmartboardFullscreen()">🖥️ وضع السبورة</button>
+              <button class="btn btn-gold btn-sm" onclick="openQrModal(activeLessonCode)">📱 عرض الباركود الكبير</button>
+              <button class="btn btn-light btn-sm" onclick="copyLessonLink()">🔗 نسخ الرابط</button>
+              <button class="btn btn-light btn-sm" id="btnToggleLock" onclick="toggleInteractionLock()">🔓 التفاعل مفتوح</button>
+              <button class="btn btn-light btn-sm" id="btnToggleStatus" onclick="toggleLessonStatus()">🟢 الحصة نشطة</button>
+              <button class="btn btn-primary btn-sm" onclick="exportLessonResultsCSV()">📊 تصدير النتائج Excel</button>
+              <button class="btn btn-danger btn-sm" onclick="closeWorkspace()">عودة</button>
+            </div>
+          </div>
+
+          <!-- شريط التبديل الفوري وتفعيل أي قائمة (1-9 للشعب أو 10. المجموعات التعلم التعاوني) -->
+          <div style="margin-top:14px; padding:12px; background:rgba(255,255,255,.08); border-radius:12px; border:1px solid rgba(255,255,255,.15);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <strong style="font-size:.92rem; color:#fbbf24;">👥 اختر قائمة الفصل المفعّلة (1-9 للشعب أو 10. المجموعات التعلم التعاوني):</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="toggleNineSectionsManager(true)">⚙️ تعديل القوائم (1-10)</button>
+                <button class="btn btn-danger btn-sm" onclick="clearPreviousSectionResponses()">🧹 بدء فصل جديد (مسح المتصلين والنتائج)</button>
+              </div>
+            </div>
+            <div id="wsQuickSectionPills" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+          </div>
+
+          <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.15); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div id="broadcastModeStatusText" style="font-weight:800; font-size:.95rem;">📡 الحالة: العرض المباشر للطلاب</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-light btn-sm" id="btnToggleTeacherAnswers" onclick="toggleTeacherAnswersVisibility()">👁️ إظهار مفتاح الإجابة مؤقتاً</button>
+              <button class="btn btn-gold" id="btnTogglePrepMode" onclick="togglePrepMode()">👁️‍🗨️ التحويل لوضع الإعداد والمراجعة (إخفاء عن الطلاب)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2 ws-grid" style="grid-template-columns: 2.5fr 1fr; align-items:start;">
+          <div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                <h3 style="margin:0;">شرائح وأنشطة الحصة (<span id="slideCountBadge">0</span> شريحة — غير محدود)</h3>
+                <button class="btn btn-primary btn-sm" onclick="openNewSlideBuilder()">➕ إضافة شريحة / نشاط جديد</button>
+              </div>
+
+              <div id="slideBuilderBox" class="hidden" style="background:#f8fafc; border:2px solid var(--accent); border-radius:14px; padding:16px; margin-bottom:16px;">
+                <h4 id="sbHeaderTitle" style="margin-top:0;">إضافة شريحة أو نشاط جديد</h4>
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label>نوع الشريحة / النشاط</label>
+                    <select id="sbType" onchange="updateBuilderFields()">
+                      <option value="image">🖼️ شريحة صورة (عرض بوربوينت كامل)</option>
+                      <option value="embed">🖥️ عرض تقديمي (PowerPoint / Google Slides)</option>
+                      <option value="pdf_doc">📑 ملف PDF / ورقة عمل (عرض وتحميل للطلاب)</option>
+                      <option value="link_embed">🎮 فتح رابط / لعبة تفاعلية مدمجة</option>
+                      <option value="video">🎬 فيديو يوتيوب تعليمي</option>
+                      <option value="content">📄 شريحة نصية / شرح</option>
+                      <option value="mcq">☑️ اختيار من متعدد (إجابة واحدة)</option>
+                      <option value="multi_select">✅ اختر كل الإجابات الصحيحة (مثل 3 من 4)</option>
+                      <option value="tf">⚖️ صح أم خطأ</option>
+                      <option value="match">🔗 مزاوجة (المجموعة أ والمجموعة ب)</option>
+                      <option value="map_pin">📍 حدد المكان على الخريطة (خرائط جوجل أو صورة)</option>
+                      <option value="fill_blanks">🧩 أكمل الجمل من الكلمات المساعدة</option>
+                      <option value="final_exam">🎓 اختبار نهائي مجمع (عدة أسئلة في شريحة)</option>
+                      <option value="poll">📊 تصويت / استطلاع رأي</option>
+                      <option value="open">✍️ سؤال مفتوح (إجابة نصية — استيكر ملون)</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>عنوان الشريحة / السؤال</label><input type="text" id="sbTitle" class="input" /></div>
+                  <div class="form-group" id="sbPointsGroup"><label>درجة النشاط (حسب الصعوبة)</label><input type="number" id="sbPoints" class="input" min="0" max="100" value="5" /></div>
+                </div>
+
+                <div id="sbBodyGroup" class="form-group"><label>الشرح أو التعليمات</label><textarea id="sbBody" rows="2" class="input"></textarea></div>
+                <div id="sbUrlGroup" class="form-group hidden"><label id="sbUrlLabel">الرابط المباشر</label><input type="text" id="sbUrl" class="input" placeholder="ضع الرابط هنا..." oninput="previewBuilderMap()" /></div>
+
+                <div id="sbOptionsGroup" class="hidden">
+                  <div class="form-group"><label>الخيارات (كل خيار في سطر)</label><textarea id="sbOptions" rows="4" class="input"></textarea></div>
+                  <div class="form-group" id="sbCorrectGroup"><label>رقم الإجابة الصحيحة (1 للخيار الأول... أو لاختيار متعدد: 1,2,4)</label><input type="text" id="sbCorrect" class="input" value="1" /></div>
+                </div>
+
+                <div id="sbMatchGroup" class="hidden" style="background:#fff; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+                  <label style="font-weight:800;">أزواج المزاوجة (كل زوج في سطر: المجموعة أ = الإجابة الصحيحة في المجموعة ب)</label>
+                  <textarea id="sbMatchPairs" rows="4" class="input" placeholder="الرياض = عاصمة المملكة&#10;جبال السروات = غرب المملكة"></textarea>
+                </div>
+
+                <div id="sbMapGroup" class="hidden" style="background:#fff; padding:14px; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <label style="font-weight:800; margin:0; font-size:1rem;">📍 خريطة تحديد الموقع (تدعم روابط Google Maps أو الإحداثيات أو صور الخرائط):</label>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button type="button" id="btnToggleMapPanMode" class="btn btn-light btn-sm" onclick="toggleBuilderMapPanMode()">🖐️ تحريك/تكبير خريطة جوجل</button>
+                      <button type="button" class="btn btn-gold btn-sm" onclick="openBuilderMapFullscreen()">🔍 تكبير ملء الشاشة</button>
+                    </div>
+                  </div>
+                  <div id="sbMapGmapsHelper" class="hidden" style="background:#fef3c7; border:1px solid #fde68a; padding:10px 12px; border-radius:10px; margin-bottom:10px; font-size:.88rem; color:#92400e;">
+                    💡 إذا وضعت رابطاً مختصراً من جوالك (`maps.app.goo.gl`) ولم تظهر الخريطة، اكتب اسم المدينة أو الإحداثيات هنا لعرض خريطة جوجل فوراً:
+                    <div style="display:flex; gap:8px; margin-top:6px;">
+                      <input type="text" id="sbMapQuickPlace" class="input" placeholder="مثال: الرياض أو 24.7136, 46.6753 أو المملكة العربية السعودية" />
+                      <button type="button" class="btn btn-dark btn-sm" onclick="applyQuickMapPlace()">عرض على خريطة جوجل</button>
+                    </div>
+                  </div>
+                  <div id="sbMapPreviewWrap" class="map-hotspot-wrap">
+                    <img id="sbMapPreviewImg" class="hidden" src="" alt="خريطة" />
+                    <iframe id="sbMapPreviewIframe" class="hidden" src="" allowfullscreen></iframe>
+                    <div id="sbMapClickOverlay" class="map-click-overlay" onclick="setTeacherMapPin(event)"></div>
+                    <div id="sbTeacherPin" class="map-pin hidden">📍</div>
+                  </div>
+                  <div style="font-size:.9rem; color:var(--primary); font-weight:700;">الإحداثيات المحددة للإجابة: <strong id="sbMapCoordsText" style="color:var(--accent-hover);">انقر على الموقع الصحيح فوق الخريطة</strong></div>
+                </div>
+
+                <div id="sbBlanksGroup" class="hidden" style="background:#fff; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+                  <div class="form-group"><label>الكلمات المساعدة (افصل بفاصلة ،)</label><input type="text" id="sbWordBank" class="input" placeholder="خط الاستواء، مدار السرطان، غرينتش" /></div>
+                  <div class="form-group"><label>الجمل (استخدم [الكلمة الصحيحة] مكان الفراغ)</label><textarea id="sbBlankSentences" rows="4" class="input" placeholder="يمر [مدار السرطان] وسط المملكة."></textarea></div>
+                </div>
+
+                <div id="sbFinalExamGroup" class="hidden" style="background:#fff; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+                  <label style="font-weight:800;">أسئلة الاختبار المجمع (<span id="feCount">0</span> أسئلة)</label>
+                  <div class="grid-2" style="margin-top:8px;">
+                    <input type="text" id="feQText" class="input" placeholder="نص السؤال..." />
+                    <input type="number" id="feQPoints" class="input" value="2" min="1" placeholder="الدرجة" />
+                  </div>
+                  <div class="grid-2" style="margin-top:8px;">
+                    <input type="text" id="feOpt1" class="input" placeholder="الخيار 1" />
+                    <input type="text" id="feOpt2" class="input" placeholder="الخيار 2" />
+                    <input type="text" id="feOpt3" class="input" placeholder="الخيار 3" />
+                    <input type="text" id="feOpt4" class="input" placeholder="الخيار 4" />
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center; margin-top:8px;">
+                    <label style="margin:0;">رقم الإجابة الصحيحة:</label>
+                    <input type="number" id="feCorrect" class="input" min="1" max="4" value="1" style="width:90px;" />
+                    <button type="button" class="btn btn-dark btn-sm" onclick="addQuestionToFinalExamDraft()">➕ إدراج السؤال</button>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                  <button class="btn btn-primary" onclick="saveSlideToLesson()">💾 حفظ الشريحة</button>
+                  <button class="btn btn-light" onclick="closeSlideBuilder()">إلغاء</button>
+                </div>
+              </div>
+
+              <div id="slidesNavStrip" style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px;"></div>
+
+              <div id="teacherSlidePreview" class="slide-stage"></div>
+
+              <div style="display:flex; justify-content:space-between; margin-top:14px;">
+                <button class="btn btn-light" onclick="changeCurrentSlide(-1)">➡️ النشاط السابق</button>
+                <span id="slideIndicatorText" style="font-weight:800; align-self:center;">الشريحة 0 من 0</span>
+                <button class="btn btn-primary" onclick="changeCurrentSlide(1)">النشاط التالي ⬅️</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ws-sidebar-col">
+            <div class="card" style="border-right:4px solid var(--accent);">
+              <h3 style="margin-top:0; font-size:1rem;">📩 استجابات الشريحة الحالية</h3>
+              <div id="correctStatsBox" style="background:#f0fdfa; padding:9px 12px; border-radius:10px; font-weight:800; color:var(--accent-hover); margin-bottom:10px;">
+                عدد المشاركين في الإجابة: 0
+              </div>
+              <div id="liveResponsesBox" style="max-height:360px; overflow-y:auto;"></div>
+            </div>
+
+            <div class="scoreboard-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="margin:0; font-size:1rem; color:#fbbf24;">🏆 لوحة النقاط (مخفية عن العرض)</h3>
+                <button type="button" id="btnToggleScoreboardPrivacy" class="btn btn-outline btn-sm" onclick="toggleScoreboardPrivacy()">👁️ إظهار</button>
+              </div>
+              <div id="teacherLeaderboardList" style="max-height:240px; overflow-y:auto;"></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                <h3 style="margin:0; font-size:1rem;">👥 المتصلون (<span id="participantsCount">0</span>)</h3>
+                <span id="exitedParticipantsAlert" class="hidden" style="background:#fee2e2; color:#b91c1c; padding:2px 9px; border-radius:12px; font-size:.78rem; font-weight:800;">⚠️ خرج من النشاط: <span id="exitedParticipantsCount">0</span></span>
+              </div>
+              <div id="participantsList" style="max-height:210px; overflow-y:auto; display:flex; flex-wrap:wrap; gap:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- شريط ريموت تحكم المعلم على الجوال للتنقل بين الأنشطة -->
+<div id="mobileTeacherRemoteBar" class="mobile-remote-bar">
+  <div class="mobile-remote-row">
+    <button type="button" class="btn btn-light" onclick="changeCurrentSlide(-1)">➡️ النشاط السابق</button>
+    <span id="mobileSlideBadge" style="font-weight:800; font-size:.86rem; color:#e2e8f0; white-space:nowrap;">1 / 1</span>
+    <button type="button" class="btn btn-primary" onclick="changeCurrentSlide(1)">النشاط التالي ⬅️</button>
+  </div>
+</div>
+
+<!-- نافذة تكبير الباركود للطلاب -->
+<div id="qrModal" class="qr-modal hidden" onclick="if(event.target===this) this.classList.add('hidden')">
+  <div class="qr-modal-inner">
+    <h3 id="qrModalHeaderTitle" style="margin-top:0; color:var(--primary);">📱 امسح الباركود للدخول المباشر</h3>
+    <div style="background:#f8fafc; padding:16px; border-radius:16px; border:2px solid var(--gold); display:inline-block; margin:10px 0;">
+      <img id="qrModalImg" src="" alt="QR Code" style="width:240px; height:240px; display:block;" />
+    </div>
+    <div id="qrModalSubText" style="font-size:1.15rem; font-weight:800; color:var(--accent-hover); margin:8px 0;"></div>
+    <button class="btn btn-dark" style="width:100%; margin-top:10px;" onclick="document.getElementById('qrModal').classList.add('hidden')">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة تكبير الخريطة ملء الشاشة للمعلم والطالب -->
+<div id="fullMapModal" class="qr-modal hidden" onclick="if(event.target===this) this.classList.add('hidden')">
+  <div style="background:#fff; padding:16px; border-radius:16px; max-width:96vw; width:1100px; max-height:94vh; overflow:auto; text-align:center;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+      <strong id="fullMapModalTitle" style="font-size:1.1rem; color:var(--primary);">📍 حرّك الخريطة ثم اضغط على الموقع الصحيح</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" id="btnFullMapPanToggle" class="btn btn-light btn-sm" onclick="toggleFullMapPanMode()">🖐️ تحريك وتكبير الخريطة</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('fullMapModal').classList.add('hidden')">✅ تم / إغلاق</button>
+      </div>
+    </div>
+    <div id="fullMapWrap" class="map-hotspot-wrap" style="margin:0 auto;">
+      <img id="fullMapImg" class="hidden" src="" alt="خريطة مكبرة" style="max-height:78vh;" />
+      <iframe id="fullMapIframe" class="hidden" src="" style="height:74vh;" allowfullscreen></iframe>
+      <div id="fullMapOverlay" class="map-click-overlay" onclick="handleFullMapClick(event)"></div>
+      <div id="fullMapPin" class="map-pin hidden">📍</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDLK70DCABDbdqKgYbGYVmhOtYylT6BNF8",
+    authDomain: "mohamed-hussein-learning.firebaseapp.com",
+    projectId: "mohamed-hussein-learning",
+    storageBucket: "mohamed-hussein-learning.firebasestorage.app",
+    messagingSenderId: "572338533432",
+    appId: "1:572338533432:web:d5711be2e71f344905a2cd"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const ADMIN_EMAIL = "mohamedgom@gmail.com";
+
+  // مجموعات التعلم التعاوني الافتراضية في القائمة رقم (10)
+  const DEFAULT_COOPERATIVE_GROUPS = [
+    "الموهوبون", "المتميزون", "المبتكرون", "المفكرون", "المبدعون", "الفرسان"
+  ];
+
+  // تصاميم استيكرات ملونة لإجابات الأسئلة النصية
+  const STICKER_STYLES = [
+    { bg: "linear-gradient(135deg, #fef08a 0%, #fde047 100%)", border: "#eab308", color: "#422006", pin: "📌" },
+    { bg: "linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%)", border: "#0284c7", color: "#0c4a6e", pin: "📍" },
+    { bg: "linear-gradient(135deg, #bbf7d0 0%, #86efac 100%)", border: "#16a34a", color: "#14532d", pin: "🌟" },
+    { bg: "linear-gradient(135deg, #fbcfe8 0%, #f9a8d4 100%)", border: "#db2777", color: "#500724", pin: "💎" },
+    { bg: "linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%)", border: "#7c3aed", color: "#2e1065", pin: "✨" },
+    { bg: "linear-gradient(135deg, #fed7aa 0%, #fdba74 100%)", border: "#ea580c", color: "#431407", pin: "🎯" },
+    { bg: "linear-gradient(135deg, #99f6e4 0%, #5eead4 100%)", border: "#0d9488", color: "#134e4a", pin: "🔖" },
+    { bg: "linear-gradient(135deg, #fecaca 0%, #fca5a5 100%)", border: "#dc2626", color: "#450a0a", pin: "🏅" }
+  ];
+
+  function renderColorfulStickerHTML(studentName, text, seedIndex = 0, isExited = false) {
+    let hash = seedIndex;
+    const str = String(studentName || "") + String(text || "");
+    for (let i = 0; i < str.length; i++) hash = (hash + str.charCodeAt(i)) % STICKER_STYLES.length;
+    const st = STICKER_STYLES[Math.abs(hash) % STICKER_STYLES.length];
+    const tilt = (hash % 2 === 0) ? "0.7deg" : "-0.7deg";
+    const exitTag = isExited ? `<span style="background:#dc2626; color:#fff; padding:1px 7px; border-radius:10px; font-size:.75rem;">⚠️ خرج</span>` : "";
+    return `
+      <div class="colorful-sticker" style="background:${st.bg}; border-color:${st.border}; color:${st.color}; transform:rotate(${tilt});">
+        <span class="sticker-pin-icon">${st.pin}</span>
+        <div class="sticker-author">👤 ${escapeHtml(studentName)} ${exitTag}</div>
+        <div class="sticker-body">${escapeHtml(text)}</div>
+      </div>
+    `;
+  }
+
+  // هيكل القوائم من (1 إلى 9 للشعب) + القائمة رقم (10) باسم المجموعات التعلم التعاوني
+  let classSectionsData = {};
+  for (let i = 1; i <= 9; i++) {
+    classSectionsData[`sec_${i}`] = { label: `شعبة ${i}`, names: [] };
+  }
+  classSectionsData["sec_10"] = { label: "المجموعات التعلم التعاوني", names: [...DEFAULT_COOPERATIVE_GROUPS] };
+  let activeEditingTabKey = "sec_1";
+  let globalActiveSectionKey = "sec_1";
+
+  // صلاحية تحميل ملفات PDF للطلاب والزوار (يمنحها المعلم mohamedgom@gmail.com)
+  let publicPdfDownloadAllowed = true;
+
+  let currentUser = null, isAdmin = false, activeTab = "geography", activeSubjectSubView = "files";
+  let activeResourceTypeFilter = "all";
+  let allResources = [], allPublicQuizzes = [];
+  let activeLessonCode = null, activeLessonData = null;
+  let unsubLesson = null, unsubParticipants = null, unsubResponses = null, unsubJoinRoster = null, unsubTeacherLessons = null;
+  let isSubmittingResponse = false;
+  let lessonParticipants = [], lessonResponses = [];
+  let teacherMapPinCoords = null, studentMapPinCoords = null, finalExamDraftQuestions = [];
+  let selectedMultiIndices = new Set();
+  let editingSlideIndex = null;
+  let gfQuestionCounter = 0;
+  let studentLocalSubSlide = 1;
+  let lastTeacherEmbedSyncVersion = 0;
+  let forceShowAnswersOnTeacherScreen = false;
+  let showScoreboardOnTeacherScreen = false;
+  let studentMapPanMode = false;
+  let studentImgZoom = 1, studentImgPanX = 0, studentImgPanY = 0;
+  let fullMapContext = "student";
+  let fullMapPanMode = false;
+  let builderMapPanMode = false;
+
+  // متغيرات متابعة حضور وخروج الطالب أثناء البث
+  let studentHeartbeatTimer = null;
+  let studentJoinedSessionRound = null;
+
+  let studentSessionId = localStorage.getItem("mh_student_id") || ("st_" + Math.random().toString(36).substring(2, 10));
+  localStorage.setItem("mh_student_id", studentSessionId);
+
+  const subjectNamesMap = {
+    geography: "🌍 الجغرافيا",
+    history: "🏛️ التاريخ",
+    license: "🎓 الرخصة المهنية"
+  };
+
+  function getPlatformBaseUrl() {
+    if (window.location.hostname.includes("web.app") || window.location.hostname.includes("firebaseapp.com")) {
+      return window.location.origin;
+    }
+    return "https://mohamed-hussein-learning.web.app";
+  }
+
+  function getLessonQrUrl(code, size = 220) {
+    const target = `${getPlatformBaseUrl()}/?lesson=${encodeURIComponent(code)}`;
+    return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(target)}`;
+  }
+
+  function openPlatformQrModal() {
+    const url = getPlatformBaseUrl();
+    document.getElementById("qrModalHeaderTitle").textContent = "📱 امسح الباركود للدخول إلى المنصة";
+    document.getElementById("qrModalImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(url)}`;
+    document.getElementById("qrModalSubText").innerHTML = `<span dir="ltr">${escapeHtml(url)}</span>`;
+    document.getElementById("qrModal").classList.remove("hidden");
+  }
+
+  function openQrModal(code) {
+    document.getElementById("qrModalHeaderTitle").textContent = "📱 امسح الباركود للدخول المباشر للحصة";
+    document.getElementById("qrModalImg").src = getLessonQrUrl(code, 280);
+    document.getElementById("qrModalSubText").textContent = `كود الحصة: ${code}`;
+    document.getElementById("qrModal").classList.remove("hidden");
+  }
+
+  // =========================================================
+  // مزامنة صلاحية تحميل ملفات PDF للزوار والطلاب من المعلم
+  // =========================================================
+  db.collection("settings").doc("platformPermissions").onSnapshot(doc => {
+    if (doc.exists && typeof doc.data().allowPdfDownload === "boolean") {
+      publicPdfDownloadAllowed = doc.data().allowPdfDownload;
+    } else {
+      publicPdfDownloadAllowed = true;
+    }
+    const permBtn = document.getElementById("btnTogglePdfDownloadPerm");
+    if (permBtn) {
+      permBtn.textContent = publicPdfDownloadAllowed
+        ? "🔓 تحميل PDF للطلاب والزوار: مسموح"
+        : "🔒 تحميل PDF للطلاب والزوار: متوقف";
+      permBtn.className = publicPdfDownloadAllowed ? "btn btn-primary btn-sm" : "btn btn-danger btn-sm";
+      if (!isAdmin) permBtn.classList.add("hidden");
+    }
+    renderResources();
+    renderSubjectQuizzes();
+  });
+
+  function togglePublicPdfDownloadPermission() {
+    if (!isAdmin) return;
+    const nextState = !publicPdfDownloadAllowed;
+    db.collection("settings").doc("platformPermissions").set({
+      allowPdfDownload: nextState,
+      grantedBy: ADMIN_EMAIL,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true }).then(() => {
+      showToast(nextState
+        ? "✅ تم منح صلاحية تحميل ملفات PDF لجميع الطلاب والزوار"
+        : "🔒 تم إيقاف تحميل ملفات PDF مؤقتاً");
+    });
+  }
+
+  // =========================================================
+  // معالج خرائط جوجل (Google Maps) وصور الخرائط + التحريك والتكبير
+  // =========================================================
+  function parseMapSource(rawInput) {
+    const val = String(rawInput || "").trim();
+    if (!val) return { kind: "empty", src: "" };
+
+    const isGmapsUrl = /google\.[^/]+\/maps|maps\.google\.|goo\.gl\/maps|maps\.app\.goo\.gl/i.test(val);
+    const rawCoordsMatch = val.match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+
+    if (rawCoordsMatch) {
+      const lat = rawCoordsMatch[1], lng = rawCoordsMatch[2];
+      return { kind: "gmaps", src: `https://maps.google.com/maps?q=${lat},${lng}&z=12&hl=ar&output=embed`, needsHint: false };
+    }
+
+    if (isGmapsUrl) {
+      if (val.includes("/maps/embed") || val.includes("output=embed")) {
+        return { kind: "gmaps", src: val, needsHint: false };
+      }
+      const exactPin = val.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      const atCoords = val.match(/@(-?\d+\.\d+),(-?\d+\.\d+)(?:,(\d+(?:\.\d+)?)z)?/);
+      const qParam = val.match(/[?&](?:q|ll|query)=([^&]+)/);
+      const placePath = val.match(/\/maps\/place\/([^\/@?]+)/);
+
+      if (exactPin) {
+        const z = atCoords && atCoords[3] ? Math.round(parseFloat(atCoords[3])) : 13;
+        return { kind: "gmaps", src: `https://maps.google.com/maps?q=${exactPin[1]},${exactPin[2]}&z=${z}&hl=ar&output=embed`, needsHint: false };
+      }
+      if (atCoords) {
+        const z = atCoords[3] ? Math.round(parseFloat(atCoords[3])) : 11;
+        return { kind: "gmaps", src: `https://maps.google.com/maps?q=${atCoords[1]},${atCoords[2]}&z=${z}&hl=ar&output=embed`, needsHint: false };
+      }
+      if (qParam) {
+        return { kind: "gmaps", src: `https://maps.google.com/maps?q=${qParam[1]}&z=11&hl=ar&output=embed`, needsHint: false };
+      }
+      if (placePath) {
+        return { kind: "gmaps", src: `https://maps.google.com/maps?q=${placePath[1]}&z=11&hl=ar&output=embed`, needsHint: false };
+      }
+      return { kind: "gmaps", src: `https://maps.google.com/maps?q=24.7136,46.6753&z=5&hl=ar&output=embed`, needsHint: true };
+    }
+
+    if (!/^https?:\/\//i.test(val) && !val.startsWith("data:")) {
+      return { kind: "gmaps", src: `https://maps.google.com/maps?q=${encodeURIComponent(val)}&z=7&hl=ar&output=embed`, needsHint: false };
+    }
+
+    return { kind: "image", src: formatDirectImageUrl(val), fallbackSrc: val, needsHint: false };
+  }
+
+  function applyQuickMapPlace() {
+    const place = document.getElementById("sbMapQuickPlace").value.trim();
+    if (!place) return showToast("اكتب اسم المدينة أو الإحداثيات");
+    document.getElementById("sbUrl").value = place;
+    previewBuilderMap();
+  }
+
+  function toggleBuilderMapPanMode() {
+    builderMapPanMode = !builderMapPanMode;
+    const ov = document.getElementById("sbMapClickOverlay");
+    const btn = document.getElementById("btnToggleMapPanMode");
+    ov.classList.toggle("pan-mode", builderMapPanMode);
+    btn.textContent = builderMapPanMode ? "📍 العودة لوضع تثبيت الدبوس" : "🖐️ تحريك/تكبير خريطة جوجل";
+    btn.className = builderMapPanMode ? "btn btn-primary btn-sm" : "btn btn-light btn-sm";
+  }
+
+  function setStudentMapMode(panActive) {
+    studentMapPanMode = panActive;
+    const ov = document.getElementById("stMapClickOverlay");
+    const btnPin = document.getElementById("btnStPinMode");
+    const btnPan = document.getElementById("btnStPanMode");
+    if (ov) ov.classList.toggle("pan-mode", panActive);
+    if (btnPin) btnPin.className = !panActive ? "btn btn-primary btn-sm" : "btn btn-light btn-sm";
+    if (btnPan) btnPan.className = panActive ? "btn btn-gold btn-sm" : "btn btn-light btn-sm";
+  }
+
+  function zoomStudentImageMap(delta) {
+    const inner = document.getElementById("stMapPanZoomInner");
+    if (!inner) return;
+    if (delta === 0) { studentImgZoom = 1; studentImgPanX = 0; studentImgPanY = 0; }
+    else { studentImgZoom = Math.min(3.5, Math.max(1, +(studentImgZoom + delta).toFixed(2))); }
+    inner.style.transform = `translate(${studentImgPanX}px, ${studentImgPanY}px) scale(${studentImgZoom})`;
+  }
+
+  let imgDragActive = false, imgDragStartX = 0, imgDragStartY = 0;
+  function startStudentImgDrag(e) {
+    if (!studentMapPanMode) return;
+    imgDragActive = true;
+    const pt = e.touches ? e.touches[0] : e;
+    imgDragStartX = pt.clientX - studentImgPanX;
+    imgDragStartY = pt.clientY - studentImgPanY;
+  }
+  function moveStudentImgDrag(e) {
+    if (!imgDragActive || !studentMapPanMode) return;
+    if (e.cancelable) e.preventDefault();
+    const pt = e.touches ? e.touches[0] : e;
+    studentImgPanX = pt.clientX - imgDragStartX;
+    studentImgPanY = pt.clientY - imgDragStartY;
+    const inner = document.getElementById("stMapPanZoomInner");
+    if (inner) inner.style.transform = `translate(${studentImgPanX}px, ${studentImgPanY}px) scale(${studentImgZoom})`;
+  }
+  function endStudentImgDrag() { imgDragActive = false; }
+
+  function toggleFullMapPanMode() {
+    fullMapPanMode = !fullMapPanMode;
+    const ov = document.getElementById("fullMapOverlay");
+    const btn = document.getElementById("btnFullMapPanToggle");
+    ov.classList.toggle("pan-mode", fullMapPanMode);
+    btn.textContent = fullMapPanMode ? "📍 وضع تثبيت الدبوس" : "🖐️ تحريك وتكبير الخريطة";
+    btn.className = fullMapPanMode ? "btn btn-gold btn-sm" : "btn btn-light btn-sm";
+  }
+
+  function openFullMapModal(rawMapUrl, context, existingCoords) {
+    fullMapContext = context;
+    fullMapPanMode = false;
+    const ov = document.getElementById("fullMapOverlay");
+    ov.classList.remove("pan-mode");
+    const btn = document.getElementById("btnFullMapPanToggle");
+    btn.textContent = "🖐️ تحريك وتكبير الخريطة";
+    btn.className = "btn btn-light btn-sm";
+
+    const parsed = parseMapSource(rawMapUrl);
+    const imgEl = document.getElementById("fullMapImg");
+    const ifrEl = document.getElementById("fullMapIframe");
+    imgEl.classList.add("hidden");
+    ifrEl.classList.add("hidden");
+
+    if (parsed.kind === "gmaps") {
+      ifrEl.src = parsed.src;
+      ifrEl.classList.remove("hidden");
+    } else if (parsed.kind === "image") {
+      imgEl.src = parsed.src;
+      imgEl.classList.remove("hidden");
+    }
+
+    document.getElementById("fullMapModalTitle").textContent = context === "builder"
+      ? "📍 اضغط على الموقع الصحيح فوق الخريطة لتحديد الإجابة"
+      : "📍 حرّك الخريطة أو اضغط لتثبيت الدبوس في الموقع الصحيح";
+
+    const pin = document.getElementById("fullMapPin");
+    if (existingCoords && typeof existingCoords.x === "number") {
+      pin.style.left = existingCoords.x + "%";
+      pin.style.top = existingCoords.y + "%";
+      pin.classList.remove("hidden");
+    } else {
+      pin.classList.add("hidden");
+    }
+    document.getElementById("fullMapModal").classList.remove("hidden");
+  }
+
+  function openBuilderMapFullscreen() {
+    const raw = document.getElementById("sbUrl").value.trim();
+    if (!raw) return showToast("أدخل رابط خريطة جوجل أو صورة الخريطة أولاً");
+    openFullMapModal(raw, "builder", teacherMapPinCoords);
+  }
+
+  function handleFullMapClick(e) {
+    if (fullMapPanMode) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    const pin = document.getElementById("fullMapPin");
+    pin.style.left = x + "%";
+    pin.style.top = y + "%";
+    pin.classList.remove("hidden");
+
+    if (fullMapContext === "builder") {
+      teacherMapPinCoords = { x, y };
+      const bPin = document.getElementById("sbTeacherPin");
+      if (bPin) { bPin.style.left = x + "%"; bPin.style.top = y + "%"; bPin.classList.remove("hidden"); }
+      const cText = document.getElementById("sbMapCoordsText");
+      if (cText) cText.textContent = `X: ${x}% , Y: ${y}%`;
+    } else if (fullMapContext === "student") {
+      studentMapPinCoords = { x, y };
+      const sPin = document.getElementById("stMapPinMarker");
+      if (sPin) { sPin.style.left = x + "%"; sPin.style.top = y + "%"; sPin.classList.remove("hidden"); }
+    }
+  }
+
+  // تحريك شرائح البوربوينت باللمس على الشاشة الإلكترونية دون أزرار تحجز مساحة
+  let sbSwipeStartX = 0, sbSwipeStartY = 0;
+  function handleSmartboardTouchStart(e) {
+    const pt = e.touches ? e.touches[0] : e;
+    sbSwipeStartX = pt.clientX;
+    sbSwipeStartY = pt.clientY;
+  }
+  function handleSmartboardTouchEnd(e) {
+    const pt = e.changedTouches ? e.changedTouches[0] : e;
+    const dx = pt.clientX - sbSwipeStartX;
+    const dy = pt.clientY - sbSwipeStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 0) stepEmbedSubSlide(1);
+      else stepEmbedSubSlide(-1);
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+  }
+
+  function copyPlatformUrl() {
+    navigator.clipboard.writeText(getPlatformBaseUrl()).then(() => showToast("📋 تم نسخ رابط المنصة"));
+  }
+
+  function loginWithGoogle() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(e => {
+      if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) {
+        auth.signInWithRedirect(provider);
+      } else {
+        showToast("خطأ في تسجيل الدخول: " + e.message);
+      }
+    });
+  }
+  function logoutUser() { auth.signOut(); }
+
+  auth.onAuthStateChanged(user => {
+    currentUser = user;
+    isAdmin = !!(user && user.email === ADMIN_EMAIL);
+    const authBox = document.getElementById("authBox");
+    authBox.innerHTML = user
+      ? `<span style="font-size:.9rem; color:#e2e8f0;">مرحباً، <strong>${escapeHtml(user.displayName || user.email)}</strong></span><button type="button" class="btn btn-outline btn-sm" onclick="logoutUser()">خروج</button>`
+      : `<button type="button" class="btn btn-gold" id="btnLogin" onclick="loginWithGoogle()"><span>🔐 دخول المعلم</span></button>`;
+    if (isAdmin && activeLessonCode && activeLessonData) {
+      ensureLessonRosterSynced(activeLessonCode, activeLessonData);
+    }
+    updateUIForRole();
+  });
+
+  // =========================================================
+  // مزامنة القوائم (1-9 للشعب + 10. المجموعات التعلم التعاوني) من Firestore
+  // =========================================================
+  function normalizeLessonCode(raw) {
+    const map = { "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9" };
+    return String(raw || "").replace(/[٠-٩۰-۹]/g, ch => map[ch] || ch).trim().toUpperCase();
+  }
+
+  function normalizeSectionKey(rawVal) {
+    const s = String(rawVal || "").trim();
+    if (!s) return globalActiveSectionKey || "sec_1";
+    if (s === "groups" || s === "10" || s === "sec_10") return "sec_10";
+    if (/^sec_([1-9]|10)$/.test(s)) return s;
+    if (/^[1-9]$/.test(s)) return `sec_${s}`;
+    return globalActiveSectionKey || "sec_1";
+  }
+
+  function getSectionDisplayInfo(secKey) {
+    const key = normalizeSectionKey(secKey);
+    const num = parseInt(key.replace("sec_", ""), 10) || 1;
+    const item = classSectionsData[key] || { label: num === 10 ? "المجموعات التعلم التعاوني" : `شعبة ${num}`, names: [] };
+    const isCooperative = (key === "sec_10");
+    return {
+      key,
+      num,
+      label: item.label,
+      numberedTitle: `${num}. ${item.label}`,
+      names: Array.isArray(item.names) ? item.names : [],
+      isCooperative
+    };
+  }
+
+  function buildAllSectionsRosterSnapshot() {
+    const snapObj = {};
+    for (let i = 1; i <= 10; i++) {
+      const k = `sec_${i}`;
+      const info = getSectionDisplayInfo(k);
+      snapObj[k] = { label: info.label, names: [...info.names] };
+    }
+    return snapObj;
+  }
+
+  let lastSyncedRosterSignature = "";
+  function ensureLessonRosterSynced(code, lessonObj, forceSync = false) {
+    if (!isAdmin || !code || !lessonObj) return;
+    const secKey = normalizeSectionKey(lessonObj.selectedSection || globalActiveSectionKey);
+    const info = getSectionDisplayInfo(secKey);
+    const allSnap = buildAllSectionsRosterSnapshot();
+    const signature = `${code}|${secKey}|${info.numberedTitle}|${JSON.stringify(info.names)}|${JSON.stringify(allSnap)}`;
+    const existingNames = Array.isArray(lessonObj.activeRosterNames) ? lessonObj.activeRosterNames : [];
+    const needsUpdate = forceSync ||
+      lessonObj.selectedSection !== secKey ||
+      lessonObj.activeRosterTitle !== info.numberedTitle ||
+      JSON.stringify(existingNames) !== JSON.stringify(info.names) ||
+      !lessonObj.allSectionsRoster;
+
+    if (!needsUpdate || signature === lastSyncedRosterSignature) return;
+    lastSyncedRosterSignature = signature;
+
+    db.collection("interactiveLessons").doc(code).update({
+      selectedSection: secKey,
+      activeRosterTitle: info.numberedTitle,
+      activeRosterIsCoop: info.isCooperative,
+      activeRosterNames: info.names,
+      allSectionsRoster: allSnap
+    }).catch(err => {
+      lastSyncedRosterSignature = "";
+      console.warn("ensureLessonRosterSynced error:", err);
+    });
+  }
+
+  function hydrateSectionsFromStorage() {
+    try {
+      const cached = localStorage.getItem("mh_class_sections_cache");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && parsed.sections) {
+          for (let i = 1; i <= 10; i++) {
+            const k = `sec_${i}`;
+            if (parsed.sections[k]) classSectionsData[k] = parsed.sections[k];
+          }
+        }
+        if (parsed && parsed.activeSectionKey) {
+          globalActiveSectionKey = normalizeSectionKey(parsed.activeSectionKey);
+        }
+      }
+    } catch (e) {}
+  }
+  hydrateSectionsFromStorage();
+
+  function persistSectionsToLocalCache() {
+    try {
+      localStorage.setItem("mh_class_sections_cache", JSON.stringify({
+        sections: classSectionsData,
+        activeSectionKey: globalActiveSectionKey
+      }));
+    } catch (e) {}
+  }
+
+  db.collection("settings").doc("classSections").onSnapshot(doc => {
+    if (doc.exists) {
+      const data = doc.data();
+      for (let i = 1; i <= 9; i++) {
+        const key = `sec_${i}`;
+        if (data[key]) {
+          classSectionsData[key] = {
+            label: data[key].label || `شعبة ${i}`,
+            names: Array.isArray(data[key].names) ? data[key].names : []
+          };
+        }
+      }
+      if (data["sec_10"]) {
+        classSectionsData["sec_10"] = {
+          label: data["sec_10"].label || "المجموعات التعلم التعاوني",
+          names: Array.isArray(data["sec_10"].names) && data["sec_10"].names.length
+            ? data["sec_10"].names
+            : [...DEFAULT_COOPERATIVE_GROUPS]
+        };
+      } else if (data["groups"]) {
+        classSectionsData["sec_10"] = {
+          label: "المجموعات التعلم التعاوني",
+          names: Array.isArray(data["groups"].names) && data["groups"].names.length
+            ? data["groups"].names
+            : [...DEFAULT_COOPERATIVE_GROUPS]
+        };
+      }
+      if (data.activeSectionKey) {
+        globalActiveSectionKey = normalizeSectionKey(data.activeSectionKey);
+      }
+      persistSectionsToLocalCache();
+    }
+    const gInfo = getSectionDisplayInfo(globalActiveSectionKey);
+    const topLabelEl = document.getElementById("teacherGlobalActiveRosterLabel");
+    if (topLabelEl) topLabelEl.textContent = `${gInfo.numberedTitle} (${gInfo.names.length})`;
+
+    // تحديث مستند الحصة النشطة تلقائياً بأسماء الشعبة المفعّلة لضمان ظهورها للطلاب دائماً
+    if (isAdmin && activeLessonCode && activeLessonData) {
+      ensureLessonRosterSynced(activeLessonCode, activeLessonData);
+    }
+
+    renderNineSectionsTabs();
+    populateSectionSelectDropdowns();
+    refreshStudentJoinRosterDropdown();
+    if (activeLessonData) renderQuickSectionPills();
+  }, err => {
+    console.warn("classSections snapshot warning:", err);
+    refreshStudentJoinRosterDropdown();
+  });
+
+  function bufferCurrentSectionTextarea() {
+    const labelEl = document.getElementById("secTabCustomLabel");
+    const textEl = document.getElementById("secTabNamesTextarea");
+    if (!labelEl || !textEl) return;
+    const isTen = activeEditingTabKey === "sec_10";
+    const defaultLbl = isTen ? "المجموعات التعلم التعاوني" : `شعبة ${activeEditingTabKey.replace("sec_", "")}`;
+    const label = labelEl.value.trim() || defaultLbl;
+    const names = textEl.value.split("\n").map(s => s.trim()).filter(Boolean);
+    classSectionsData[activeEditingTabKey] = { label, names };
+  }
+
+  function cleanAndSortCurrentSectionNames() {
+    bufferCurrentSectionTextarea();
+    const cur = classSectionsData[activeEditingTabKey];
+    if (!cur) return;
+    const uniqueSorted = Array.from(new Set(cur.names.map(n => n.replace(/\s+/g, " ").trim()).filter(Boolean)))
+      .sort((a, b) => a.localeCompare(b, "ar"));
+    cur.names = uniqueSorted;
+    renderNineSectionsTabs();
+    showToast(`🧹 تم تنظيف وترتيب ${uniqueSorted.length} اسم بدون تكرار`);
+  }
+
+  function renderNineSectionsTabs() {
+    const bar = document.getElementById("nineSectionsTabButtons");
+    if (!bar) return;
+    let html = "";
+    for (let i = 1; i <= 10; i++) {
+      const key = `sec_${i}`;
+      const info = getSectionDisplayInfo(key);
+      const isEnabled = (key === globalActiveSectionKey);
+      const cls = [
+        "sec-tab-btn",
+        i === 10 ? "groups-tab" : "",
+        key === activeEditingTabKey ? "active" : "",
+        isEnabled ? "is-enabled-roster" : ""
+      ].filter(Boolean).join(" ");
+      html += `<button type="button" class="${cls}" onclick="selectEditingSectionTab('${key}')">${i === 10 ? '🤝 ' : ''}${escapeHtml(info.numberedTitle)} (${info.names.length})${isEnabled ? ' ✓' : ''}</button>`;
+    }
+    bar.innerHTML = html;
+
+    const curInfo = getSectionDisplayInfo(activeEditingTabKey);
+    document.getElementById("secTabLabelFieldTitle").textContent = `عنوان القائمة رقم (${curInfo.num}):`;
+    document.getElementById("secTabCustomLabel").value = curInfo.label;
+    document.getElementById("secTabActiveNameLabel").textContent = curInfo.numberedTitle;
+    document.getElementById("secTabNamesTextarea").value = curInfo.names.join("\n");
+    document.getElementById("secTabCountDisplay").textContent = curInfo.names.length;
+    document.getElementById("secTabEnabledStateText").textContent = (activeEditingTabKey === globalActiveSectionKey)
+      ? "✅ مفعّلة حالياً للطلاب"
+      : "غير مفعّلة";
+    document.getElementById("secTabTextareaTitle").innerHTML = curInfo.isCooperative
+      ? `أسماء مجموعات التعلم التعاوني في <span>${escapeHtml(curInfo.numberedTitle)}</span> (كل مجموعة في سطر):`
+      : `أسماء طلاب <span>${escapeHtml(curInfo.numberedTitle)}</span> (كل اسم في سطر):`;
+  }
+
+  function selectEditingSectionTab(key) {
+    bufferCurrentSectionTextarea();
+    activeEditingTabKey = key;
+    renderNineSectionsTabs();
+  }
+
+  function toggleNineSectionsManager(forceOpen = false) {
+    const card = document.getElementById("nineSectionsManagerCard");
+    if (forceOpen) card.classList.remove("hidden");
+    else card.classList.toggle("hidden");
+    renderNineSectionsTabs();
+  }
+
+  async function syncActiveRosterToLessons(secKey, syncAllActiveLessons = false) {
+    const info = getSectionDisplayInfo(secKey);
+    const allSnap = buildAllSectionsRosterSnapshot();
+    const lessonRosterPayload = {
+      selectedSection: info.key,
+      activeRosterTitle: info.numberedTitle,
+      activeRosterIsCoop: info.isCooperative,
+      activeRosterNames: info.names,
+      allSectionsRoster: allSnap
+    };
+    if (activeLessonCode) {
+      await db.collection("interactiveLessons").doc(activeLessonCode).update(lessonRosterPayload);
+    }
+    if (syncAllActiveLessons) {
+      const activeSnap = await db.collection("interactiveLessons").where("status", "==", "active").get();
+      if (!activeSnap.empty) {
+        const batch = db.batch();
+        activeSnap.docs.forEach(d => batch.update(d.ref, lessonRosterPayload));
+        await batch.commit();
+      }
+    }
+  }
+
+  async function saveCurrentSectionTab(alsoActivate = true) {
+    if (!isAdmin) return;
+    bufferCurrentSectionTextarea();
+
+    const updatePayload = {};
+    for (let i = 1; i <= 10; i++) {
+      const k = `sec_${i}`;
+      const item = classSectionsData[k];
+      if (item) updatePayload[k] = { label: item.label, names: item.names };
+    }
+    if (alsoActivate) {
+      globalActiveSectionKey = activeEditingTabKey;
+      updatePayload.activeSectionKey = activeEditingTabKey;
+    }
+    persistSectionsToLocalCache();
+    lastSyncedRosterSignature = "";
+
+    try {
+      await db.collection("settings").doc("classSections").set(updatePayload, { merge: true });
+      if (alsoActivate) {
+        await syncActiveRosterToLessons(activeEditingTabKey, true);
+      } else {
+        const allSnap = buildAllSectionsRosterSnapshot();
+        const activeSnap = await db.collection("interactiveLessons").where("status", "==", "active").get();
+        if (!activeSnap.empty) {
+          const batch = db.batch();
+          activeSnap.docs.forEach(d => {
+            const dData = d.data() || {};
+            const dSec = normalizeSectionKey(dData.selectedSection || globalActiveSectionKey);
+            const dInfo = getSectionDisplayInfo(dSec);
+            batch.update(d.ref, {
+              selectedSection: dSec,
+              activeRosterTitle: dInfo.numberedTitle,
+              activeRosterIsCoop: dInfo.isCooperative,
+              activeRosterNames: dInfo.names,
+              allSectionsRoster: allSnap
+            });
+          });
+          await batch.commit();
+        }
+      }
+      const info = getSectionDisplayInfo(activeEditingTabKey);
+      const gInfo = getSectionDisplayInfo(globalActiveSectionKey);
+      const topLabelEl = document.getElementById("teacherGlobalActiveRosterLabel");
+      if (topLabelEl) topLabelEl.textContent = `${gInfo.numberedTitle} (${gInfo.names.length})`;
+
+      showToast(alsoActivate
+        ? `✅ تم حفظ وتفعيل (${info.numberedTitle}) (${info.names.length} اسم) وإظهارها للطلاب فوراً`
+        : `💾 تم حفظ جميع القوائم (1-10) ومزامنتها مع الحصص بنجاح`);
+      renderNineSectionsTabs();
+      populateSectionSelectDropdowns();
+      refreshStudentJoinRosterDropdown();
+      if (activeLessonData) renderQuickSectionPills();
+    } catch (err) {
+      console.error("Error saving classSections:", err);
+      showToast("❌ تعذر الحفظ في قاعدة البيانات: " + (err.message || "تحقق من الاتصال"));
+    }
+  }
+
+  function populateSectionSelectDropdowns() {
+    let optionsHtml = "";
+    for (let i = 1; i <= 10; i++) {
+      const key = `sec_${i}`;
+      const info = getSectionDisplayInfo(key);
+      const selectedAttr = (key === globalActiveSectionKey) ? "selected" : "";
+      optionsHtml += `<option value="${key}" ${selectedAttr}>${i === 10 ? '🤝 ' : ''}${escapeHtml(info.numberedTitle)} (${info.names.length})</option>`;
+    }
+    const newSel = document.getElementById("newLessonSectionSelect");
+    if (newSel) newSel.innerHTML = optionsHtml;
+  }
+
+  // التبديل الفوري وتفعيل قائمة الفصل للحصة التفاعلية
+  async function switchLessonActiveSection(secKey) {
+    if (!isAdmin || !activeLessonCode) return;
+    const normalized = normalizeSectionKey(secKey);
+    globalActiveSectionKey = normalized;
+    persistSectionsToLocalCache();
+    lastSyncedRosterSignature = "";
+    const info = getSectionDisplayInfo(normalized);
+    const allSnap = buildAllSectionsRosterSnapshot();
+    try {
+      await Promise.all([
+        db.collection("interactiveLessons").doc(activeLessonCode).update({
+          selectedSection: normalized,
+          activeRosterTitle: info.numberedTitle,
+          activeRosterIsCoop: info.isCooperative,
+          activeRosterNames: info.names,
+          allSectionsRoster: allSnap
+        }),
+        db.collection("settings").doc("classSections").set({ activeSectionKey: normalized }, { merge: true })
+      ]);
+      showToast(`✅ تم تفعيل (${info.numberedTitle}) (${info.names.length}) وإظهارها للطلاب`);
+    } catch (err) {
+      showToast("❌ تعذر تبديل الشعبة: " + err.message);
+    }
+  }
+
+  function renderQuickSectionPills() {
+    const box = document.getElementById("wsQuickSectionPills");
+    if (!box || !activeLessonData) return;
+    const activeSec = normalizeSectionKey(activeLessonData.selectedSection || globalActiveSectionKey);
+    let html = "";
+    for (let i = 1; i <= 10; i++) {
+      const key = `sec_${i}`;
+      const info = getSectionDisplayInfo(key);
+      const isCoop = (i === 10);
+      html += `<button type="button" class="quick-sec-pill ${isCoop ? 'coop-pill' : ''} ${activeSec === key ? 'active' : ''}" onclick="switchLessonActiveSection('${key}')">${isCoop ? '🤝 ' : ''}${escapeHtml(info.numberedTitle)} (${info.names.length})</button>`;
+    }
+    box.innerHTML = html;
+  }
+
+  // حذف جميع المتصلين والاستجابات السابقة لبدء جلسة جديدة نظيفة تماماً
+  async function purgeLessonSessionData(code) {
+    if (!code) return;
+    const lessonRef = db.collection("interactiveLessons").doc(code);
+    const [partSnap, respSnap] = await Promise.all([
+      lessonRef.collection("participants").get(),
+      lessonRef.collection("responses").get()
+    ]);
+    const allDocs = [...partSnap.docs, ...respSnap.docs];
+    for (let i = 0; i < allDocs.length; i += 400) {
+      const batch = db.batch();
+      allDocs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
+  }
+
+  async function clearPreviousSectionResponses() {
+    if (!isAdmin || !activeLessonCode) return;
+    if (!confirm("هل تريد مسح جميع المتصلين السابقين واستجاباتهم لبدء فصل جديد؟")) return;
+    const newRound = Date.now();
+    await purgeLessonSessionData(activeLessonCode);
+    await db.collection("interactiveLessons").doc(activeLessonCode).update({
+      sessionRound: newRound,
+      currentSlide: 0,
+      embedSubSlide: 1,
+      embedSyncVersion: newRound
+    });
+    showToast("🧹 تم مسح المتصلين السابقين والنتائج لبدء الفصل الجديد");
+  }
+
+  function updateMobileRemoteVisibility() {
+    const bar = document.getElementById("mobileTeacherRemoteBar");
+    const show = isAdmin && activeTab === "lessons" && !!activeLessonCode;
+    bar.classList.toggle("active-remote", show);
+    document.body.classList.toggle("has-mobile-remote", show);
+  }
+
+  function updateUIForRole() {
+    document.getElementById("btnShowAddRes").classList.toggle("hidden", !isAdmin);
+    document.getElementById("btnShowAddQuiz").classList.toggle("hidden", !isAdmin);
+    const permBtn = document.getElementById("btnTogglePdfDownloadPerm");
+    if (permBtn) permBtn.classList.toggle("hidden", !isAdmin);
+    if (!isAdmin) {
+      document.getElementById("addResourceCard").classList.add("hidden");
+      document.getElementById("subjectQuizBuilder").classList.add("hidden");
+    }
+    if (activeTab === "lessons") {
+      if (isAdmin) {
+        document.getElementById("studentJoinView").classList.add("hidden");
+        document.getElementById("studentLiveRoom").classList.add("hidden");
+        document.getElementById("teacherStudioView").classList.remove("hidden");
+        loadTeacherLessons();
+      } else {
+        document.getElementById("teacherStudioView").classList.add("hidden");
+        if (!activeLessonCode) {
+          document.getElementById("studentJoinView").classList.remove("hidden");
+          refreshStudentJoinRosterDropdown();
+          watchLessonRosterLive();
+        }
+      }
+    }
+    updateMobileRemoteVisibility();
+    renderResources();
+    renderSubjectQuizzes();
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.getElementById("subjectSection").classList.toggle("hidden", tab === "lessons");
+    document.getElementById("lessonsSection").classList.toggle("hidden", tab !== "lessons");
+    updateMobileRemoteVisibility();
+
+    if (tab === "lessons") { updateUIForRole(); return; }
+
+    document.getElementById("sectionTitle").textContent = `بوابة ${subjectNamesMap[tab] || ""}`;
+    document.getElementById("resTargetSubjectLabel").textContent = subjectNamesMap[tab] || "";
+    document.getElementById("qzTargetSubjectLabel").textContent = subjectNamesMap[tab] || "";
+    document.getElementById("activePublicQuizPlayer").classList.add("hidden");
+    renderResources();
+    renderSubjectQuizzes();
+  }
+
+  function switchSubjectSubView(view) {
+    activeSubjectSubView = view;
+    document.getElementById("subPillFiles").classList.toggle("active", view === "files");
+    document.getElementById("subPillQuizzes").classList.toggle("active", view === "quizzes");
+    document.getElementById("subjectFilesView").classList.toggle("hidden", view !== "files");
+    document.getElementById("subjectQuizzesView").classList.toggle("hidden", view !== "quizzes");
+    document.getElementById("activePublicQuizPlayer").classList.add("hidden");
+    if (view === "quizzes") renderSubjectQuizzes();
+    else renderResources();
+  }
+
+  // --- الموارد والملفات داخل كل مادة (مع زر تحميل مباشر للطلاب والزوار) ---
+  db.collection("resources").orderBy("createdAt", "desc").onSnapshot(snap => {
+    allResources = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderResources();
+  });
+
+  function toggleAddResourceForm() {
+    document.getElementById("resTargetSubjectLabel").textContent = subjectNamesMap[activeTab] || "";
+    document.getElementById("addResourceCard").classList.toggle("hidden");
+  }
+
+  function saveResource() {
+    if (!isAdmin) return;
+    const title = document.getElementById("resTitle").value.trim();
+    const type = document.getElementById("resType").value;
+    const url = document.getElementById("resUrl").value.trim();
+    const desc = document.getElementById("resDesc").value.trim();
+    if (!title || !url) return showToast("يرجى إدخال العنوان والرابط");
+    db.collection("resources").add({
+      category: activeTab, title, type, url, desc,
+      allowDownload: true,
+      uploadedBy: ADMIN_EMAIL,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(() => {
+      showToast("✅ تم رفع ونشر الملف مع إتاحة التحميل للطلاب والزوار");
+      document.getElementById("resTitle").value = "";
+      document.getElementById("resUrl").value = "";
+      document.getElementById("resDesc").value = "";
+      toggleAddResourceForm();
+    });
+  }
+
+  function deleteResource(id) { if (isAdmin && confirm("حذف الملف؟")) db.collection("resources").doc(id).delete(); }
+
+  function setResourceTypeFilter(rType) {
+    activeResourceTypeFilter = rType;
+    document.querySelectorAll("#resourceTypeFilterBar .filter-pill").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.rtype === rType);
+    });
+    renderResources();
+  }
+
+  function renderResources() {
+    const grid = document.getElementById("resourcesGrid");
+    const q = (document.getElementById("searchInput").value || "").toLowerCase();
+    const filtered = allResources.filter(r => {
+      const matchCat = r.category === activeTab;
+      const matchSearch = r.title.toLowerCase().includes(q);
+      const matchType = activeResourceTypeFilter === "all" || (r.type || "") === activeResourceTypeFilter;
+      return matchCat && matchSearch && matchType;
+    });
+    grid.innerHTML = filtered.length ? filtered.map(r => {
+      const linkedQuiz = allPublicQuizzes.find(qz => qz.linkedResourceId === r.id);
+      const directDownloadHref = formatDrivePdfDownload(r.url);
+      const canDownload = publicPdfDownloadAllowed || isAdmin;
+      return `
+      <div class="res-card">
+        <div>
+          <span class="badge">${escapeHtml(r.type || "ملف")}</span>
+          <h3 style="margin:8px 0 4px;">${escapeHtml(r.title)}</h3>
+          <p style="color:var(--muted); font-size:.86rem;">${escapeHtml(r.desc || "")}</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:10px;">
+          <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+            <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="btn btn-dark btn-sm" style="flex:1;">👁️ فتح / عرض</a>
+            ${canDownload ? `<a href="${escapeHtml(directDownloadHref)}" target="_blank" rel="noopener" download class="btn btn-primary btn-sm" style="flex:1;">⬇️ تحميل PDF</a>` : ""}
+            ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="deleteResource('${r.id}')">حذف</button>` : ""}
+          </div>
+          ${linkedQuiz ? `<button class="btn btn-gold btn-sm" onclick="switchSubjectSubView('quizzes'); openSubjectQuiz('${linkedQuiz.id}')">📝 ابدأ اختبار هذا الدرس</button>` : ""}
+        </div>
+      </div>`;
+    }).join("") : `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">لا توجد ملفات مرفوعة في هذا القسم حالياً.</div>`;
+  }
+
+  // --- اختبارات كل مادة ---
+  db.collection("publicQuizzes").orderBy("createdAt", "desc").onSnapshot(snap => {
+    allPublicQuizzes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderSubjectQuizzes();
+    renderResources();
+  });
+
+  function openSubjectQuizBuilder() {
+    switchSubjectSubView("quizzes");
+    gfQuestionCounter = 0;
+    document.getElementById("gfQuestionsList").innerHTML = "";
+    document.getElementById("qzTitle").value = "";
+    document.getElementById("qzDesc").value = "";
+    document.getElementById("qzExternalUrl").value = "";
+    document.getElementById("qzMode").value = "google_form_link";
+    document.getElementById("qzTargetSubjectLabel").textContent = subjectNamesMap[activeTab] || "";
+
+    const files = allResources.filter(r => r.category === activeTab);
+    document.getElementById("qzLinkedResource").innerHTML =
+      `<option value="">-- اختبار عام للمادة (غير مرتبط بملف محدد) --</option>` +
+      files.map(f => `<option value="${f.id}">${escapeHtml(f.title)}</option>`).join("");
+
+    toggleQuizBuilderMode();
+    appendGoogleFormQuestionBlock();
+    document.getElementById("subjectQuizBuilder").classList.remove("hidden");
+  }
+
+  function toggleQuizBuilderMode() {
+    const mode = document.getElementById("qzMode").value;
+    const isInteractive = mode === "interactive_form";
+    document.getElementById("qzExternalUrlGroup").classList.toggle("hidden", isInteractive);
+    document.getElementById("qzInteractiveQuestionsGroup").classList.toggle("hidden", !isInteractive);
+    if (mode === "google_form_link") {
+      document.getElementById("qzExternalUrlLabel").textContent = "رابط اختبار Google Forms (نموذج جوجل)";
+      document.getElementById("qzExternalUrl").placeholder = "https://docs.google.com/forms/d/e/...";
+    } else if (mode === "pdf_exam") {
+      document.getElementById("qzExternalUrlLabel").textContent = "رابط ملف اختبار PDF (من Google Drive مع صلاحية العرض للجميع)";
+      document.getElementById("qzExternalUrl").placeholder = "https://drive.google.com/file/d/...";
+    }
+  }
+
+  function appendGoogleFormQuestionBlock() {
+    gfQuestionCounter++;
+    const idx = gfQuestionCounter;
+    const container = document.getElementById("gfQuestionsList");
+    const div = document.createElement("div");
+    div.className = "gform-q-item";
+    div.id = `gf_block_${idx}`;
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong>سؤال رقم #${idx}</strong>
+        <button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('gf_block_${idx}').remove()">حذف السؤال</button>
+      </div>
+      <div class="form-group"><input type="text" class="input gf-q-text" placeholder="اكتب نص السؤال هنا..." /></div>
+      <div class="grid-2">
+        <input type="text" class="input gf-opt-1" placeholder="الخيار الأول" />
+        <input type="text" class="input gf-opt-2" placeholder="الخيار الثاني" />
+        <input type="text" class="input gf-opt-3" placeholder="الخيار الثالث (اختياري)" />
+        <input type="text" class="input gf-opt-4" placeholder="الخيار الرابع (اختياري)" />
+      </div>
+      <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+        <label style="margin:0;">الإجابة الصحيحة (1 إلى 4):</label>
+        <input type="number" class="input gf-correct" min="1" max="4" value="1" style="width:90px;" />
+      </div>
+    `;
+    container.appendChild(div);
+  }
+
+  function saveSubjectQuiz() {
+    if (!isAdmin) return;
+    const mode = document.getElementById("qzMode").value;
+    const linkedResourceId = document.getElementById("qzLinkedResource").value;
+    const linkedResObj = allResources.find(r => r.id === linkedResourceId);
+    const title = document.getElementById("qzTitle").value.trim();
+    const desc = document.getElementById("qzDesc").value.trim();
+    const externalUrl = document.getElementById("qzExternalUrl").value.trim();
+
+    if (!title) return showToast("يرجى إدخال عنوان الاختبار");
+
+    let questions = [];
+    if (mode === "interactive_form") {
+      document.querySelectorAll(".gform-q-item").forEach(b => {
+        const text = b.querySelector(".gf-q-text").value.trim();
+        const opts = [b.querySelector(".gf-opt-1").value.trim(), b.querySelector(".gf-opt-2").value.trim(), b.querySelector(".gf-opt-3").value.trim(), b.querySelector(".gf-opt-4").value.trim()].filter(Boolean);
+        const correctIndex = Math.max(0, (parseInt(b.querySelector(".gf-correct").value, 10) || 1) - 1);
+        if (text && opts.length >= 2) questions.push({ text, options: opts, correctIndex });
+      });
+      if (!questions.length) return showToast("أدخل سؤالاً واحداً مكتمل الخيارات على الأقل");
+    } else {
+      if (!externalUrl) return showToast("يرجى إدخال رابط الاختبار أو ملف PDF");
+    }
+
+    db.collection("publicQuizzes").add({
+      category: activeTab,
+      mode,
+      externalUrl: externalUrl || "",
+      linkedResourceId: linkedResourceId || "",
+      linkedResourceTitle: linkedResObj ? linkedResObj.title : "",
+      title, desc, questions,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(() => {
+      showToast("✅ تم نشر الاختبار في تبويب اختبارات المادة للزوار");
+      document.getElementById("subjectQuizBuilder").classList.add("hidden");
+    });
+  }
+
+  function deletePublicQuiz(id) { if (isAdmin && confirm("حذف الاختبار؟")) db.collection("publicQuizzes").doc(id).delete(); }
+
+  function renderSubjectQuizzes() {
+    const grid = document.getElementById("subjectQuizzesGrid");
+    const list = allPublicQuizzes.filter(q => q.category === activeTab);
+    const canDownload = publicPdfDownloadAllowed || isAdmin;
+
+    grid.innerHTML = list.length ? list.map(q => {
+      const mode = q.mode || "interactive_form";
+      const modeBadge = mode === "google_form_link" ? "🔗 نموذج جوجل (Google Form)"
+        : mode === "pdf_exam" ? "📑 اختبار ملف PDF"
+        : `📋 اختبار تفاعلي (${(q.questions || []).length} أسئلة)`;
+      const pdfDl = mode === "pdf_exam" ? formatDrivePdfDownload(q.externalUrl) : "";
+
+      return `
+      <div class="res-card" style="border-top:4px solid var(--gold);">
+        <div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+            <span class="badge" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">${modeBadge}</span>
+          </div>
+          <h3 style="margin:8px 0 4px;">${escapeHtml(q.title)}</h3>
+          ${q.linkedResourceTitle ? `<div style="font-size:.82rem; color:var(--accent-hover); font-weight:700;">📎 مرتبط بدرس: ${escapeHtml(q.linkedResourceTitle)}</div>` : ""}
+          <p style="color:var(--muted); font-size:.86rem;">${escapeHtml(q.desc || "")}</p>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:6px; border-top:1px solid var(--border); padding-top:10px; flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openSubjectQuiz('${q.id}')">🚀 فتح الاختبار</button>
+          ${mode === "pdf_exam" && canDownload ? `<a href="${escapeHtml(pdfDl)}" target="_blank" rel="noopener" download class="btn btn-primary btn-sm">⬇️ تحميل PDF</a>` : ""}
+          ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="deletePublicQuiz('${q.id}')">حذف</button>` : ""}
+        </div>
+      </div>`;
+    }).join("") : `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">لا توجد اختبارات مضافة في هذه المادة حالياً.</div>`;
+  }
+
+  function openSubjectQuiz(id) {
+    const q = allPublicQuizzes.find(x => x.id === id);
+    if (!q) return;
+    const mode = q.mode || "interactive_form";
+    const box = document.getElementById("activePublicQuizPlayer");
+    const canDownload = publicPdfDownloadAllowed || isAdmin;
+    box.classList.remove("hidden");
+
+    if (mode === "google_form_link") {
+      const embedGForm = q.externalUrl.includes("?") ? `${q.externalUrl}&embedded=true` : `${q.externalUrl}?embedded=true`;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 style="margin:0; font-size:1.3rem;">🔗 ${escapeHtml(q.title)}</h3>
+            <p style="margin:4px 0 0; color:var(--muted);">${escapeHtml(q.desc || "")}</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="${escapeHtml(q.externalUrl)}" target="_blank" rel="noopener" class="btn btn-gold btn-sm">↗️ فتح الاختبار في صفحة مستقلة</a>
+            <button class="btn btn-light btn-sm" onclick="document.getElementById('activePublicQuizPlayer').classList.add('hidden')">إغلاق</button>
+          </div>
+        </div>
+        <iframe class="embed-frame" style="height:680px;" src="${escapeHtml(embedGForm)}" allowfullscreen></iframe>
+      `;
+    } else if (mode === "pdf_exam") {
+      const pdfView = formatDrivePdfPreview(q.externalUrl);
+      const pdfDl = formatDrivePdfDownload(q.externalUrl);
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 style="margin:0; font-size:1.3rem;">📑 ${escapeHtml(q.title)}</h3>
+            <p style="margin:4px 0 0; color:var(--muted);">${escapeHtml(q.desc || "")}</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            ${canDownload ? `<a href="${escapeHtml(pdfDl)}" target="_blank" rel="noopener" download class="btn btn-primary btn-sm">⬇️ تحميل ملف PDF</a>` : ""}
+            <a href="${escapeHtml(pdfView)}" target="_blank" rel="noopener" class="btn btn-dark btn-sm">↗️ فتح ملء الشاشة</a>
+            <button class="btn btn-light btn-sm" onclick="document.getElementById('activePublicQuizPlayer').classList.add('hidden')">إغلاق</button>
+          </div>
+        </div>
+        <iframe class="embed-frame" style="height:680px;" src="${escapeHtml(pdfView)}" allowfullscreen></iframe>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0; font-size:1.3rem;">📋 ${escapeHtml(q.title)}</h3>
+            <p style="margin:4px 0 0; color:var(--muted);">${escapeHtml(q.desc || "")}</p>
+          </div>
+          <button class="btn btn-light btn-sm" onclick="document.getElementById('activePublicQuizPlayer').classList.add('hidden')">إغلاق</button>
+        </div>
+        ${(q.questions || []).map((item, qi) => `
+          <div style="margin-bottom:16px; padding:14px; background:#f8fafc; border-radius:12px; border:1px solid var(--border);">
+            <div style="font-weight:800; font-size:1.15rem; margin-bottom:10px;">${qi + 1}. ${escapeHtml(item.text)}</div>
+            ${item.options.map((opt, oi) => `
+              <label class="option-item" style="margin-bottom:8px; font-size:1.05rem;">
+                <input type="radio" name="pq_ans_${qi}" value="${oi}" /> <span>${escapeHtml(opt)}</span>
+              </label>`).join("")}
+          </div>`).join("")}
+        <button class="btn btn-primary" style="font-size:1.05rem; padding:12px 24px;" onclick="gradePublicQuiz('${q.id}')">✅ إرسال الإجابات وعرض الدرجة</button>
+        <div id="pqResultBanner" style="margin-top:16px;"></div>
+      `;
+    }
+    box.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function gradePublicQuiz(id) {
+    const q = allPublicQuizzes.find(x => x.id === id);
+    let score = 0;
+    (q.questions || []).forEach((item, qi) => {
+      const checked = document.querySelector(`input[name="pq_ans_${qi}"]:checked`);
+      if (checked && parseInt(checked.value, 10) === item.correctIndex) score++;
+    });
+    const pct = Math.round((score / q.questions.length) * 100);
+    document.getElementById("pqResultBanner").innerHTML = `
+      <div style="background:#dcfce7; border:2px solid var(--success); color:#14532d; padding:18px; border-radius:12px; font-weight:800; font-size:1.2rem;">
+        🎉 نتيجتك النهائية: ${score} من ${q.questions.length} (${pct}%)
+      </div>`;
+  }
+
+  // =========================================================
+  // نظام الحصص التفاعلية ومتابعة حضور وخروج الطالب لحظياً
+  // =========================================================
+
+  function isParticipantExited(p) {
+    if (!p) return false;
+    if (p.online === false) return true;
+    if (p.lastSeen && typeof p.lastSeen.toMillis === "function") {
+      return (Date.now() - p.lastSeen.toMillis()) > 22000;
+    }
+    return false;
+  }
+
+  function renderParticipantsList() {
+    const countEl = document.getElementById("participantsCount");
+    const listEl = document.getElementById("participantsList");
+    const alertEl = document.getElementById("exitedParticipantsAlert");
+    const exitedCountEl = document.getElementById("exitedParticipantsCount");
+    if (!countEl || !listEl) return;
+
+    countEl.textContent = lessonParticipants.length;
+    let exitedTotal = 0;
+
+    if (!lessonParticipants.length) {
+      if (alertEl) alertEl.classList.add("hidden");
+      listEl.innerHTML = `<span style="color:var(--muted); font-size:.84rem;">في انتظار انضمام الطلاب...</span>`;
+      return;
+    }
+
+    listEl.innerHTML = lessonParticipants.map(p => {
+      const exited = isParticipantExited(p);
+      if (exited) exitedTotal++;
+      return exited
+        ? `<span class="badge participant-badge-exited" title="خرج الطالب من شاشة النشاط أثناء البث">🔴 ⚠️ ${escapeHtml(p.name)} (خرج من النشاط)</span>`
+        : `<span class="badge participant-badge-online" title="متصل داخل النشاط الآن">🟢 👤 ${escapeHtml(p.name)}</span>`;
+    }).join("");
+
+    if (alertEl && exitedCountEl) {
+      exitedCountEl.textContent = exitedTotal;
+      alertEl.classList.toggle("hidden", exitedTotal === 0);
+    }
+  }
+
+  // تحديث دوري كل 6 ثوانٍ للتحقق من أي انقطاع مفاجئ للطالب
+  setInterval(() => {
+    if (isAdmin && activeLessonCode) {
+      renderParticipantsList();
+      renderLiveResponses();
+      renderLeaderboards();
+    }
+  }, 6000);
+
+  function setStudentPresenceState(isOnline) {
+    if (isAdmin || !activeLessonCode) return;
+    const ref = db.collection("interactiveLessons").doc(activeLessonCode).collection("participants").doc(studentSessionId);
+    const payload = isOnline
+      ? { online: true, lastSeen: firebase.firestore.FieldValue.serverTimestamp() }
+      : { online: false, leftAt: firebase.firestore.FieldValue.serverTimestamp() };
+    ref.set(payload, { merge: true }).catch(() => {});
+  }
+
+  function startStudentPresenceTracking() {
+    stopStudentPresenceTracking();
+    studentHeartbeatTimer = setInterval(() => {
+      if (!isAdmin && activeLessonCode && !document.hidden) {
+        setStudentPresenceState(true);
+      }
+    }, 8000);
+  }
+
+  function stopStudentPresenceTracking() {
+    if (studentHeartbeatTimer) {
+      clearInterval(studentHeartbeatTimer);
+      studentHeartbeatTimer = null;
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!isAdmin && activeLessonCode) {
+      setStudentPresenceState(!document.hidden);
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (!isAdmin && activeLessonCode) {
+      setStudentPresenceState(false);
+    }
+  });
+
+  window.addEventListener("beforeunload", () => {
+    if (!isAdmin && activeLessonCode) {
+      setStudentPresenceState(false);
+    }
+  });
+
+  // ربط قائمة الفصل المفعّلة بشاشة دخول الطالب مباشرة
+  let watchedJoinLessonData = null;
+  let watchedJoinCode = "";
+
+  function getActiveRosterForLesson(lessonDocData) {
+    const rawKey = (lessonDocData && lessonDocData.selectedSection)
+      ? lessonDocData.selectedSection
+      : globalActiveSectionKey;
+    const info = getSectionDisplayInfo(rawKey);
+    if (info.names && info.names.length > 0) {
+      return info;
+    }
+    if (lessonDocData && Array.isArray(lessonDocData.activeRosterNames) && lessonDocData.activeRosterNames.length > 0) {
+      return {
+        ...info,
+        numberedTitle: lessonDocData.activeRosterTitle || info.numberedTitle,
+        isCooperative: typeof lessonDocData.activeRosterIsCoop === "boolean" ? lessonDocData.activeRosterIsCoop : info.isCooperative,
+        names: lessonDocData.activeRosterNames
+      };
+    }
+    if (lessonDocData && lessonDocData.allSectionsRoster && lessonDocData.allSectionsRoster[info.key]) {
+      const snapSec = lessonDocData.allSectionsRoster[info.key];
+      if (Array.isArray(snapSec.names) && snapSec.names.length > 0) {
+        return {
+          ...info,
+          label: snapSec.label || info.label,
+          numberedTitle: `${info.num}. ${snapSec.label || info.label}`,
+          names: snapSec.names
+        };
+      }
+    }
+    return info;
+  }
+
+  function refreshStudentJoinRosterDropdown() {
+    const info = getActiveRosterForLesson(watchedJoinLessonData);
+    const titleEl = document.getElementById("studentRosterSectionTitle");
+    const badgeEl = document.getElementById("studentActiveRosterBadge");
+    const selEl = document.getElementById("studentRosterDropdown");
+    const emptyHintEl = document.getElementById("studentEmptyRosterHint");
+    const matchHintEl = document.getElementById("studentLessonMatchHint");
+    if (!selEl) return;
+
+    if (matchHintEl) {
+      if (!watchedJoinCode) {
+        matchHintEl.innerHTML = "";
+      } else if (watchedJoinLessonData) {
+        matchHintEl.innerHTML = `<span style="color:var(--success);">✅ حصة: ${escapeHtml(watchedJoinLessonData.title || watchedJoinCode)}</span>`;
+      } else if (watchedJoinCode.length >= 2) {
+        matchHintEl.innerHTML = `<span style="color:#b45309;">🔍 جاري التحقق من الكود أو لم يتم العثور على حصة بهذا الكود</span>`;
+      }
+    }
+
+    if (badgeEl) badgeEl.textContent = info.numberedTitle;
+    if (titleEl) {
+      titleEl.textContent = info.isCooperative
+        ? `2. اختر اسم مجموعتك (${info.numberedTitle}):`
+        : `2. اختر اسمك من قائمة الفصل المفعّلة (${info.numberedTitle}):`;
+    }
+
+    const prevSelected = selEl.value;
+    const placeholderText = info.isCooperative
+      ? `-- اختر اسم المجموعة (${info.names.length} مجموعات) --`
+      : `-- اختر اسمك من ${escapeHtml(info.numberedTitle)} (${info.names.length} طالب) --`;
+
+    selEl.innerHTML = `<option value="">${placeholderText}</option>` +
+      info.names.map(n => `<option value="${escapeAttr(n)}">${info.isCooperative ? '🤝 مجموعة ' : ''}${escapeHtml(n)}</option>`).join("");
+
+    if (prevSelected && info.names.includes(prevSelected)) {
+      selEl.value = prevSelected;
+    }
+
+    if (emptyHintEl) {
+      emptyHintEl.classList.toggle("hidden", info.names.length > 0);
+    }
+  }
+
+  function watchLessonRosterLive() {
+    const inputEl = document.getElementById("lessonCodeInput");
+    if (!inputEl) return;
+    const code = normalizeLessonCode(inputEl.value);
+    if (code === watchedJoinCode) return;
+    watchedJoinCode = code;
+    watchedJoinLessonData = null;
+    if (unsubJoinRoster) { unsubJoinRoster(); unsubJoinRoster = null; }
+
+    refreshStudentJoinRosterDropdown();
+    if (code.length < 2) return;
+
+    unsubJoinRoster = db.collection("interactiveLessons").doc(code).onSnapshot(snap => {
+      watchedJoinLessonData = snap.exists ? snap.data() : null;
+      refreshStudentJoinRosterDropdown();
+    }, err => {
+      console.warn("watchLessonRosterLive error:", err);
+      refreshStudentJoinRosterDropdown();
+    });
+  }
+
+  function openCreateLessonForm() {
+    populateSectionSelectDropdowns();
+    document.getElementById("createLessonCard").classList.remove("hidden");
+  }
+
+  async function createNewLesson() {
+    if (!isAdmin) return;
+    const title = document.getElementById("newLessonTitle").value.trim();
+    const rawCode = normalizeLessonCode(document.getElementById("newLessonCode").value).replace(/[^A-Z0-9_-]/g, "");
+    const subject = document.getElementById("newLessonSubject").value;
+    const selectedSection = normalizeSectionKey(document.getElementById("newLessonSectionSelect").value);
+    if (!title || !rawCode) return showToast("أدخل عنوان الحصة وكود الحصة");
+    const docRef = db.collection("interactiveLessons").doc(rawCode);
+    if ((await docRef.get()).exists) return showToast("⚠️ هذا الكود مستخدم مسبقاً");
+    const nowRound = Date.now();
+    globalActiveSectionKey = selectedSection;
+    persistSectionsToLocalCache();
+    const info = getSectionDisplayInfo(selectedSection);
+    const allSnap = buildAllSectionsRosterSnapshot();
+    await Promise.all([
+      docRef.set({
+        title, code: rawCode, subject, selectedSection,
+        activeRosterTitle: info.numberedTitle,
+        activeRosterIsCoop: info.isCooperative,
+        activeRosterNames: info.names,
+        allSectionsRoster: allSnap,
+        status: "active", interactionLocked: false, prepMode: false,
+        sessionRound: nowRound,
+        currentSlide: 0, embedSubSlide: 1, embedSyncVersion: nowRound, slides: [],
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }),
+      db.collection("settings").doc("classSections").set({ activeSectionKey: selectedSection }, { merge: true })
+    ]);
+    document.getElementById("newLessonTitle").value = "";
+    document.getElementById("newLessonCode").value = "";
+    document.getElementById("createLessonCard").classList.add("hidden");
+    openTeacherWorkspace(rawCode);
+  }
+
+  async function duplicateLessonCard(oldCode) {
+    if (!isAdmin) return;
+    const snap = await db.collection("interactiveLessons").doc(oldCode).get();
+    if (!snap.exists) return;
+    const orig = snap.data();
+    const newTitle = prompt("أدخل اسم الحصة / النشاط الجديد بعد النسخ:", orig.title + " (نسخة)");
+    if (!newTitle || !newTitle.trim()) return;
+    const rawNewCode = prompt("أدخل كود الحصة الجديد (أحرف إنجليزية وأرقام):", oldCode + "_2");
+    if (!rawNewCode || !rawNewCode.trim()) return;
+    const cleanCode = normalizeLessonCode(rawNewCode).replace(/[^A-Z0-9_-]/g, "");
+    const newDocRef = db.collection("interactiveLessons").doc(cleanCode);
+    if ((await newDocRef.get()).exists) return showToast("⚠️ هذا الكود مستخدم مسبقاً، اختر كوداً آخر");
+
+    const nowRound = Date.now();
+    const secKey = normalizeSectionKey(orig.selectedSection || globalActiveSectionKey);
+    const info = getSectionDisplayInfo(secKey);
+    await newDocRef.set({
+      ...orig,
+      title: newTitle.trim(),
+      code: cleanCode,
+      selectedSection: secKey,
+      activeRosterTitle: info.numberedTitle,
+      activeRosterIsCoop: info.isCooperative,
+      activeRosterNames: info.names,
+      allSectionsRoster: buildAllSectionsRosterSnapshot(),
+      status: "active",
+      sessionRound: nowRound,
+      currentSlide: 0,
+      embedSubSlide: 1,
+      embedSyncVersion: nowRound,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    showToast("✅ تم نسخ الحصة بالاسم الجديد!");
+    openTeacherWorkspace(cleanCode);
+  }
+
+  async function renameLessonByCode(code, currentTitle) {
+    if (!isAdmin) return;
+    const nextTitle = prompt("تعديل اسم الحصة / النشاط:", currentTitle);
+    if (!nextTitle || !nextTitle.trim()) return;
+    await db.collection("interactiveLessons").doc(code).update({ title: nextTitle.trim() });
+    showToast("✅ تم تعديل اسم الحصة");
+  }
+
+  function renameActiveLesson() {
+    if (!activeLessonCode || !activeLessonData) return;
+    renameLessonByCode(activeLessonCode, activeLessonData.title);
+  }
+
+  function loadTeacherLessons() {
+    if (!isAdmin) return;
+    if (unsubTeacherLessons) unsubTeacherLessons();
+    unsubTeacherLessons = db.collection("interactiveLessons").orderBy("createdAt", "desc").onSnapshot(snap => {
+      const list = document.getElementById("teacherLessonsList");
+      list.innerHTML = snap.empty ? `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">لا توجد حصص بعد.</div>` : snap.docs.map(doc => {
+        const d = doc.data(), closed = d.status === "closed";
+        if (!closed) {
+          ensureLessonRosterSynced(d.code, d);
+        }
+        const qrSrc = getLessonQrUrl(d.code, 120);
+        const secInfo = getActiveRosterForLesson(d);
+
+        return `
+          <div class="res-card" style="border-top:4px solid ${closed ? '#94a3b8' : 'var(--gold)'};">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <span class="badge" style="background:#fef3c7; color:#92400e;">كود: ${d.code}</span>
+                  <span class="badge">${secInfo.isCooperative ? '🤝 ' : ''}${escapeHtml(secInfo.numberedTitle)} (${secInfo.names.length})</span>
+                  <span style="font-size:.8rem; font-weight:700; color:${closed ? 'var(--danger)' : 'var(--success)'};">${closed ? '🔴 مغلقة' : '🟢 نشطة'}</span>
+                </div>
+                <h3 style="margin:4px 0;">${escapeHtml(d.title)}</h3>
+                <p style="margin:0; color:var(--muted); font-size:.84rem;">عدد الشرائح والأنشطة: ${(d.slides || []).length}</p>
+              </div>
+              <div class="qr-box" onclick="openQrModal('${d.code}')" title="اضغط لتكبير الباركود">
+                <img src="${qrSrc}" alt="QR" style="width:68px; height:68px; display:block;" />
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; border-top:1px solid var(--border); padding-top:10px;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openTeacherWorkspace('${d.code}')">🎛️ إدارة وبث</button>
+              <button class="btn btn-light btn-sm" onclick="duplicateLessonCard('${d.code}')" title="نسخ الحصة وتعديل اسمها">📋 نسخ</button>
+              <button class="btn btn-light btn-sm" onclick="renameLessonByCode('${d.code}', '${escapeAttr(d.title)}')" title="تعديل اسم الحصة">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteLesson('${d.code}')">حذف</button>
+            </div>
+          </div>`;
+      }).join("");
+    });
+  }
+
+  function deleteLesson(code) { if (isAdmin && confirm("حذف الحصة نهائياً؟")) db.collection("interactiveLessons").doc(code).delete(); }
+
+  function openTeacherWorkspace(code) {
+    activeLessonCode = code;
+    forceShowAnswersOnTeacherScreen = false;
+    showScoreboardOnTeacherScreen = false;
+    document.getElementById("teacherLessonsList").classList.add("hidden");
+    document.getElementById("teacherActiveWorkspace").classList.remove("hidden");
+    const directUrl = `${getPlatformBaseUrl()}/?lesson=${code}`;
+    document.getElementById("wsDirectLinkText").textContent = directUrl;
+    document.getElementById("wsQrImg").src = getLessonQrUrl(code, 140);
+    updateMobileRemoteVisibility();
+
+    if (unsubLesson) unsubLesson(); if (unsubParticipants) unsubParticipants(); if (unsubResponses) unsubResponses();
+
+    unsubLesson = db.collection("interactiveLessons").doc(code).onSnapshot(doc => {
+      if (!doc.exists) return;
+      activeLessonData = doc.data();
+      ensureLessonRosterSynced(code, activeLessonData);
+      renderTeacherWorkspace();
+    });
+    unsubParticipants = db.collection("interactiveLessons").doc(code).collection("participants").onSnapshot(snap => {
+      lessonParticipants = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderParticipantsList();
+      renderLeaderboards();
+      renderLiveResponses();
+    });
+    unsubResponses = db.collection("interactiveLessons").doc(code).collection("responses").onSnapshot(snap => {
+      lessonResponses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderLiveResponses();
+      renderLeaderboards();
+    });
+  }
+
+  function closeWorkspace() {
+    activeLessonCode = null; activeLessonData = null;
+    if (unsubLesson) unsubLesson(); if (unsubParticipants) unsubParticipants(); if (unsubResponses) unsubResponses();
+    document.getElementById("teacherActiveWorkspace").classList.add("hidden");
+    document.getElementById("teacherLessonsList").classList.remove("hidden");
+    updateMobileRemoteVisibility();
+  }
+
+  function copyLessonLink() {
+    navigator.clipboard.writeText(`${getPlatformBaseUrl()}/?lesson=${activeLessonCode}`).then(() => showToast("🔗 تم نسخ رابط الحصة للطلاب"));
+  }
+  function toggleInteractionLock() { db.collection("interactiveLessons").doc(activeLessonCode).update({ interactionLocked: !activeLessonData.interactionLocked }); }
+
+  // عند إغلاق الحصة وإعادة فتحها لفصل آخر: إزالة جميع المتصلين السابقين ونتائجهم تلقائياً
+  async function toggleLessonStatus() {
+    if (!isAdmin || !activeLessonCode || !activeLessonData) return;
+    const isCurrentlyClosed = activeLessonData.status === "closed";
+    const nextStatus = isCurrentlyClosed ? "active" : "closed";
+    const newRound = Date.now();
+    const secKey = normalizeSectionKey(activeLessonData.selectedSection || globalActiveSectionKey);
+    const info = getSectionDisplayInfo(secKey);
+
+    await purgeLessonSessionData(activeLessonCode);
+
+    if (nextStatus === "active") {
+      await db.collection("interactiveLessons").doc(activeLessonCode).update({
+        status: "active",
+        selectedSection: secKey,
+        activeRosterTitle: info.numberedTitle,
+        activeRosterIsCoop: info.isCooperative,
+        activeRosterNames: info.names,
+        allSectionsRoster: buildAllSectionsRosterSnapshot(),
+        sessionRound: newRound,
+        currentSlide: 0,
+        embedSubSlide: 1,
+        embedSyncVersion: newRound
+      });
+      showToast("🟢 تم فتح الحصة لفصل جديد وإزالة جميع المتصلين والنتائج السابقة");
+    } else {
+      await db.collection("interactiveLessons").doc(activeLessonCode).update({
+        status: "closed",
+        sessionRound: newRound
+      });
+      showToast("🔴 تم إغلاق الحصة ومسح قائمة المتصلين السابقين");
+    }
+  }
+
+  function toggleTeacherAnswersVisibility() {
+    forceShowAnswersOnTeacherScreen = !forceShowAnswersOnTeacherScreen;
+    renderTeacherWorkspace();
+  }
+
+  function toggleScoreboardPrivacy() {
+    showScoreboardOnTeacherScreen = !showScoreboardOnTeacherScreen;
+    renderLeaderboards();
+  }
+
+  function togglePrepMode() {
+    const nextPrep = !activeLessonData.prepMode;
+    if (!nextPrep) forceShowAnswersOnTeacherScreen = false;
+    db.collection("interactiveLessons").doc(activeLessonCode).update({ prepMode: nextPrep })
+      .then(() => showToast(nextPrep
+        ? "👁️‍🗨️ وضع الإعداد والمراجعة: الشرائح مخفية عن الطلاب وتظهر الإجابات لك للمراجعة"
+        : "🚀 وضع العرض المباشر للطلاب: تم إخفاء الإجابات ولخبطة المزاوجة للعرض أمام الفصل"));
+  }
+
+  function resetAllBuilderInputs() {
+    editingSlideIndex = null;
+    finalExamDraftQuestions = [];
+    teacherMapPinCoords = null;
+    builderMapPanMode = false;
+    document.getElementById("sbTitle").value = "";
+    document.getElementById("sbPoints").value = "5";
+    document.getElementById("sbBody").value = "";
+    document.getElementById("sbUrl").value = "";
+    document.getElementById("sbOptions").value = "";
+    document.getElementById("sbCorrect").value = "1";
+    document.getElementById("sbMatchPairs").value = "";
+    document.getElementById("sbWordBank").value = "";
+    document.getElementById("sbBlankSentences").value = "";
+    document.getElementById("sbMapPreviewImg").classList.add("hidden");
+    document.getElementById("sbMapPreviewIframe").classList.add("hidden");
+    document.getElementById("sbMapGmapsHelper").classList.add("hidden");
+    document.getElementById("sbTeacherPin").classList.add("hidden");
+    document.getElementById("sbMapCoordsText").textContent = "انقر على الموقع الصحيح فوق الخريطة";
+    document.getElementById("feCount").textContent = "0";
+    ["feQText", "feOpt1", "feOpt2", "feOpt3", "feOpt4"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("feQPoints").value = "2";
+    document.getElementById("feCorrect").value = "1";
+  }
+
+  function openNewSlideBuilder() {
+    resetAllBuilderInputs();
+    document.getElementById("sbHeaderTitle").textContent = "إضافة شريحة أو نشاط جديد";
+    document.getElementById("slideBuilderBox").classList.remove("hidden");
+    updateBuilderFields();
+  }
+
+  function editSlideAt(idx, focusTitle = false) {
+    const s = (activeLessonData.slides || [])[idx];
+    if (!s) return;
+    resetAllBuilderInputs();
+    editingSlideIndex = idx;
+    document.getElementById("sbHeaderTitle").textContent = `✏️ تعديل الشريحة / النشاط رقم ${idx + 1}`;
+    document.getElementById("sbType").value = s.type;
+    document.getElementById("sbTitle").value = s.title || "";
+    document.getElementById("sbPoints").value = s.points || 0;
+    document.getElementById("sbBody").value = s.body || "";
+    document.getElementById("sbUrl").value = s.url || "";
+    document.getElementById("slideBuilderBox").classList.remove("hidden");
+    updateBuilderFields();
+
+    if (s.options) document.getElementById("sbOptions").value = s.options.join("\n");
+    if (s.correctIndices) document.getElementById("sbCorrect").value = s.correctIndices.map(i => i + 1).join(",");
+    if (s.pairs) document.getElementById("sbMatchPairs").value = s.pairs.map(p => `${p.left} = ${p.right}`).join("\n");
+    if (s.wordBank) document.getElementById("sbWordBank").value = s.wordBank.join("، ");
+    if (s.sentences) document.getElementById("sbBlankSentences").value = s.sentences.join("\n");
+    if (s.targetCoords) {
+      teacherMapPinCoords = s.targetCoords;
+      previewBuilderMap();
+      const pin = document.getElementById("sbTeacherPin");
+      pin.style.left = s.targetCoords.x + "%"; pin.style.top = s.targetCoords.y + "%"; pin.classList.remove("hidden");
+      document.getElementById("sbMapCoordsText").textContent = `X: ${s.targetCoords.x}% , Y: ${s.targetCoords.y}%`;
+    }
+    if (s.examQuestions) { finalExamDraftQuestions = [...s.examQuestions]; document.getElementById("feCount").textContent = finalExamDraftQuestions.length; }
+    if (focusTitle) {
+      const titleInput = document.getElementById("sbTitle");
+      titleInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { titleInput.focus(); titleInput.select(); }, 150);
+    }
+  }
+
+  function duplicateSlideAt(idx) {
+    const slides = [...(activeLessonData.slides || [])];
+    const orig = slides[idx];
+    if (!orig) return;
+    const copy = JSON.parse(JSON.stringify(orig));
+    copy.id = "sl_" + Date.now();
+    copy.title = copy.title + " (نسخة)";
+    slides.splice(idx + 1, 0, copy);
+    db.collection("interactiveLessons").doc(activeLessonCode).update({
+      slides,
+      currentSlide: idx + 1,
+      embedSubSlide: 1,
+      embedSyncVersion: Date.now(),
+      revision: Date.now()
+    }).then(() => {
+      showToast("📋 تم نسخ النشاط! عدّل اسمه الآن ثم اضغط حفظ");
+      editSlideAt(idx + 1, true);
+    });
+  }
+
+  function closeSlideBuilder() {
+    resetAllBuilderInputs();
+    document.getElementById("slideBuilderBox").classList.add("hidden");
+  }
+
+  function updateBuilderFields() {
+    const t = document.getElementById("sbType").value;
+    ["sbUrlGroup", "sbOptionsGroup", "sbMatchGroup", "sbMapGroup", "sbBlanksGroup", "sbFinalExamGroup"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    document.getElementById("sbPointsGroup").classList.toggle("hidden", ["image", "embed", "pdf_doc", "link_embed", "video", "content"].includes(t));
+
+    if (["image", "embed", "pdf_doc", "link_embed", "video"].includes(t)) {
+      document.getElementById("sbUrlGroup").classList.remove("hidden");
+      const labels = {
+        image: "رابط الصورة المباشر (من Google Drive أو رابط صورة)",
+        embed: "رابط العرض التقديمي (Google Slides / PowerPoint)",
+        pdf_doc: "رابط ملف PDF (من Google Drive مع صلاحية المشاهدة للجميع)",
+        link_embed: "رابط اللعبة أو النشاط التفاعلي",
+        video: "رابط فيديو يوتيوب"
+      };
+      document.getElementById("sbUrlLabel").textContent = labels[t] || "الرابط المباشر";
+    }
+    if (["mcq", "multi_select", "tf", "poll"].includes(t)) {
+      document.getElementById("sbOptionsGroup").classList.remove("hidden");
+      document.getElementById("sbCorrectGroup").classList.toggle("hidden", t === "poll");
+      if (t === "tf" && !document.getElementById("sbOptions").value) document.getElementById("sbOptions").value = "صح\nخطأ";
+    }
+    if (t === "match") document.getElementById("sbMatchGroup").classList.remove("hidden");
+    if (t === "map_pin") {
+      document.getElementById("sbUrlGroup").classList.remove("hidden");
+      document.getElementById("sbUrlLabel").textContent = "رابط خريطة Google Maps أو اسم الموقع/الإحداثيات أو رابط صورة خريطة:";
+      document.getElementById("sbMapGroup").classList.remove("hidden");
+      previewBuilderMap();
+    }
+    if (t === "fill_blanks") document.getElementById("sbBlanksGroup").classList.remove("hidden");
+    if (t === "final_exam") document.getElementById("sbFinalExamGroup").classList.remove("hidden");
+  }
+
+  function previewBuilderMap() {
+    if (document.getElementById("sbType").value !== "map_pin") return;
+    const raw = document.getElementById("sbUrl").value.trim();
+    const parsed = parseMapSource(raw);
+    const imgEl = document.getElementById("sbMapPreviewImg");
+    const ifrEl = document.getElementById("sbMapPreviewIframe");
+    const helperEl = document.getElementById("sbMapGmapsHelper");
+
+    imgEl.classList.add("hidden");
+    ifrEl.classList.add("hidden");
+    helperEl.classList.toggle("hidden", !parsed.needsHint);
+
+    if (parsed.kind === "gmaps") {
+      ifrEl.src = parsed.src;
+      ifrEl.classList.remove("hidden");
+    } else if (parsed.kind === "image") {
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = parsed.fallbackSrc; };
+      imgEl.src = parsed.src;
+      imgEl.classList.remove("hidden");
+    }
+  }
+
+  function setTeacherMapPin(e) {
+    if (builderMapPanMode) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    teacherMapPinCoords = { x, y };
+    const pin = document.getElementById("sbTeacherPin");
+    pin.style.left = x + "%"; pin.style.top = y + "%"; pin.classList.remove("hidden");
+    document.getElementById("sbMapCoordsText").textContent = `X: ${x}% , Y: ${y}%`;
+  }
+
+  function addQuestionToFinalExamDraft() {
+    const text = document.getElementById("feQText").value.trim();
+    const pts = parseInt(document.getElementById("feQPoints").value, 10) || 2;
+    const opts = [document.getElementById("feOpt1").value.trim(), document.getElementById("feOpt2").value.trim(), document.getElementById("feOpt3").value.trim(), document.getElementById("feOpt4").value.trim()].filter(Boolean);
+    const correctIndex = Math.max(0, (parseInt(document.getElementById("feCorrect").value, 10) || 1) - 1);
+    if (!text || opts.length < 2) return showToast("أدخل السؤال وخيارين على الأقل");
+    finalExamDraftQuestions.push({ text, points: pts, options: opts, correctIndex });
+    document.getElementById("feCount").textContent = finalExamDraftQuestions.length;
+    ["feQText", "feOpt1", "feOpt2", "feOpt3", "feOpt4"].forEach(id => document.getElementById(id).value = "");
+    showToast("✅ أضيف السؤال للاختبار المجمع");
+  }
+
+  function saveSlideToLesson() {
+    if (!activeLessonData) return;
+    const type = document.getElementById("sbType").value;
+    const title = document.getElementById("sbTitle").value.trim();
+    const body = document.getElementById("sbBody").value.trim();
+    const url = document.getElementById("sbUrl").value.trim();
+    const points = parseInt(document.getElementById("sbPoints").value, 10) || 0;
+    if (!title) return showToast("يرجى إدخال عنوان الشريحة أو السؤال");
+
+    const slide = { id: "sl_" + Date.now(), type, title, body, url, points };
+
+    if (["mcq", "multi_select", "tf", "poll"].includes(type)) {
+      slide.options = document.getElementById("sbOptions").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const rawCor = document.getElementById("sbCorrect").value.split(",").map(n => parseInt(n.trim(), 10) - 1).filter(n => !isNaN(n) && n >= 0);
+      slide.correctIndices = rawCor.length ? rawCor : [0];
+      slide.correctIndex = slide.correctIndices[0];
+    } else if (type === "match") {
+      slide.pairs = document.getElementById("sbMatchPairs").value.split("\n").map(line => {
+        const parts = line.split("=");
+        return parts.length >= 2 ? { left: parts[0].trim(), right: parts.slice(1).join("=").trim() } : null;
+      }).filter(Boolean);
+      if (!slide.pairs.length) return showToast("أدخل زوجاً واحداً على الأقل بصيغة: أ = ب");
+    } else if (type === "map_pin") {
+      if (!url) return showToast("يرجى إدخال رابط خريطة جوجل أو صورة الخريطة");
+      if (!teacherMapPinCoords) return showToast("يرجى النقر على الموقع الصحيح فوق الخريطة لتحديد الإجابة");
+      slide.targetCoords = teacherMapPinCoords;
+    } else if (type === "fill_blanks") {
+      slide.wordBank = document.getElementById("sbWordBank").value.split(/[،,]/).map(s => s.trim()).filter(Boolean);
+      slide.sentences = document.getElementById("sbBlankSentences").value.split("\n").map(s => s.trim()).filter(Boolean);
+      if (!slide.sentences.length) return showToast("أدخل جملة واحدة على الأقل مع [الكلمة]");
+    } else if (type === "final_exam") {
+      if (!finalExamDraftQuestions.length) return showToast("أضف سؤالاً واحداً على الأقل للاختبار المجمع");
+      slide.examQuestions = finalExamDraftQuestions;
+      slide.points = finalExamDraftQuestions.reduce((acc, q) => acc + (q.points || 0), 0);
+    }
+
+    const slides = [...(activeLessonData.slides || [])];
+    let targetIndex = slides.length;
+    if (editingSlideIndex !== null && editingSlideIndex < slides.length) {
+      slides[editingSlideIndex] = slide;
+      targetIndex = editingSlideIndex;
+    } else {
+      slides.push(slide);
+    }
+
+    db.collection("interactiveLessons").doc(activeLessonCode).update({
+      slides,
+      currentSlide: targetIndex,
+      embedSubSlide: 1,
+      embedSyncVersion: Date.now(),
+      revision: Date.now()
+    }).then(() => { closeSlideBuilder(); showToast("✅ تم حفظ الشريحة"); });
+  }
+
+  function deleteSlide(idx) {
+    if (!confirm("حذف هذه الشريحة؟")) return;
+    const slides = [...(activeLessonData.slides || [])]; slides.splice(idx, 1);
+    db.collection("interactiveLessons").doc(activeLessonCode).update({
+      slides,
+      currentSlide: Math.max(0, Math.min(activeLessonData.currentSlide, slides.length - 1)),
+      embedSubSlide: 1,
+      embedSyncVersion: Date.now(),
+      revision: Date.now()
+    });
+  }
+
+  function changeCurrentSlide(delta) {
+    const slides = activeLessonData.slides || []; if (!slides.length) return;
+    const next = Math.max(0, Math.min(slides.length - 1, (activeLessonData.currentSlide || 0) + delta));
+    db.collection("interactiveLessons").doc(activeLessonCode).update({ currentSlide: next, embedSubSlide: 1, embedSyncVersion: Date.now() });
+  }
+  function jumpToSlide(idx) {
+    db.collection("interactiveLessons").doc(activeLessonCode).update({ currentSlide: idx, embedSubSlide: 1, embedSyncVersion: Date.now() });
+  }
+
+  function moveSlideOrder(idx, delta) {
+    if (!isAdmin || !activeLessonCode || !activeLessonData) return;
+    const slides = [...(activeLessonData.slides || [])];
+    const targetIdx = idx + delta;
+    if (targetIdx < 0 || targetIdx >= slides.length) return;
+    const temp = slides[idx];
+    slides[idx] = slides[targetIdx];
+    slides[targetIdx] = temp;
+    db.collection("interactiveLessons").doc(activeLessonCode).update({
+      slides,
+      currentSlide: targetIdx,
+      revision: Date.now()
+    }).then(() => showToast("↕️ تم تحديث ترتيب الشريحة"));
+  }
+
+  function toggleSmartboardFullscreen() {
+    const ws = document.getElementById("teacherActiveWorkspace");
+    const btn = document.getElementById("btnToggleSmartboardFs");
+    if (!ws || !btn) return;
+    const isFs = ws.classList.toggle("smartboard-fullscreen-active");
+    btn.textContent = isFs ? "🗗 إظهار القوائم الجانبية" : "🖥️ وضع السبورة";
+    btn.className = isFs ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+  }
+
+  function stepEmbedSubSlide(delta) {
+    if (!activeLessonCode || !activeLessonData) return;
+    const next = Math.max(1, (activeLessonData.embedSubSlide || 1) + delta);
+    db.collection("interactiveLessons").doc(activeLessonCode).update({ embedSubSlide: next, embedSyncVersion: Date.now() });
+  }
+
+  function renderTeacherWorkspace() {
+    const d = activeLessonData, slides = d.slides || [], cur = d.currentSlide || 0;
+    const secInfo = getActiveRosterForLesson(d);
+
+    document.getElementById("wsCode").textContent = d.code;
+    document.getElementById("wsTitle").textContent = d.title;
+    document.getElementById("wsActiveSectionBadge").textContent = `القائمة المفعّلة: ${secInfo.numberedTitle} (${secInfo.names.length})`;
+    document.getElementById("btnToggleLock").textContent = d.interactionLocked ? "🔒 التفاعل مقفل" : "🔓 التفاعل مفتوح";
+    document.getElementById("btnToggleStatus").textContent = d.status === "closed" ? "🔴 مغلقة (اضغط للفتح لفصل جديد)" : "🟢 نشطة";
+    document.getElementById("slideCountBadge").textContent = slides.length;
+    document.getElementById("slideIndicatorText").textContent = slides.length ? `الشريحة ${cur + 1} من ${slides.length}` : "لا توجد شرائح";
+    document.getElementById("mobileSlideBadge").textContent = slides.length ? `${cur + 1} / ${slides.length}` : "0 / 0";
+
+    renderQuickSectionPills();
+
+    const isPrep = !!d.prepMode;
+    const showAnswerKeyOnTeacher = isPrep || forceShowAnswersOnTeacherScreen;
+
+    document.getElementById("broadcastModeStatusText").innerHTML = isPrep
+      ? `<span style="color:#fbbf24;">👁️‍🗨️ وضع الإعداد والمراجعة: الشرائح مخفية عن الطلاب ومفتاح الإجابة ظاهر لك للمراجعة</span>`
+      : `<span style="color:#4ade80;">📡 وضع العرض المباشر للطلاب: الشرائح معروضة للطلاب، الإجابات مخفية والمزاوجة ملخبطة</span>`;
+
+    document.getElementById("btnTogglePrepMode").textContent = isPrep
+      ? "🚀 عرض الأنشطة مباشرة للطلاب (إخفاء الإجابات عن شاشة المعلم)"
+      : "👁️‍🗨️ التحويل لوضع الإعداد والمراجعة (إخفاء عن الطلاب)";
+
+    const btnAns = document.getElementById("btnToggleTeacherAnswers");
+    btnAns.classList.toggle("hidden", isPrep);
+    btnAns.textContent = forceShowAnswersOnTeacherScreen ? "🙈 إخفاء مفتاح الإجابة عن الشاشة" : "👁️ إظهار مفتاح الإجابة مؤقتاً";
+
+    document.getElementById("slidesNavStrip").innerHTML = slides.map((s, i) => `
+      <div style="display:inline-flex; align-items:center; gap:2px; background:${i === cur ? 'var(--primary)' : '#f8fafc'}; border:1px solid ${i === cur ? 'var(--primary)' : 'var(--border)'}; border-radius:10px; padding:2px 4px;">
+        ${i > 0 ? `<button type="button" style="border:none; background:transparent; color:${i === cur ? '#fbbf24' : 'var(--muted)'}; cursor:pointer; font-weight:800; padding:2px 4px;" title="تقديم الشريحة" onclick="moveSlideOrder(${i}, -1)">▶</button>` : ''}
+        <button type="button" class="slide-pill ${i === cur ? 'active' : ''}" style="border:none; padding:4px 8px;" onclick="jumpToSlide(${i})">${i + 1}. ${escapeHtml(s.title.substring(0, 15))}</button>
+        ${i < slides.length - 1 ? `<button type="button" style="border:none; background:transparent; color:${i === cur ? '#fbbf24' : 'var(--muted)'}; cursor:pointer; font-weight:800; padding:2px 4px;" title="تأخير الشريحة" onclick="moveSlideOrder(${i}, 1)">◀</button>` : ''}
+      </div>`).join("");
+
+    const s = slides[cur];
+    const preview = document.getElementById("teacherSlidePreview");
+    preview.innerHTML = !s
+      ? `<div style="text-align:center; padding:60px; color:var(--muted);">اضغط على <strong>"➕ إضافة شريحة / نشاط جديد"</strong> للبدء.</div>`
+      : `<div class="slide-header">
+           <span class="badge">شريحة ${cur + 1} • ${getSlideTypeName(s.type)} ${s.points ? `(${s.points} درجات)` : ''}</span>
+           <div style="display:flex; gap:6px; flex-wrap:wrap;">
+             <button class="btn btn-light btn-sm" onclick="duplicateSlideAt(${cur})">📋 نسخ وتعديل الاسم</button>
+             <button class="btn btn-dark btn-sm" onclick="editSlideAt(${cur}, false)">✏️ تعديل الصياغة</button>
+             <button class="btn btn-danger btn-sm" onclick="deleteSlide(${cur})">🗑️ حذف</button>
+           </div>
+         </div>
+         ${renderSlideContentHTML(s, true, false, d.embedSubSlide || 1, showAnswerKeyOnTeacher, d.embedSyncVersion || 1, false)}`;
+    renderLiveResponses();
+    renderLeaderboards();
+  }
+
+  function renderLiveResponses() {
+    if (!activeLessonData) return;
+    const cur = activeLessonData.currentSlide || 0;
+    const slides = activeLessonData.slides || [];
+    const currentSlideObj = slides[cur] || {};
+    const filtered = lessonResponses.filter(r => r.slideIndex === cur);
+
+    document.getElementById("correctStatsBox").textContent = `عدد المشاركين في الإجابة: ${filtered.length} من ${lessonParticipants.length}`;
+
+    if (!filtered.length) {
+      document.getElementById("liveResponsesBox").innerHTML = `<p style="color:var(--muted); font-size:.85rem;">لا توجد استجابات على هذه الشريحة بعد.</p>`;
+      return;
+    }
+
+    const partMap = {};
+    lessonParticipants.forEach(p => { partMap[p.id] = p; });
+
+    if (currentSlideObj.type === "open") {
+      document.getElementById("liveResponsesBox").innerHTML = filtered.map((r, idx) => {
+        const pObj = partMap[r.studentId];
+        const exited = pObj ? isParticipantExited(pObj) : false;
+        return renderColorfulStickerHTML(r.studentName, r.answerText || "", idx, exited);
+      }).join("");
+    } else {
+      document.getElementById("liveResponsesBox").innerHTML = filtered.map(r => {
+        const pObj = partMap[r.studentId];
+        const exited = pObj ? isParticipantExited(pObj) : false;
+        const exitMark = exited ? ` <span style="color:#dc2626; font-size:.78rem; font-weight:800;">(🔴 ⚠️ خرج)</span>` : "";
+        return `
+        <div style="border-bottom:1px solid var(--border); padding:8px 6px; display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:.94rem;">👤 ${escapeHtml(r.studentName)}${exitMark}</strong>
+          <span class="badge" style="background:#f1f5f9; color:#0f172a; border-color:#cbd5e1;">📩 تم الإرسال</span>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  function renderLeaderboards() {
+    const totals = {};
+    lessonParticipants.forEach(p => { totals[p.id] = { name: p.name, points: 0, exited: isParticipantExited(p) }; });
+    lessonResponses.forEach(r => {
+      if (!totals[r.studentId]) totals[r.studentId] = { name: r.studentName, points: 0, exited: false };
+      totals[r.studentId].points += (r.earnedPoints || 0);
+    });
+    const sorted = Object.entries(totals).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.points - a.points);
+
+    const btnPrivacy = document.getElementById("btnToggleScoreboardPrivacy");
+    if (btnPrivacy) btnPrivacy.textContent = showScoreboardOnTeacherScreen ? "🙈 إخفاء" : "👁️ إظهار";
+
+    const tBoard = document.getElementById("teacherLeaderboardList");
+    if (tBoard) {
+      if (!showScoreboardOnTeacherScreen) {
+        tBoard.innerHTML = `<div style="color:#cbd5e1; font-size:.85rem; padding:10px; background:rgba(255,255,255,.06); border-radius:10px; text-align:center;">
+          🔒 نتائج الطلاب مخفية عن شاشة الفصل (تظهر لكل طالب/مجموعة نتيجة الإجابة على جواله فقط)
+        </div>`;
+      } else {
+        tBoard.innerHTML = sorted.length ? sorted.map((st, idx) => `
+          <div class="score-row">
+            <span>${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '🔹'} ${escapeHtml(st.name)} ${st.exited ? '<span style="color:#f87171; font-size:.76rem;">(🔴 ⚠️ خرج)</span>' : ''}</span>
+            <strong style="color:#fbbf24;">${st.points} نقطة</strong>
+          </div>`).join("") : `<div style="color:#94a3b8; font-size:.85rem;">لا توجد نقاط مسجلة بعد</div>`;
+      }
+    }
+
+    const myEntry = totals[studentSessionId];
+    if (document.getElementById("stMyTotalPoints")) {
+      document.getElementById("stMyTotalPoints").textContent = myEntry ? myEntry.points : "0";
+    }
+  }
+
+  // --- تجربة الطالب ---
+  async function joinLessonAsStudent() {
+    const code = normalizeLessonCode(document.getElementById("lessonCodeInput").value);
+    if (!code) return showToast("أدخل كود الحصة");
+
+    const docRef = db.collection("interactiveLessons").doc(code);
+    const snap = await docRef.get();
+    if (!snap.exists) return showToast("❌ كود الحصة غير صحيح");
+
+    const lessonObj = snap.data();
+    if (lessonObj.status === "closed") return showToast("🔒 هذه الحصة مغلقة حالياً");
+
+    const info = getActiveRosterForLesson(lessonObj);
+    const rawPicked = document.getElementById("studentRosterDropdown").value.trim();
+    if (!rawPicked) {
+      return showToast(info.isCooperative
+        ? `يرجى اختيار اسم مجموعتك من (${info.numberedTitle})`
+        : `يرجى اختيار اسمك من قائمة الفصل المفعّلة (${info.numberedTitle})`);
+    }
+    const name = info.isCooperative ? `مجموعة ${rawPicked}` : rawPicked;
+
+    if (unsubJoinRoster) { unsubJoinRoster(); unsubJoinRoster = null; }
+    localStorage.setItem("mh_student_name", name);
+    sessionStorage.setItem("mh_active_lesson_code", code);
+    sessionStorage.setItem("mh_active_student_raw", rawPicked);
+    activeLessonCode = code;
+    studentJoinedSessionRound = lessonObj.sessionRound || 1;
+    lastRenderedSlideKey = "";
+    lastTeacherEmbedSyncVersion = 0;
+
+    await docRef.collection("participants").doc(studentSessionId).set({
+      name,
+      online: true,
+      sessionRound: studentJoinedSessionRound,
+      joinedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    startStudentPresenceTracking();
+
+    document.getElementById("studentJoinView").classList.add("hidden");
+    document.getElementById("studentLiveRoom").classList.remove("hidden");
+    document.getElementById("stLessonBadge").textContent = `كود: ${code}`;
+    document.getElementById("stNameDisplay").textContent = `👤 ${name}`;
+
+    if (unsubLesson) unsubLesson(); if (unsubParticipants) unsubParticipants(); if (unsubResponses) unsubResponses();
+    unsubLesson = docRef.onSnapshot(d => {
+      if (!d.exists) return;
+      const latest = d.data();
+      // إذا أغلق المعلم الحصة وأعاد فتحها لفصل جديد، يُخرج الطالب السابق تلقائياً
+      if (latest.sessionRound && studentJoinedSessionRound && latest.sessionRound !== studentJoinedSessionRound) {
+        leaveStudentLesson(true);
+        showToast("🔄 تم تجديد الحصة لفصل جديد، اختر اسمك للدخول");
+        return;
+      }
+      activeLessonData = latest;
+      renderStudentLiveSlide();
+    });
+    unsubParticipants = docRef.collection("participants").onSnapshot(snap => { lessonParticipants = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderLeaderboards(); });
+    unsubResponses = docRef.collection("responses").onSnapshot(snap => {
+      lessonResponses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderLeaderboards();
+      if (activeLessonData) renderStudentLiveSlide(false, true);
+    });
+  }
+
+  function leaveStudentLesson(isSystemReset = false) {
+    if (!isSystemReset && activeLessonCode) {
+      setStudentPresenceState(false);
+    }
+    stopStudentPresenceTracking();
+    if (unsubLesson) unsubLesson(); if (unsubParticipants) unsubParticipants(); if (unsubResponses) unsubResponses();
+    sessionStorage.removeItem("mh_active_lesson_code");
+    sessionStorage.removeItem("mh_active_student_raw");
+    activeLessonCode = null; activeLessonData = null; studentJoinedSessionRound = null;
+    lastRenderedSlideKey = ""; watchedJoinCode = "";
+    document.getElementById("studentLiveRoom").classList.add("hidden");
+    document.getElementById("studentJoinView").classList.remove("hidden");
+    refreshStudentJoinRosterDropdown();
+    watchLessonRosterLive();
+  }
+
+  let studentLocalSyncTick = 0;
+  let lastRenderedSlideKey = "";
+  function renderStudentLiveSlide(force = false, keepLocalSub = false) {
+    const d = activeLessonData;
+    document.getElementById("stLessonTitle").textContent = d.title;
+
+    if (d.status === "closed") {
+      document.getElementById("stClosedNotice").classList.remove("hidden");
+      document.getElementById("stPrepWaitingNotice").classList.add("hidden");
+      document.getElementById("stActiveGrid").classList.add("hidden");
+      return;
+    }
+    document.getElementById("stClosedNotice").classList.add("hidden");
+
+    if (d.prepMode) {
+      document.getElementById("stPrepWaitingNotice").classList.remove("hidden");
+      document.getElementById("stActiveGrid").classList.add("hidden");
+      lastRenderedSlideKey = "PREP_MODE";
+      return;
+    }
+    document.getElementById("stPrepWaitingNotice").classList.add("hidden");
+    document.getElementById("stActiveGrid").classList.remove("hidden");
+
+    const slides = d.slides || [], cur = d.currentSlide || 0;
+    const teacherSub = d.embedSubSlide || 1;
+    const teacherSyncVer = d.embedSyncVersion || 0;
+
+    if (!keepLocalSub || teacherSyncVer !== lastTeacherEmbedSyncVersion) {
+      studentLocalSubSlide = teacherSub;
+      lastTeacherEmbedSyncVersion = teacherSyncVer;
+      studentLocalSyncTick++;
+    }
+
+    const myExistingAnswer = lessonResponses.find(r => r.studentId === studentSessionId && r.slideIndex === cur);
+    const hasAlreadyAnswered = !!myExistingAnswer;
+
+    const renderKey = `${cur}_${studentLocalSubSlide}_${studentLocalSyncTick}_${d.interactionLocked}_${hasAlreadyAnswered}_${d.revision || 0}`;
+    if (!force && renderKey === lastRenderedSlideKey) return;
+    lastRenderedSlideKey = renderKey;
+    selectedMultiIndices.clear();
+    studentMapPinCoords = null;
+    studentMapPanMode = false;
+    studentImgZoom = 1; studentImgPanX = 0; studentImgPanY = 0;
+
+    const s = slides[cur];
+    const container = document.getElementById("stSlideContainer");
+    if (!s) { container.innerHTML = `<div style="text-align:center; padding:60px; color:var(--muted);"><h3>⏳ في انتظار بدء المعلم...</h3></div>`; return; }
+
+    const lockedBanner = d.interactionLocked && !hasAlreadyAnswered
+      ? `<div style="background:#fee2e2; color:var(--danger); padding:10px 14px; border-radius:10px; font-weight:700; margin-bottom:12px;">🔒 أوقف المعلم الإرسال مؤقتاً</div>`
+      : "";
+
+    let answeredBanner = "";
+    if (hasAlreadyAnswered) {
+      if (s.type === "open") {
+        answeredBanner = `
+          <div style="margin-bottom:14px;">
+            <div style="font-weight:800; color:var(--accent-hover); margin-bottom:6px;">✅ تم إرسال إجابتك كاستيكر ملون:</div>
+            ${renderColorfulStickerHTML(myExistingAnswer.studentName, myExistingAnswer.answerText || "", cur, false)}
+          </div>`;
+      } else if (s.type === "poll") {
+        answeredBanner = `
+          <div style="background:#f0fdfa; border:2px solid var(--accent); color:var(--accent-hover); padding:13px 16px; border-radius:12px; font-weight:800; margin-bottom:14px; font-size:1.05rem;">
+            ✅ تم تسجيل رأيك بنجاح (${escapeHtml(myExistingAnswer.answerText || "")})
+          </div>`;
+      } else if (myExistingAnswer.isCorrect === true) {
+        answeredBanner = `
+          <div style="background:#dcfce7; border:3px solid var(--success); color:#14532d; padding:15px 18px; border-radius:14px; font-weight:800; margin-bottom:14px; font-size:1.18rem; box-shadow:0 6px 16px rgba(22,163,74,.18);">
+            🎉 إجابتك صحيحة! أحسنت (+${myExistingAnswer.earnedPoints || 0} نقطة)
+            <div style="font-size:.9rem; font-weight:700; margin-top:4px; color:#166534;">إجابتك المسجلة: ${escapeHtml(myExistingAnswer.answerText || "")}</div>
+          </div>`;
+      } else {
+        answeredBanner = `
+          <div style="background:#fee2e2; border:3px solid var(--danger); color:#7f1d1d; padding:15px 18px; border-radius:14px; font-weight:800; margin-bottom:14px; font-size:1.18rem; box-shadow:0 6px 16px rgba(220,38,38,.18);">
+            ❌ إجابتك خاطئة (0 نقطة) — حظاً أوفر في السؤال القادم
+            <div style="font-size:.9rem; font-weight:700; margin-top:4px; color:#991b1b;">إجابتك المسجلة: ${escapeHtml(myExistingAnswer.answerText || "")}</div>
+          </div>`;
+      }
+    }
+
+    const effectiveLocked = Boolean(d.interactionLocked || hasAlreadyAnswered);
+
+    container.innerHTML = `
+      <div class="slide-header">
+        <span class="badge">الشريحة ${cur + 1} من ${slides.length} ${s.points ? `• ${s.points} درجات` : ''}</span>
+        <span style="font-size:.9rem; color:var(--muted);">${getSlideTypeName(s.type)}</span>
+      </div>
+      ${lockedBanner}
+      ${answeredBanner}
+      ${renderSlideContentHTML(s, false, effectiveLocked, studentLocalSubSlide, false, `${teacherSyncVer}_${studentLocalSyncTick}`, hasAlreadyAnswered)}
+    `;
+  }
+
+  function getScrambledMatchRight(pairs, seedStr = "") {
+    const items = pairs.map((p, idx) => ({ text: p.right, origIdx: idx }));
+    if (items.length <= 1) return items.map(i => i.text);
+    let seed = 1337;
+    for (let i = 0; i < seedStr.length; i++) seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
+    const arr = [...items];
+    for (let i = arr.length - 1; i > 0; i--) {
+      seed = (seed * 1664525 + 1013904223) | 0;
+      const j = Math.abs(seed) % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i].origIdx === i) {
+        const swapWith = (i + 1) % arr.length;
+        [arr[i], arr[swapWith]] = [arr[swapWith], arr[i]];
+      }
+    }
+    return arr.map(x => x.text);
+  }
+
+  function renderSlideContentHTML(s, isPreview, isLocked, embedSubSlide = 1, showAnswerKey = false, syncToken = 1, hasAlreadyAnswered = false) {
+    let html = `<h2 class="q-title" style="margin-top:0;">${escapeHtml(s.title)}</h2>`;
+    if (s.body) html += `<p class="q-body" style="white-space:pre-line;">${escapeHtml(s.body)}</p>`;
+    const canDownload = publicPdfDownloadAllowed || isAdmin;
+
+    if (s.type === "image" && s.url) {
+      const imgSrc = formatDirectImageUrl(s.url);
+      html += `<div class="ppt-image-box" ${isPreview ? `ontouchstart="handleSmartboardTouchStart(event)" ontouchend="handleSmartboardTouchEnd(event)"` : ""}><img src="${escapeHtml(imgSrc)}" alt="شريحة صورة" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${escapeHtml(s.url)}';" /></div>`;
+    } else if (s.type === "video" && s.url) {
+      html += `<iframe class="embed-frame" src="${escapeHtml(formatYouTubeEmbed(s.url))}" allowfullscreen></iframe>`;
+    } else if (s.type === "embed" && s.url) {
+      const syncUrl = formatSlidesSyncUrl(s.url, embedSubSlide, syncToken);
+      html += `
+        <div class="smartboard-ppt-wrap" ${isPreview ? `ontouchstart="handleSmartboardTouchStart(event)" ontouchend="handleSmartboardTouchEnd(event)"` : ""}>
+          <iframe class="embed-frame" style="border:none;" src="${escapeHtml(syncUrl)}" allowfullscreen></iframe>
+        </div>`;
+    } else if (s.type === "pdf_doc" && s.url) {
+      const pdfView = formatDrivePdfPreview(s.url, embedSubSlide, syncToken);
+      const pdfDl = formatDrivePdfDownload(s.url);
+      html += `
+        <div style="margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-weight:700; color:var(--accent-hover);">📑 ملف PDF / ورقة عمل:</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${canDownload ? `<a href="${escapeHtml(pdfDl)}" target="_blank" rel="noopener" download class="btn btn-primary btn-sm">⬇️ تحميل PDF مباشرة</a>` : ""}
+            <a href="${escapeHtml(pdfView)}" target="_blank" rel="noopener" class="btn btn-dark btn-sm">↗️ فتح ملء الشاشة</a>
+          </div>
+        </div>
+        <iframe class="embed-frame" src="${escapeHtml(pdfView)}" allowfullscreen></iframe>`;
+    } else if (s.type === "link_embed" && s.url) {
+      html += `
+        <div style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; background:#fffbeb; padding:10px 14px; border-radius:10px; border:1px solid #fde68a; flex-wrap:wrap; gap:8px;">
+          <span style="font-weight:700; color:#92400e;">🎮 افتح اللعبة أو النشاط التفاعلي:</span>
+          <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="btn btn-gold">🚀 افتح الرابط في نافذة كاملة</a>
+        </div>
+        <iframe class="embed-frame" src="${escapeHtml(s.url)}" allow="fullscreen; autoplay" allowfullscreen></iframe>`;
+    } else if (["mcq", "tf", "poll"].includes(s.type)) {
+      html += `<div style="margin-top:14px;">` + (s.options || []).map((opt, idx) => `
+        <div class="option-item ${isLocked && !isPreview ? 'locked-opt' : ''} ${showAnswerKey && s.type !== 'poll' && idx === s.correctIndex ? 'correct' : ''}" onclick="${isPreview || isLocked ? '' : `submitSingleChoice(${idx}, '${escapeAttr(opt)}')`}">
+          <span style="width:30px; height:30px; border-radius:50%; background:var(--primary); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:.9rem; flex-shrink:0;">${idx + 1}</span>
+          <span>${escapeHtml(opt)}</span>
+        </div>`).join("") + `</div>`;
+    } else if (s.type === "multi_select") {
+      html += `<p style="font-size:1rem; color:var(--accent-hover); font-weight:700;">💡 حدد كل الإجابات الصحيحة ثم اضغط على إرسال:</p>` + (s.options || []).map((opt, idx) => `
+        <div id="ms_opt_${idx}" class="option-item ${isLocked && !isPreview ? 'locked-opt' : ''} ${showAnswerKey && (s.correctIndices || []).includes(idx) ? 'correct' : ''}" onclick="${isPreview || isLocked ? '' : `toggleMultiChoice(${idx})`}">
+          <span>☑️</span> <span>${escapeHtml(opt)}</span>
+        </div>`).join("") + (!isPreview && !hasAlreadyAnswered ? `<button class="btn btn-primary" style="margin-top:10px; font-size:1.05rem;" onclick="submitMultiChoice()" ${isLocked ? "disabled" : ""}>📤 إرسال الإجابات المحددة</button>` : "");
+    } else if (s.type === "match") {
+      const pairs = s.pairs || [];
+      const scrambledRight = getScrambledMatchRight(pairs, (s.id || "") + (s.title || ""));
+      const arabicLetters = ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح", "ط", "ي"];
+      html += `<div style="margin-top:14px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; font-weight:800; color:var(--primary); margin-bottom:8px; padding:0 10px; font-size:1.05rem;">
+          <div>المجموعة (أ)</div><div>${showAnswerKey ? "الإجابة الصحيحة" : "المجموعة (ب) — ملخبطة"}</div>
+        </div>` + pairs.map((p, idx) => `
+        <div class="match-row">
+          <strong style="font-size:1.12rem;">${idx + 1}. ${escapeHtml(p.left)}</strong>
+          ${isPreview
+            ? (showAnswerKey
+                ? `<span style="color:var(--success); font-weight:800; font-size:1.08rem;">⬅️ ${escapeHtml(p.right)}</span>`
+                : `<div class="match-scrambled-pill">(${arabicLetters[idx] || (idx + 1)}) ${escapeHtml(scrambledRight[idx] || "---")}</div>`)
+            : `<select id="match_sel_${idx}" class="input" ${isLocked ? "disabled" : ""}>
+                <option value="">-- اختر الإجابة المناسبة من المجموعة ب --</option>
+                ${scrambledRight.map((ro, rIdx) => `<option value="${escapeAttr(ro)}">(${arabicLetters[rIdx] || (rIdx + 1)}) ${escapeHtml(ro)}</option>`).join("")}
+              </select>`}
+        </div>`).join("") + (!isPreview && !hasAlreadyAnswered ? `<button class="btn btn-primary" style="margin-top:10px; font-size:1.05rem;" onclick="submitMatchActivity()" ${isLocked ? "disabled" : ""}>📤 إرسال المزاوجة</button>` : "") + `</div>`;
+    } else if (s.type === "map_pin" && s.url) {
+      const parsedMap = parseMapSource(s.url);
+      if (parsedMap.kind === "gmaps") {
+        html += `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; background:#fffbeb; padding:10px 12px; border-radius:12px; border:1px solid #fde68a;">
+            <span style="font-size:.98rem; color:#92400e; font-weight:800;">📍 حرّك الخريطة أولاً ثم اضغط على وضع تثبيت الدبوس:</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${!isPreview && !isLocked ? `
+                <button type="button" id="btnStPanMode" class="btn btn-light btn-sm" onclick="setStudentMapMode(true)">🖐️ تحريك وتكبير الخريطة</button>
+                <button type="button" id="btnStPinMode" class="btn btn-primary btn-sm" onclick="setStudentMapMode(false)">📍 وضع تثبيت الدبوس</button>
+              ` : ""}
+              <button type="button" class="btn btn-dark btn-sm" onclick="openFullMapModal('${escapeAttr(s.url)}', '${isPreview ? "preview" : (isLocked ? "locked" : "student")}', ${showAnswerKey && s.targetCoords ? JSON.stringify(s.targetCoords).replace(/"/g, '&quot;') : 'studentMapPinCoords'})">🔍 ملء الشاشة</button>
+            </div>
+          </div>
+          <div class="map-hotspot-wrap">
+            <iframe src="${escapeHtml(parsedMap.src)}" allowfullscreen></iframe>
+            <div id="stMapClickOverlay" class="map-click-overlay" onclick="${isPreview || isLocked ? '' : 'setStudentMapPin(event)'}"></div>
+            <div id="stMapPinMarker" class="map-pin ${showAnswerKey && s.targetCoords ? '' : 'hidden'}" style="${showAnswerKey && s.targetCoords ? `left:${s.targetCoords.x}%; top:${s.targetCoords.y}%;` : ''}">📍</div>
+          </div>`;
+      } else {
+        html += `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; background:#fffbeb; padding:10px 12px; border-radius:12px; border:1px solid #fde68a;">
+            <span style="font-size:.98rem; color:#92400e; font-weight:800;">📍 كبّر وحرّك الخريطة ثم اضغط لتثبيت الدبوس:</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${!isPreview && !isLocked ? `
+                <button type="button" id="btnStPanMode" class="btn btn-light btn-sm" onclick="setStudentMapMode(true)">🖐️ تحريك الخريطة</button>
+                <button type="button" id="btnStPinMode" class="btn btn-primary btn-sm" onclick="setStudentMapMode(false)">📍 تثبيت الدبوس</button>
+                <button type="button" class="btn btn-light btn-sm" onclick="zoomStudentImageMap(0.4)">➕ تكبير</button>
+                <button type="button" class="btn btn-light btn-sm" onclick="zoomStudentImageMap(-0.4)">➖ تصغير</button>
+                <button type="button" class="btn btn-light btn-sm" onclick="zoomStudentImageMap(0)">↺ إعادة</button>
+              ` : ""}
+              <button type="button" class="btn btn-dark btn-sm" onclick="openFullMapModal('${escapeAttr(s.url)}', '${isPreview ? "preview" : (isLocked ? "locked" : "student")}', ${showAnswerKey && s.targetCoords ? JSON.stringify(s.targetCoords).replace(/"/g, '&quot;') : 'studentMapPinCoords'})">🔍 ملء الشاشة</button>
+            </div>
+          </div>
+          <div class="map-hotspot-wrap" onmousedown="startStudentImgDrag(event)" onmousemove="moveStudentImgDrag(event)" onmouseup="endStudentImgDrag()" onmouseleave="endStudentImgDrag()" ontouchstart="startStudentImgDrag(event)" ontouchmove="moveStudentImgDrag(event)" ontouchend="endStudentImgDrag()">
+            <div id="stMapPanZoomInner" class="map-pan-zoom-inner">
+              <img src="${escapeHtml(parsedMap.src)}" alt="خريطة النشاط" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${escapeHtml(parsedMap.fallbackSrc || s.url)}';" />
+              <div id="stMapClickOverlay" class="map-click-overlay" onclick="${isPreview || isLocked ? '' : 'setStudentMapPin(event)'}"></div>
+              <div id="stMapPinMarker" class="map-pin ${showAnswerKey && s.targetCoords ? '' : 'hidden'}" style="${showAnswerKey && s.targetCoords ? `left:${s.targetCoords.x}%; top:${s.targetCoords.y}%;` : ''}">📍</div>
+            </div>
+          </div>`;
+      }
+      html += `${!isPreview && !hasAlreadyAnswered ? `<div style="margin-top:10px;"><button class="btn btn-primary" style="font-size:1.1rem; padding:12px 24px;" onclick="submitMapPinAnswer()" ${isLocked ? "disabled" : ""}>📤 تأكيد الموقع على الخريطة</button></div>` : ""}`;
+    } else if (s.type === "fill_blanks") {
+      const bank = s.wordBank || [];
+      html += `<div style="background:#fffbeb; padding:12px; border-radius:10px; margin-bottom:14px; border:1px solid #fde68a;"><strong>الكلمات المساعدة:</strong> ${bank.map(w => `<span class="word-chip">${escapeHtml(w)}</span>`).join("")}</div>`;
+      html += (s.sentences || []).map((sent, idx) => {
+        const displaySent = sent.replace(/\[(.*?)\]/g, showAnswerKey ? `<strong style="color:var(--success); text-decoration:underline;">($1)</strong>` : `<strong>[ ........ ]</strong>`);
+        return `<div style="margin-bottom:12px; padding:12px; background:#f8fafc; border-radius:10px; border:1px solid var(--border);">
+          <div style="font-size:1.12rem; font-weight:700;">${idx + 1}. ${displaySent}</div>
+          ${!isPreview ? `<select id="blank_sel_${idx}" class="input" style="margin-top:8px; max-width:300px;" ${isLocked ? "disabled" : ""}>
+            <option value="">-- اختر الكلمة المناسبة --</option>
+            ${bank.map(w => `<option value="${escapeAttr(w)}">${escapeHtml(w)}</option>`).join("")}
+          </select>` : ""}
+        </div>`;
+      }).join("") + (!isPreview && !hasAlreadyAnswered ? `<button class="btn btn-primary" style="font-size:1.05rem;" onclick="submitFillBlanks()" ${isLocked ? "disabled" : ""}>📤 إرسال الإجابات</button>` : "");
+    } else if (s.type === "final_exam") {
+      const qs = s.examQuestions || [];
+      html += qs.map((eq, qi) => `
+        <div style="margin-bottom:14px; padding:14px; background:#f8fafc; border:1px solid var(--border); border-radius:12px;">
+          <div style="font-weight:800; font-size:1.15rem; margin-bottom:8px;">${qi + 1}. ${escapeHtml(eq.text)} <span class="badge">${eq.points} درجات</span></div>
+          ${(eq.options || []).map((opt, oi) => `
+            <label class="option-item ${showAnswerKey && oi === eq.correctIndex ? 'correct' : ''}" style="margin-bottom:8px;">
+              <input type="radio" name="fe_st_${qi}" value="${oi}" ${isPreview || isLocked ? "disabled" : ""} /> <span>${escapeHtml(opt)}</span>
+            </label>`).join("")}
+        </div>`).join("") + (!isPreview && !hasAlreadyAnswered ? `<button class="btn btn-gold" style="font-size:1.1rem;" onclick="submitFinalExamSlide()" ${isLocked ? "disabled" : ""}>🎓 تسليم الاختبار النهائي</button>` : "");
+    } else if (s.type === "open" && !isPreview) {
+      html += `<textarea id="stOpenAnswerInput" rows="4" class="input" placeholder="اكتب إجابتك هنا (ستظهر كاستيكر ملون)..." ${isLocked ? "disabled" : ""}></textarea>
+        ${!hasAlreadyAnswered ? `<button class="btn btn-primary" style="margin-top:10px; font-size:1.05rem;" onclick="submitOpenAnswer()" ${isLocked ? "disabled" : ""}>📤 إرسال الاستيكر</button>` : ""}`;
+    }
+    return html;
+  }
+
+  // --- دوال إرسال وتصحيح الأنشطة ---
+  function saveResponseDoc(isCorrect, earnedPoints, answerText) {
+    if (isSubmittingResponse) return;
+    const cur = activeLessonData.currentSlide || 0;
+    const already = lessonResponses.some(r => r.studentId === studentSessionId && r.slideIndex === cur);
+    if (already) return showToast("⚠️ لقد أجبت عن هذا السؤال مسبقاً ولا يمكن تعديل الإجابة");
+    isSubmittingResponse = true;
+    const studentName = localStorage.getItem("mh_student_name") || "طالب";
+    const info = getActiveRosterForLesson(activeLessonData);
+    const sectionLabel = info.numberedTitle;
+
+    setStudentPresenceState(true);
+    return db.collection("interactiveLessons").doc(activeLessonCode).collection("responses").doc(`${studentSessionId}_sl_${cur}`).set({
+      studentId: studentSessionId, studentName, sectionLabel, slideIndex: cur, isCorrect, earnedPoints, answerText,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).finally(() => {
+      setTimeout(() => { isSubmittingResponse = false; }, 600);
+    });
+  }
+
+  function submitSingleChoice(idx, text) {
+    const s = activeLessonData.slides[activeLessonData.currentSlide || 0];
+    const isRight = s.type === "poll" ? true : (idx === s.correctIndex);
+    saveResponseDoc(isRight, isRight ? (s.points || 0) : 0, text);
+  }
+
+  function toggleMultiChoice(idx) {
+    const el = document.getElementById(`ms_opt_${idx}`);
+    if (selectedMultiIndices.has(idx)) { selectedMultiIndices.delete(idx); el.classList.remove("selected"); }
+    else { selectedMultiIndices.add(idx); el.classList.add("selected"); }
+  }
+
+  function submitMultiChoice() {
+    const s = activeLessonData.slides[activeLessonData.currentSlide || 0];
+    const chosen = Array.from(selectedMultiIndices).sort();
+    const target = [...(s.correctIndices || [])].sort();
+    const isRight = chosen.length === target.length && chosen.every((v, i) => v === target[i]);
+    const text = chosen.map(i => s.options[i]).join(" ، ");
+    saveResponseDoc(isRight, isRight ? (s.points || 0) : 0, text || "بدون اختيار");
+  }
+
+  function submitMatchActivity() {
+    const s = activeLessonData.slides[activeLessonData.currentSlide || 0];
+    const pairs = s.pairs || [];
+    let correct = 0, summary = [];
+    pairs.forEach((p, idx) => {
+      const val = document.getElementById(`match_sel_${idx}`)?.value || "";
+      if (val === p.right) correct++;
+      summary.push(`${p.left} -> ${val}`);
+    });
+    const isRight = correct === pairs.length;
+    const pts = Math.round(((correct / Math.max(1, pairs.length)) * (s.points || 0)));
+    saveResponseDoc(isRight, pts, summary.join(" | "));
+  }
+
+  function setStudentMapPin(e) {
+    if (studentMapPanMode) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    studentMapPinCoords = { x, y };
+    const pin = document.getElementById("stMapPinMarker");
+    pin.style.left = x + "%"; pin.style.top = y + "%"; pin.classList.remove("hidden");
+  }
+
+  function submitMapPinAnswer() {
+    if (!studentMapPinCoords) return showToast("انقر على الخريطة لتحديد الموقع أولاً");
+    const s = activeLessonData.slides[activeLessonData.currentSlide || 0];
+    const dist = Math.hypot(studentMapPinCoords.x - s.targetCoords.x, studentMapPinCoords.y - s.targetCoords.y);
+    const isRight = dist <= 13;
+    saveResponseDoc(isRight, isRight ? (s.points || 0) : 0, `إحداثيات (${studentMapPinCoords.x}%, ${studentMapPinCoords.y}%)`);
+  }
+
+  function submitFillBlanks() {
+    const s = activeLessonData.slides[activeLessonData.currentSlide || 0];
+    const sents = s.sentences || [];
+    let correct = 0, answers = [];
+    sents.forEach((sent, idx) => {
+      const m = sent.match(/\[(.*?)\]/);
+      const expected = m ? m[1].trim() : "";
+      const val = document.getElementById(`blank_sel_${idx}`)?.value || "";
+      if (val === expected) correct++;
+      answers.push(val);
+    });
+    const isRight = correct === sents.length;
+    const pts = Math.round(((correct / Math.max(1, sents.length)) * (s.points || 0)));
+    saveResponseDoc(isRight, pts, answers.join(" ، "));
+  }
+
+  function submitFinalExamSlide() {
+    const s = activeLessonData.slides[activeLessonData.currentSlide || 0];
+    const qs = s.examQuestions || [];
+    let earned = 0, correctCount = 0;
+    qs.forEach((eq, qi) => {
+      const checked = document.querySelector(`input[name="fe_st_${qi}"]:checked`);
+      if (checked && parseInt(checked.value, 10) === eq.correctIndex) { earned += (eq.points || 0); correctCount++; }
+    });
+    saveResponseDoc(correctCount === qs.length, earned, `أجاب ${correctCount} من ${qs.length}`);
+  }
+
+  function submitOpenAnswer() {
+    const val = (document.getElementById("stOpenAnswerInput")?.value || "").trim();
+    if (!val) return showToast("اكتب إجابتك أولاً");
+    const s = activeLessonData.slides[activeLessonData.currentSlide || 0];
+    saveResponseDoc(true, s.points || 0, val);
+  }
+
+  function exportLessonResultsCSV() {
+    if (!activeLessonData) return;
+    let csv = "\uFEFFاسم الطالب / المجموعة,القائمة المفعلة,رقم الشريحة,عنوان الشريحة,الإجابة,النقاط المكتسبة\n";
+    const slides = activeLessonData.slides || [];
+    lessonResponses.forEach(r => {
+      const s = slides[r.slideIndex] || {};
+      csv += `"${(r.studentName || '').replace(/"/g, '""')}","${(r.sectionLabel || '').replace(/"/g, '""')}",${(r.slideIndex || 0) + 1},"${(s.title || '').replace(/"/g, '""')}","${(r.answerText || '').replace(/"/g, '""')}",${r.earnedPoints || 0}\n`;
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    link.download = `نتائج_حصة_${activeLessonCode}.csv`;
+    link.click();
+  }
+
+  function extractDriveFileId(url) {
+    const m = String(url || "").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
+    return m ? m[1] : null;
+  }
+
+  function formatDirectImageUrl(url) {
+    const id = extractDriveFileId(url);
+    if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+    return url;
+  }
+
+  function formatDrivePdfPreview(url, pageNum = 1, syncToken = 1) {
+    const id = extractDriveFileId(url);
+    if (id) return `https://drive.google.com/file/d/${id}/preview?_sync=${syncToken}#page=${pageNum}`;
+    if (url.includes("drive.google.com") && url.includes("/view")) {
+      const base = url.replace("/view", "/preview").split("#")[0];
+      return `${base}${base.includes("?") ? "&" : "?"}_sync=${syncToken}#page=${pageNum}`;
+    }
+    const clean = url.split("#")[0];
+    return `${clean}${clean.includes("?") ? "&" : "?"}_sync=${syncToken}#page=${pageNum}`;
+  }
+
+  function formatDrivePdfDownload(url) {
+    const id = extractDriveFileId(url);
+    if (id) return `https://drive.google.com/uc?export=download&id=${id}`;
+    return url;
+  }
+
+  function formatYouTubeEmbed(url) {
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+    return m ? `https://www.youtube.com/embed/${m[1]}` : url;
+  }
+
+  function formatSlidesSyncUrl(url, slideNum, syncToken = 1) {
+    let base = String(url || "").trim();
+    const gSlidesMatch = base.match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+    if (gSlidesMatch) {
+      return `https://docs.google.com/presentation/d/${gSlidesMatch[1]}/embed?start=false&loop=false&delayms=3000&rm=minimal&slide=${slideNum}&_sync=${syncToken}#slide=id.p${slideNum}`;
+    }
+    const driveId = extractDriveFileId(base);
+    if (driveId) {
+      return `https://drive.google.com/file/d/${driveId}/preview?_sync=${syncToken}#page=${slideNum}`;
+    }
+    if (base.includes("onedrive.live.com") || base.includes("sharepoint.com") || base.includes("1drv.ms")) {
+      const clean = base.split("#")[0];
+      return `${clean}${clean.includes("?") ? "&" : "?"}wdSlideIndex=${slideNum}&_sync=${syncToken}`;
+    }
+    const clean = base.split("#")[0];
+    return `${clean}${clean.includes("?") ? "&" : "?"}_sync=${syncToken}#page=${slideNum}`;
+  }
+
+  function getSlideTypeName(t) {
+    return {
+      image: "شريحة صورة", embed: "عرض تقديمي متزامن", pdf_doc: "ملف PDF / ورقة عمل",
+      link_embed: "رابط / لعبة تفاعلية", video: "فيديو", content: "محتوى شرح",
+      mcq: "اختيار من متعدد", multi_select: "اختيار متعدد الإجابات", tf: "صح أم خطأ", match: "نشاط مزاوجة",
+      map_pin: "تحديد على الخريطة", fill_blanks: "أكمل الجمل", final_exam: "اختبار نهائي مجمع", poll: "تصويت", open: "سؤال مفتوح (استيكر)"
+    }[t] || t;
+  }
+
+  function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+  function escapeAttr(s) { return String(s || "").replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const heroQr = document.getElementById("heroPlatformQrImg");
+    if (heroQr) {
+      heroQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(getPlatformBaseUrl())}`;
+    }
+    renderNineSectionsTabs();
+    refreshStudentJoinRosterDropdown();
+    const lessonParam = new URLSearchParams(window.location.search).get("lesson");
+    const savedSessionCode = sessionStorage.getItem("mh_active_lesson_code");
+    const savedRawStudent = sessionStorage.getItem("mh_active_student_raw");
+    if (lessonParam) {
+      document.getElementById("lessonCodeInput").value = normalizeLessonCode(lessonParam);
+      switchTab("lessons");
+      watchLessonRosterLive();
+    } else if (savedSessionCode && savedRawStudent) {
+      document.getElementById("lessonCodeInput").value = normalizeLessonCode(savedSessionCode);
+      switchTab("lessons");
+      watchLessonRosterLive();
+      setTimeout(() => {
+        const sel = document.getElementById("studentRosterDropdown");
+        if (sel && !isAdmin) {
+          sel.value = savedRawStudent;
+          if (sel.value === savedRawStudent) joinLessonAsStudent();
+        }
+      }, 900);
+    }
+  });
+</script>
+</body>
+</html>

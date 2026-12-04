@@ -1,0 +1,139 @@
+rules_version = '2';
+
+// قواعد Firestore لمنصة الأستاذ محمد حسين التعليمية
+// ---------------------------------------------------------------------------
+// شروط التشغيل (بالترتيب):
+//  1) Firebase Console > Authentication > Sign-in method: فعّل Google و Anonymous.
+//  2) ارفع النسخة المعدلة من الصفحة أولاً (تُسجّل الطلاب بهوية مجهولة وتحفظ uid).
+//  3) ثم انشر هذه القواعد:  firebase deploy --only firestore:rules
+// ملاحظة: القراءة المفتوحة لـ participants وresponses مقصودة لأن الواجهة الحالية
+// تحسب لوحة النقاط وحالة "الكل أجاب" عند جهاز كل طالب.
+// ---------------------------------------------------------------------------
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isTeacher() {
+      return signedIn()
+        && request.auth.token.get('email', '') == 'mohamedgom@gmail.com'
+        && request.auth.token.get('email_verified', false) == true;
+    }
+
+    // ---------- إعدادات المنصة ----------
+    match /settings/platformPermissions {
+      allow read: if true;
+      allow write: if isTeacher();
+    }
+    // قوائم أسماء الطلاب: للمعلم فقط (الطالب يأخذ قائمة شعبته من مستند الحصة)
+    match /settings/classSections {
+      allow read, write: if isTeacher();
+    }
+    match /settings/{other} {
+      allow read, write: if isTeacher();
+    }
+
+    // ---------- المحتوى العام ----------
+    match /resources/{id} {
+      allow read: if true;
+      allow write: if isTeacher();
+    }
+    match /publicQuizzes/{id} {
+      allow read: if true;
+      allow write: if isTeacher();
+    }
+    match /portfolioItems/{id} {
+      allow read: if true;
+      allow write: if isTeacher();
+    }
+
+    // ---------- الحصص التفاعلية ----------
+    match /interactiveLessons/{code} {
+      // الطالب يجلب مستنداً واحداً بكوده؛ سرد كل الحصص للمعلم فقط
+      allow get: if true;
+      allow list: if isTeacher();
+      allow create, update, delete: if isTeacher();
+
+      function lessonRequiresApproval() {
+        return get(/databases/$(database)/documents/interactiveLessons/$(code)).data.get('requireApproval', true) != false;
+      }
+
+      match /participants/{pid} {
+        allow read: if signedIn();
+
+        allow create: if isTeacher() || (
+          signedIn()
+          && pid.matches('^st_[a-z0-9]{6,12}$')
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(
+               ['name','uid','online','approved','banned','frozen','sessionRound','joinedAt','lastSeen','leftAt'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 200
+          && request.resource.data.banned == false
+          && request.resource.data.frozen == false
+          && request.resource.data.approved == !lessonRequiresApproval()
+        );
+
+        allow update: if isTeacher() || (
+          signedIn()
+          && resource.data.get('uid', '') == request.auth.uid
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['name','online','approved','sessionRound','joinedAt','lastSeen','leftAt'])
+          // الموافقة تتغير من false إلى true فقط حين يكون المعلم قد أوقف بوابة الموافقة
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['approved'])
+              || (request.resource.data.approved == true && !lessonRequiresApproval()))
+        );
+
+        allow delete: if isTeacher();
+      }
+
+      match /responses/{rid} {
+        allow read: if signedIn();
+
+        // الطالب ينشئ إجابته مرة واحدة فقط (لا تعديل ولا حذف)
+        allow create: if isTeacher() || (
+          signedIn()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.studentId.matches('^st_[a-z0-9]{6,12}$')
+          && rid == request.resource.data.studentId + '_sl_' + string(request.resource.data.slideIndex)
+          && request.resource.data.keys().hasOnly(
+               ['uid','studentId','studentName','sectionLabel','slideIndex','groupName','stickerColorIdx',
+                'isCorrect','earnedPoints','speedBonusEarned','answerText','updatedAt','attachment'])
+          && request.resource.data.earnedPoints is number
+          && request.resource.data.earnedPoints >= 0
+          && request.resource.data.earnedPoints <= 200
+          && request.resource.data.studentName.size() <= 200
+          && request.resource.data.answerText.size() <= 5000
+          // لا يُسمح بالإجابة لمن لا يملك مستند مشاركة معتمداً وغير محظور
+          && get(/databases/$(database)/documents/interactiveLessons/$(code)/participants/$(request.resource.data.studentId)).data.get('uid', '') == request.auth.uid
+          && get(/databases/$(database)/documents/interactiveLessons/$(code)/participants/$(request.resource.data.studentId)).data.get('banned', false) == false
+          && get(/databases/$(database)/documents/interactiveLessons/$(code)/participants/$(request.resource.data.studentId)).data.get('approved', false) == true
+        );
+
+        allow update, delete: if isTeacher();
+      }
+    }
+
+    // ---------- سجل النسخ غير المصرح بها ----------
+    match /unauthorizedClonesLog/{id} {
+      allow read: if isTeacher();
+      allow create: if request.resource.data.keys().hasOnly(
+          ['unauthorizedHost','fullUrl','referrer','userAgent','detectedAt'])
+        && request.resource.data.unauthorizedHost.size() <= 200
+        && request.resource.data.fullUrl.size() <= 500
+        && request.resource.data.referrer.size() <= 500
+        && request.resource.data.userAgent.size() <= 500;
+      allow update, delete: if isTeacher();
+    }
+
+    // أي مجموعة أخرى: مرفوضة
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

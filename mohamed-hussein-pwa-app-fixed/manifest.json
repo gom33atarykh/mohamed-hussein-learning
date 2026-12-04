@@ -1,0 +1,21 @@
+{
+  "name": "منصة الأستاذ محمد حسين التعليمية",
+  "short_name": "منصة أ. محمد",
+  "description": "بوابة الجغرافيا والتاريخ والرخصة المهنية — الدروس والاختبارات والحصص التفاعلية المباشرة",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

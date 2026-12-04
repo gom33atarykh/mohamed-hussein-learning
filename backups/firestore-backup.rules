@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.email == 'mohamedgom@gmail.com' && request.auth.token.email_verified == true; }
+    function activeUser() { return signedIn() && (admin() || !exists(/databases/$(database)/documents/blockedUsers/$(request.auth.uid))); }
+    match /users/{uid} {
+      allow read: if admin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if admin();
+    }
+    match /blockedUsers/{uid} {
+      allow read: if admin() || (signedIn() && request.auth.uid == uid);
+      allow create, update, delete: if admin();
+    }
+    match /resources/{resourceId} {
+      allow read: if activeUser();
+      allow create, update, delete: if admin();
+    }
+    match /activities/{activityId} {
+      allow read: if activeUser();
+      allow create, update, delete: if admin();
+      match /responses/{uid} {
+        allow create, update: if activeUser() && request.auth.uid == uid
+          && get(/databases/$(database)/documents/activities/$(activityId)).data.status == 'open';
+        allow read, delete: if admin() || (activeUser() && request.auth.uid == uid);
+      }
+    }
+    match /posts/{postId} {
+      allow read: if activeUser();
+      allow create: if activeUser()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1500;
+      allow update: if false;
+      allow delete: if admin() || (activeUser() && resource.data.uid == request.auth.uid);
+    }
+  }
+}

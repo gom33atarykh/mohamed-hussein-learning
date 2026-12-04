@@ -1,0 +1,3894 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة البث المستقلة للورشة / الحصة</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --panel-dark: #162033;
+      --card-dark: #1e293b;
+      --border-dark: #334155;
+      --primary: #0ea5e9;
+      --teal: #14b8a6;
+      --teal-dark: #0f766e;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      background: #0b1120;
+      border-bottom: 1px solid var(--border-dark);
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 46px;
+    }
+    .header-title { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; font-weight: 800; }
+    .badge-code {
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+      border: 1px solid #0f766e;
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .header-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .timer-box {
+      display: flex; align-items: center; gap: 5px;
+      background: #1e293b; border: 1px solid #334155;
+      padding: 3px 8px; border-radius: 8px;
+    }
+    .timer-display { font-weight: 800; font-size: 0.95rem; color: #38bdf8; min-width: 46px; text-align: center; }
+    .timer-btn { background: #334155; color: #f8fafc; border: none; border-radius: 5px; padding: 2px 6px; cursor: pointer; font-size: 0.75rem; font-weight: 700; }
+    .timer-btn:hover { background: #475569; }
+
+    /* تصغير القوائم الجانبية لتوسيع اللوحة الوسطى إلى أقصى مساحة */
+    .workspace {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      gap: 8px;
+      padding: 6px 8px;
+      height: calc(100vh - 46px);
+      overflow: hidden;
+    }
+    .workspace.fullscreen-mode {
+      grid-template-columns: 1fr;
+    }
+    .workspace.fullscreen-mode .sidebar-roster { display: none; }
+    .workspace.fullscreen-mode .slide-content-box {
+      height: 88vh;
+      min-height: 680px;
+    }
+
+    .sidebar {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 8px 10px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar-header h2 { margin: 0; font-size: 0.86rem; color: #38bdf8; }
+    .sidebar-actions {
+      padding: 6px 8px;
+      background: #1e293b;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .roster-quick-bar {
+      padding: 5px 8px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.74rem;
+    }
+    .students-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .student-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      min-height: 34px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      transition: 0.2s;
+    }
+    .btn-remove-student {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      font-size: 0.7rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .btn-remove-student:hover {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+    .student-row.responded {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: #22c55e;
+    }
+    .student-row.highlighted {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: #f59e0b;
+    }
+    .student-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #334155; color: #e2e8f0;
+      font-weight: 800; font-size: 0.7rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .student-row.responded .student-num { background: #22c55e; color: #052e16; }
+    .student-name-input {
+      background: transparent; border: none; color: #f8fafc;
+      font-size: 0.92rem; font-weight: 700; flex: 1; outline: none;
+      min-width: 0; padding: 2px 3px; line-height: 1.35;
+    }
+    .student-name-input:focus { border-bottom: 1px solid #38bdf8; }
+
+    .score-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 5px;
+      padding: 1px 3px;
+    }
+    .score-pill {
+      color: #fcd34d;
+      font-size: 0.73rem;
+      font-weight: 800;
+      min-width: 16px;
+      text-align: center;
+      padding: 0 2px;
+    }
+    .score-btn {
+      width: 15px; height: 15px;
+      border-radius: 3px;
+      border: none;
+      font-weight: 900;
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0;
+    }
+    .score-btn.plus { background: #0d9488; color: #fff; }
+    .score-btn.plus:hover { background: #14b8a6; }
+    .score-btn.minus { background: #334155; color: #cbd5e1; }
+    .score-btn.minus:hover { background: #ef4444; color: #fff; }
+
+    /* العمود الأوسط: اللوحة المكبّرة */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      overflow-y: auto;
+      padding: 0 2px;
+    }
+
+    .nav-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-nav-prev {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-nav-prev:hover:not(:disabled) { background: #334155; }
+    .btn-nav-next {
+      background: #0d9488;
+      color: #ffffff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-nav-next:hover:not(:disabled) { background: #0f766e; }
+    .btn-nav-prev:disabled, .btn-nav-next:disabled { opacity: 0.4; cursor: not-allowed; }
+    .slide-counter {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      padding: 0 6px;
+    }
+
+    .slide-frame {
+      width: 100%;
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .slide-title-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: clamp(1.08rem, 1.35vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.45;
+      color: #f8fafc;
+    }
+
+    .comments-status-banner {
+      width: 100%;
+      border-radius: 8px;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .comments-status-banner.open {
+      background: rgba(20, 83, 45, 0.45);
+      border: 1px solid #22c55e;
+      color: #4ade80;
+    }
+    .comments-status-banner.closed {
+      background: rgba(127, 29, 29, 0.45);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+    .status-text { font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
+    .btn-toggle-comments {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      border: 1px solid;
+      background: rgba(15, 23, 42, 0.65);
+    }
+    .comments-status-banner.open .btn-toggle-comments { color: #fca5a5; border-color: #ef4444; }
+    .comments-status-banner.closed .btn-toggle-comments { color: #4ade80; border-color: #22c55e; }
+
+    /* ضبط اللوحة بنظام النسبة والتناسب (Proportional Fit) لتتطابق تماماً مع أبعاد المرفق دون قص أو تشويه */
+    .slide-content-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 82vh;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), inset 0 0 0 1px #e2e8f0;
+      position: relative;
+      transition: aspect-ratio 0.25s ease, width 0.25s ease, height 0.25s ease;
+    }
+    .slide-content-box.ratio-1-1 {
+      aspect-ratio: 1 / 1;
+      width: auto;
+      height: 78vh;
+      max-width: 100%;
+    }
+    .slide-content-box.ratio-16-9 {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+      max-height: 82vh;
+    }
+    .slide-content-box.ratio-4-3 {
+      aspect-ratio: 4 / 3;
+      width: auto;
+      height: 78vh;
+      max-width: 100%;
+    }
+    .slide-content-box.embed-mode {
+      padding: 0;
+      background: #ffffff;
+    }
+    .slide-content-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .slide-content-box video, .slide-content-box iframe {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: none;
+    }
+    .embed-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .embed-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .embed-toolbar {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+    }
+    .embed-external-btn {
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .slide-text-content {
+      font-size: clamp(1.85rem, 2.7vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.55;
+      color: #0f172a;
+      white-space: pre-wrap;
+      max-width: 96%;
+      overflow-y: auto;
+      letter-spacing: -0.01em;
+    }
+    .slide-options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 1060px;
+      margin-top: 20px;
+    }
+    .slide-option-item {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: clamp(1.2rem, 1.55vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0f172a;
+      text-align: right;
+    }
+    .media-fallback-card {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 16px;
+      color: #1e293b;
+    }
+    .slide-meta-footer {
+      width: 100%;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta-pill {
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid #0f766e;
+      color: #5eead4;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* لوحة الدرجات والصدارة المجاورة */
+    .scores-sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quick-award-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quick-award-box select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 6px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .quick-points-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      font-size: 0.8rem;
+    }
+    .leaderboard-item.rank-1 {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(30, 41, 59, 0.9));
+      border-color: #f59e0b;
+    }
+    .leaderboard-item.rank-2 { border-color: #94a3b8; }
+    .leaderboard-item.rank-3 { border-color: #b45309; }
+
+    /* لوحة الاستجابات أسفل اللوحة */
+    .responses-panel {
+      width: 100%;
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .manual-entry-bar {
+      display: grid;
+      grid-template-columns: 170px 1fr auto;
+      gap: 8px;
+      margin: 8px 0;
+      background: #0f172a;
+      padding: 7px;
+      border-radius: 9px;
+      border: 1px dashed #334155;
+    }
+    .manual-entry-bar select, .manual-entry-bar input {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .responses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .response-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-right: 4px solid #14b8a6;
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .response-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-weight: 800;
+      color: #38bdf8;
+      font-size: 0.85rem;
+      gap: 5px;
+    }
+    .response-card-body {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #f1f5f9;
+      white-space: pre-wrap;
+    }
+
+    .btn {
+      padding: 5px 10px; border: none; border-radius: 7px;
+      cursor: pointer; font-weight: 700; font-size: 0.79rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn-teal { background: #0d9488; color: #fff; }
+    .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .btn-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #d97706; }
+    .btn-danger-sm { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; padding: 2px 6px; font-size: 0.72rem; border-radius: 5px; cursor: pointer; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+      display: none; align-items: center; justify-content: center; z-index: 999;
+    }
+    .modal-box {
+      background: #1e293b; border: 1px solid #475569; color: #f8fafc;
+      border-radius: 14px; padding: 20px; width: 92%; max-width: 480px;
+    }
+    .modal-box textarea, .modal-box input[type="text"] {
+      width: 100%; background: #0f172a; color: #f8fafc;
+      border: 1px solid #475569; border-radius: 8px; padding: 10px; margin: 10px 0;
+    }
+    .modal-box textarea { height: 180px; }
+
+    @media (max-width: 1050px) {
+      body { height: auto; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; height: auto; }
+      .slide-content-box { height: 55vh; min-height: 360px; }
+      .manual-entry-bar { grid-template-columns: 1fr; }
+    }
+  
+    /* طبقة الرسم والشرح والليزر الضوئي فوق الشريحة */
+    .annotation-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      border-radius: 12px;
+    }
+    .annotation-layer.active-draw {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    .annotation-layer.active-laser {
+      pointer-events: auto;
+      cursor: none;
+    }
+    .laser-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #ef4444 45%, rgba(239, 68, 68, 0) 75%);
+      box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.85);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 30;
+      display: none;
+    }
+    .anno-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 3px 7px;
+      border-radius: 8px;
+    }
+    .anno-btn.active-tool {
+      background: #0ea5e9 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+
+    /* لوحة الأنشطة الحية التفاعلية (سحابة الكلمات، الاستطلاعات، الاختيارات والنسب، Q&A) */
+    .interactive-widgets-panel {
+      width: 100%;
+      background: var(--panel-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .widget-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 8px;
+    }
+    .widget-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .widget-tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .widget-tab-btn.active {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #14b8a6;
+    }
+    .wordcloud-canvas-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      border: 1px solid #cbd5e1;
+    }
+    .word-cloud-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      line-height: 1.25;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s;
+    }
+    .word-cloud-tag:hover {
+      transform: scale(1.06);
+    }
+    .poll-bar-row {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .poll-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      gap: 8px;
+    }
+    .poll-progress-track {
+      width: 100%;
+      height: 12px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .poll-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0d9488, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .qa-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-right: 4px solid #38bdf8;
+      border-radius: 9px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .qa-card.answered {
+      opacity: 0.68;
+      border-right-color: #22c55e;
+    }
+    .qa-upvote-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .qa-upvote-btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+  
+    /* تنسيقات نظام المجلدات حسب الوقت والموضوع */
+    .folder-badge-pill {
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .folder-tabs-row {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 8px;
+    }
+    .folder-view-btn {
+      flex: 1;
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .folder-view-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .folder-group-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .folder-group-header {
+      background: #162033;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #38bdf8;
+      cursor: pointer;
+    }
+    .folder-workshop-item {
+      padding: 8px 12px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .folder-workshop-item:hover {
+      background: rgba(30, 41, 59, 0.75);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">
+      <span>📡 بث الورشة / الحصة التفاعلية</span>
+      <span class="badge-code" id="lessonTitleHeader">جاري التحميل...</span>
+      <span class="folder-badge-pill" id="currentFolderBadge">📂 غير مصنفة</span>
+    </div>
+
+    <div class="timer-box">
+      <span>⏱️</span>
+      <span class="timer-display" id="timerDisplay">03:00</span>
+      <button class="timer-btn" onclick="startTimer(60)">1د</button>
+      <button class="timer-btn" onclick="startTimer(180)">3د</button>
+      <button class="timer-btn" onclick="startTimer(300)">5د</button>
+      <button class="timer-btn" onclick="stopTimer()">⏹️</button>
+    </div>
+
+    <div class="header-tools">
+      <button class="btn btn-dark" id="openFoldersBtn" onclick="openFoldersModal()">📁 مجلدات الورش</button>
+      <button class="btn btn-amber" onclick="openCertificateModal()">🏅 شهادات الثلاثة الأوائل</button>
+      <button class="btn btn-purple" onclick="openCanvaModal()">🎨 عرض تقديمي / Canva</button>
+      <button class="btn btn-dark" id="fsBtn" onclick="toggleFullscreen()">🔍 تكبير 2×2</button>
+      <button class="btn btn-teal" onclick="exportAllResponses()">📥 تصدير التقرير والدرجات</button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspaceGrid">
+    <!-- العمود الأيمن الموحد: قائمة المتدربين وبجوار كل اسم درجته -->
+    <aside class="sidebar sidebar-roster">
+      <div class="sidebar-header">
+        <h2>👥 المنضمون (<span id="joinedCountHeader">0</span>)</h2>
+        <span id="participationBadge" style="font-size:0.76rem; font-weight:800; color:#4ade80;">تفاعل: 0</span>
+      </div>
+      <div class="sidebar-actions">
+        <button class="btn btn-amber" style="flex:1; padding:4px 6px;" onclick="pickRandomStudent()">🎲 عشوائي</button>
+        <button class="btn btn-dark" style="flex:1; padding:4px 6px;" onclick="openImportModal()">📋 استيراد</button>
+        <button class="btn btn-dark" id="sortRosterBtn" style="flex:1; padding:4px 6px;" onclick="toggleRosterSort()" title="ترتيب حسب الأعلى درجة">🏆 الترتيب</button>
+      </div>
+      <div class="roster-quick-bar">
+        <span id="totalPointsBadge" style="color:#fcd34d; font-weight:800;">🏆 مجموع الدرجات: 0</span>
+        <div style="display:flex; gap:4px;">
+          <button type="button" class="btn btn-amber" style="padding:2px 6px; font-size:0.72rem;" onclick="openCertificateModal()" title="إصدار شهادات الثلاثة الأوائل">🏅 الأوائل</button>
+          <button class="btn-danger-sm" onclick="resetAllScores()" title="تصفير جميع الدرجات">تصفير</button>
+        </div>
+      </div>
+      <div class="students-list" id="studentsList"></div>
+    </aside>
+
+    <!-- العمود الأوسط: اللوحة المكبّرة -->
+    <main class="main-stage">
+      <div class="nav-bar">
+        <button class="btn-nav-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ الشريحة السابقة</button>
+        <span class="slide-counter" id="slideCounter">الشريحة 1 من 1</span>
+        <button class="btn-nav-next" id="nextBtn" onclick="changeSlide(1)">الشريحة التالية ⬅️</button>
+      </div>
+
+      <section class="slide-frame">
+        <div class="slide-title-top">
+          <span id="slideHeading">عنوان الشريحة</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="slideDiffBadge" style="font-size:0.76rem; background:rgba(245,158,11,0.18); color:#fcd34d; border:1px solid rgba(245,158,11,0.45); padding:2px 8px; border-radius:6px;">📍 المعروضة: 1 | الأصلية: 1 (الفرق: 0)</span>
+            <button class="btn btn-dark" style="padding:2px 8px; font-size:0.74rem;" onclick="openEditSlideModal()">✏️ تعديل الشريحة الأصلية</button>
+            <span id="syncStatus" style="font-size:0.76rem; color:#5eead4;">🟢 متصل بالبث</span>
+          </div>
+        </div>
+
+        <div class="comments-status-banner open" id="commentsBanner">
+          <span class="status-text" id="commentsStatusText">🟢 تلقي التعليقات والإجابات مفعل الآن</span>
+          <button class="btn-toggle-comments" id="toggleCommentsBtn" onclick="toggleCommentsState()">🔒 إيقاف التعليقات</button>
+        </div>
+
+        <!-- صندوق اللوحة المكبّر -->
+        <div class="slide-content-box ratio-16-9" id="slideContentBox">
+          <div class="slide-text-content">جاري تحميل شرائح الورشة من قاعدة البيانات...</div>
+        </div>
+
+        <div class="slide-meta-footer">
+          <span class="meta-pill" id="slideTypeBadge">شريحة تفاعلية</span>
+          <div class="anno-toolbar" id="annoToolbar">
+            <span style="font-size:0.74rem; color:#94a3b8; font-weight:700;">🖍️ شرح مباشر:</span>
+            <button type="button" class="timer-btn anno-btn" id="toolCursorBtn" onclick="setAnnotationTool('none')" title="مؤشر عادي (تفاعل مع الشريحة)">🖱️ مؤشر</button>
+            <button type="button" class="timer-btn anno-btn" id="toolPenBtn" onclick="setAnnotationTool('pen')" title="قلم تأشير مباشر">✏️ قلم</button>
+            <button type="button" class="timer-btn anno-btn" id="toolHighlighterBtn" onclick="setAnnotationTool('highlighter')" title="هايلايتر تظليل">🟨 هايلايتر</button>
+            <button type="button" class="timer-btn anno-btn" id="toolLaserBtn" onclick="setAnnotationTool('laser')" title="ليزر ضوئي للشرح">🔴 ليزر</button>
+            <input type="color" id="annoColorPicker" value="#ef4444" onchange="annoColor = this.value" title="لون القلم والليزر" style="width:22px; height:20px; border:none; background:transparent; cursor:pointer; padding:0;" />
+            <button type="button" class="btn-danger-sm" onclick="clearAnnotationCanvas()" title="مسح الرسومات فوق الشريحة">🧹 مسح الرسم</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+            <span style="font-size:0.75rem; color:#94a3b8;">🔎 تكبير اللوحة:</span>
+            <button class="timer-btn" onclick="adjustStageZoom(-0.1)">-</button>
+            <span id="stageZoomLabel" style="font-size:0.76rem; font-weight:800; color:#38bdf8; min-width:38px; text-align:center;">100%</span>
+            <button class="timer-btn" onclick="adjustStageZoom(0.1)">+</button>
+            <button class="timer-btn" onclick="resetStageZoom()">100%</button>
+            <span style="font-size:0.75rem; color:#94a3b8; margin-right:6px;">📐 تناسب العرض:</span>
+            <button class="timer-btn" id="ratio169Btn" onclick="setBoxAspect('16-9')" style="background:#0d9488;">16:9 (بوربوينت وفيديو)</button>
+            <button class="timer-btn" id="ratioAutoBtn" onclick="setBoxAspect('auto')">تلقائي (حسب المرفق)</button>
+            <button class="timer-btn" id="ratio11Btn" onclick="setBoxAspect('1-1')">1:1 مربع</button>
+            <button class="timer-btn" id="ratio43Btn" onclick="setBoxAspect('4-3')">4:3</button>
+          </div>
+          <span style="font-size:0.78rem; color:#94a3b8;" id="lessonCodeFooter">كود الدخول: —</span>
+        </div>
+      </section>
+
+      <section class="responses-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0; font-size:0.95rem; color:#f8fafc;">💬 الاستجابات على هذه الشريحة (<span id="responsesCount">0</span>)</h3>
+          <button class="btn-danger-sm" onclick="clearSlideResponses()">🗑️ مسح الاستجابات</button>
+        </div>
+
+        <div class="manual-entry-bar">
+          <select id="studentSelect"></select>
+          <input type="text" id="manualResponseInput" placeholder="اكتب استجابة الطالب أو أضف نجمة/إيموجي واضغط Enter..." onkeydown="if(event.key==='Enter') addManualResponse()" />
+          <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+            <button type="button" class="timer-btn" onclick="insertQuickEmoji('⭐')" title="إضافة نجمة">⭐</button>
+            <button type="button" class="timer-btn" onclick="insertQuickEmoji('👏')" title="إضافة تصفيق">👏</button>
+            <button type="button" class="timer-btn" onclick="insertQuickEmoji('💡')" title="إضافة فكرة">💡</button>
+            <button type="button" class="timer-btn" onclick="insertQuickEmoji('🔥')" title="إضافة تميز">🔥</button>
+            <button class="btn btn-teal" onclick="addManualResponse()" style="white-space:nowrap;">✅ اعتماد</button>
+          </div>
+        </div>
+
+        <div class="responses-grid" id="responsesGrid"></div>
+      </section>
+
+      <!-- الأنشطة التفاعلية الحية: سحابة الكلمات، الاستطلاعات، الأسئلة متعددة الخيارات والنسب، وصندوق Q&A -->
+      <section class="interactive-widgets-panel" id="interactiveWidgetsPanel">
+        <div class="widget-tabs-bar">
+          <div class="widget-tabs">
+            <button type="button" class="widget-tab-btn active" id="tabBtnWordcloud" onclick="switchWidgetTab('wordcloud')">☁️ سحابة الكلمات</button>
+            <button type="button" class="widget-tab-btn" id="tabBtnPoll" onclick="switchWidgetTab('poll')">📊 استطلاع سريع</button>
+            <button type="button" class="widget-tab-btn" id="tabBtnMcq" onclick="switchWidgetTab('mcq')">☑️ اختيارات ونِسَب التصويت</button>
+            <button type="button" class="widget-tab-btn" id="tabBtnQa" onclick="switchWidgetTab('qa')">❓ أسئلة الجمهور (Q&A)</button>
+          </div>
+          <span style="font-size:0.75rem; color:#94a3b8;" id="activeWidgetHint">يتزامن تلقائياً مع استجابات الشريحة والمدخلات الحية</span>
+        </div>
+
+        <!-- 1. تبويب سحابة الكلمات -->
+        <div id="widgetPaneWordcloud">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; align-items:center;">
+            <input type="text" id="wordCloudInput" placeholder="أضف كلمة أو عبارة لتكبير حجمها حسب التكرار..." onkeydown="if(event.key==='Enter') addWordCloudEntry()" style="flex:1; min-width:200px; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:6px 10px; font-size:0.82rem;" />
+            <button type="button" class="btn btn-teal" onclick="addWordCloudEntry()">➕ إضافة كلمة</button>
+            <button type="button" class="btn btn-dark" onclick="syncWordCloudFromResponses()">🔄 تحديث من الاستجابات</button>
+            <button type="button" class="btn-danger-sm" onclick="clearWordCloud()">مسح السحابة</button>
+          </div>
+          <div class="wordcloud-canvas-box" id="wordCloudBox"></div>
+        </div>
+
+        <!-- 2. تبويب الاستطلاع السريع -->
+        <div id="widgetPanePoll" style="display:none;">
+          <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; margin-bottom:8px;">
+            <input type="text" id="pollQuestionInput" placeholder="سؤال الاستطلاع السريع (مثال: ما مدى وضوح الفكرة الأولى؟)..." oninput="savePollConfig()" style="background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:7px 10px; font-size:0.83rem;" />
+            <button type="button" class="btn-danger-sm" onclick="resetPollVotes()">تصفير الأصوات</button>
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+            <input type="text" id="pollNewOptionInput" placeholder="إضافة خيار جديد للاستطلاع..." onkeydown="if(event.key==='Enter') addPollOption()" style="flex:1; min-width:180px; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:6px 10px; font-size:0.82rem;" />
+            <button type="button" class="btn btn-purple" onclick="addPollOption()">➕ إضافة خيار</button>
+          </div>
+          <div id="pollResultsList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+
+        <!-- 3. تبويب الأسئلة متعددة الخيارات مع إظهار نسبة التصويت مباشرة -->
+        <div id="widgetPaneMcq" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div style="font-size:0.82rem; color:#cbd5e1;">
+              سؤال الاختيار المتعدد الحالي: <strong id="mcqCurrentQuestionLabel" style="color:#38bdf8;">—</strong>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <input type="text" id="mcqCustomOptionInput" placeholder="إضافة خيار (أ، ب، ج، د)..." onkeydown="if(event.key==='Enter') addMcqOption()" style="background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:5px 9px; font-size:0.8rem;" />
+              <button type="button" class="btn btn-teal" onclick="addMcqOption()">➕ خيار</button>
+              <button type="button" class="btn-danger-sm" onclick="resetMcqVotes()">تصفير النِّسَب</button>
+            </div>
+          </div>
+          <div id="mcqOptionsLiveList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+
+        <!-- 4. تبويب صندوق أسئلة الجمهور (Q&A) مع التصويت وإخفاء الاسم -->
+        <div id="widgetPaneQa" style="display:none;">
+          <div style="display:grid; grid-template-columns: 160px 1fr auto auto; gap:7px; margin-bottom:8px; align-items:center;">
+            <input type="text" id="qaAuthorInput" placeholder="اسم السائل (اختياري)" style="background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:7px 9px; font-size:0.82rem;" />
+            <input type="text" id="qaQuestionInput" placeholder="اكتب سؤال الجمهور هنا..." onkeydown="if(event.key==='Enter') addQaQuestion()" style="background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:7px 10px; font-size:0.82rem;" />
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; color:#fcd34d; background:#0f172a; border:1px solid #334155; padding:6px 8px; border-radius:7px; cursor:pointer; white-space:nowrap;">
+              <input type="checkbox" id="qaAnonymousCheck" /> إخفاء الاسم
+            </label>
+            <button type="button" class="btn btn-teal" onclick="addQaQuestion()">📨 إرسال السؤال</button>
+          </div>
+          <div id="qaQuestionsList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+      </section>
+    </main>
+
+
+  </div>
+
+  <!-- نافذة استيراد الأسماء -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px 0; color:#38bdf8;">📋 استيراد قائمة المنضمين (سعة مفتوحة بلا حد أقصى)</h3>
+      <p style="margin:0; font-size:0.85rem; color:#94a3b8;">الصق الأسماء هنا (كل اسم في سطر مستقل) أو اتركها فارغة ليتم تسجيل كل من ينضم تلقائياً:</p>
+      <textarea id="bulkNamesTextarea" placeholder="أحمد محمد&#10;سارة خالد&#10;عبدالله سعد..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <button class="btn btn-danger-sm" onclick="clearAllRoster()">🗑️ تفريغ القائمة</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" onclick="closeImportModal()">إلغاء</button>
+          <button class="btn btn-teal" onclick="saveBulkNames()">حفظ الأسماء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل الشريحة الأصلية -->
+  <div class="modal-backdrop" id="editSlideModal">
+    <div class="modal-box" style="max-width:540px;">
+      <h3 style="margin:0 0 8px 0; color:#38bdf8;">✏️ تعديل الشريحة الأصلية (<span id="editSlideNumLabel">1</span>)</h3>
+      <label style="font-size:0.82rem; color:#cbd5e1;">عنوان الشريحة:</label>
+      <input type="text" id="editSlideTitleInput" placeholder="عنوان الشريحة..." />
+
+      <label style="font-size:0.82rem; color:#cbd5e1;">نص / سؤال الشريحة:</label>
+      <textarea id="editSlideTextInput" style="height:100px;" placeholder="اكتب محتوى أو سؤال الشريحة هنا..."></textarea>
+
+      <label style="font-size:0.82rem; color:#cbd5e1;">رابط المرفق (صورة / Canva / Google Slides / YouTube):</label>
+      <input type="text" id="editSlideMediaInput" dir="ltr" placeholder="https://..." />
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button class="btn btn-dark" onclick="closeEditSlideModal()">إلغاء</button>
+        <button class="btn btn-teal" onclick="saveOriginalSlideChanges()">💾 حفظ التعديل في الشريحة الأصلية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إصدار شهادات الاستحقاق للمراكز الثلاثة الأولى -->
+  <div class="modal-backdrop" id="certificateModal">
+    <div class="modal-box" style="max-width:680px; max-height:92vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h3 style="margin:0; color:#fcd34d;">🏅 إصدار شهادة استحقاق للمراكز الثلاثة الأولى</h3>
+        <button class="btn btn-dark" onclick="closeCertificateModal()">✕ إغلاق</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:8px; margin-bottom:10px;">
+        <div>
+          <label style="font-size:0.78rem; color:#cbd5e1; display:block; margin-bottom:3px;">اختر الفائز / المركز:</label>
+          <select id="certWinnerSelect" onchange="updateCertificatePreview()" style="width:100%; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:7px;"></select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:#cbd5e1; display:block; margin-bottom:3px;">اسم الموقّع / المدرب / المعلم:</label>
+          <input type="text" id="certSignerName" value="أ. محمد حسين جمعة" oninput="updateCertificatePreview()" style="margin:0; padding:7px;" />
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:#cbd5e1; display:block; margin-bottom:3px;">الصفة / المسمى الوظيفي:</label>
+          <input type="text" id="certSignerRole" value="مشرف الورشة / مقدم الحصة" oninput="updateCertificatePreview()" style="margin:0; padding:7px;" />
+        </div>
+      </div>
+
+      <div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:10px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <span style="font-size:0.8rem; color:#38bdf8; font-weight:700;">✍️ التوقيع (ارسم توقيعك أو ارفع ملف <code style="color:#fcd34d;">signature</code> من جهازك):</span>
+          <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+            <label class="btn btn-teal" style="padding:3px 8px; font-size:0.74rem; cursor:pointer;">
+              🖼️ رفع توقيع (signature)
+              <input type="file" id="certSigFileInput" accept="image/*" style="display:none;" onchange="handleSignatureUpload(event)" />
+            </label>
+            <button type="button" class="btn btn-dark" style="padding:3px 8px; font-size:0.74rem;" onclick="tryAutoLoadLocalSignature()" title="البحث عن ملف signature بجانب الصفحة">🔄 جلب signature</button>
+            <button type="button" class="btn-danger-sm" onclick="clearSignaturePad()">مسح التوقيع</button>
+          </div>
+        </div>
+        <div id="sigStatusHint" style="font-size:0.73rem; color:#94a3b8; margin-bottom:6px;">يمكنك رفع صورة التوقيع من جهازك أو وضع ملف باسم <strong>signature.png</strong> في نفس مجلد الصفحة.</div>
+        <canvas id="signatureCanvas" width="560" height="105" style="width:100%; height:105px; background:#ffffff; border-radius:8px; cursor:crosshair; touch-action:none; display:block;"></canvas>
+      </div>
+
+      <!-- معاينة الشهادة -->
+      <div id="certificatePreviewCard" style="background:linear-gradient(135deg,#fffdf7 0%,#f8fafc 100%); color:#0f172a; border:4px double #d97706; border-radius:14px; padding:20px; text-align:center; position:relative; box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+        <div style="font-size:0.8rem; font-weight:800; color:#b45309; letter-spacing:1px;">✨ شهادة استحقاق وتميز ✨</div>
+        <div style="font-size:1.35rem; font-weight:900; color:#0f172a; margin:6px 0;" id="certRankBadge">🥇 المركز الأول</div>
+        <div style="font-size:0.88rem; color:#475569; margin-bottom:6px;">تُمنح بكل فخر وتقدير إلى:</div>
+        <div style="font-size:1.45rem; font-weight:900; color:#0f766e; padding:6px 14px; border-bottom:2px solid #e2e8f0; display:inline-block; margin-bottom:8px;" id="certRecipientName">—</div>
+        <div style="font-size:0.88rem; color:#334155; line-height:1.6; max-width:520px; margin:0 auto 14px;" id="certBodyText">
+          نظير التميز والتفاعل الفعّال وتحقيق مركز متقدم برصيد <strong id="certPointsVal">0</strong> درجة في الورشة / الحصة التفاعلية.
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px dashed #cbd5e1; padding-top:12px; gap:12px; flex-wrap:wrap;">
+          <div style="text-align:right; font-size:0.78rem; color:#64748b;">
+            <div>التاريخ: <strong id="certDateVal"></strong></div>
+            <div id="certWorkshopLabel" style="margin-top:2px;"></div>
+          </div>
+          <div style="text-align:center; min-width:170px;">
+            <img id="certSigPreviewImg" src="" alt="توقيع" style="max-height:52px; max-width:160px; display:none; margin:0 auto 4px;" />
+            <div style="font-size:0.85rem; font-weight:800; color:#0f172a;" id="certSignerPreviewName">أ. محمد حسين جمعة</div>
+            <div style="font-size:0.75rem; color:#64748b;" id="certSignerPreviewRole">مشرف الورشة / مقدم الحصة</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-amber" onclick="printAllTopThreeCertificates()">🏆 طباعة شهادات الثلاثة الأوائل معاً</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" onclick="closeCertificateModal()">إلغاء</button>
+          <button class="btn btn-teal" onclick="printCertificate()">🖨️ طباعة الشهادة المحددة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة ربط العرض التقديمي (Canva / Google Slides / PowerPoint / PDF) -->
+  <div class="modal-backdrop" id="canvaModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px 0; color:#c084fc;">🎨 تضمين عرض تقديمي مباشر</h3>
+      <p style="margin:0; font-size:0.85rem; color:#94a3b8;">الصق رابط العرض من Canva أو Google Slides أو ملف PDF / PowerPoint:</p>
+      <input type="text" id="canvaUrlInput" placeholder="https://www.canva.com/design/... أو رابط Google Slides / PDF" dir="ltr" />
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+        <button class="btn btn-danger-sm" onclick="clearCanvaOverlay()">إزالة العرض</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" onclick="closeCanvaModal()">إلغاء</button>
+          <button class="btn btn-purple" onclick="applyCanvaUrl()">عرض الآن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- نافذة تنظيم الورش في مجلدات حسب الوقت والموضوع -->
+  <div class="modal-backdrop" id="foldersModal">
+    <div class="modal-box" style="max-width: 640px; max-height: 90vh; overflow-y: auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; color:#38bdf8;">📁 تنظيم الورش في مجلدات (الوقت والموضوع)</h3>
+        <button class="btn btn-dark" onclick="closeFoldersModal()">✕ إغلاق</button>
+      </div>
+
+      <!-- قسم تصنيف الورشة الحالية -->
+      <div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:12px; margin-bottom:12px;">
+        <div style="font-size:0.84rem; font-weight:800; color:#5eead4; margin-bottom:8px;">
+          📌 تصنيف الورشة الحالية (<span id="folderCurrentCodeLabel">—</span>):
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
+          <div>
+            <label style="font-size:0.76rem; color:#cbd5e1; display:block; margin-bottom:3px;">📚 مجلد الموضوع:</label>
+            <input type="text" id="folderTopicInput" list="topicsDatalist" placeholder="مثال: الذكاء الاصطناعي، التعليم المتمايز..." style="margin:0; padding:7px;" />
+            <datalist id="topicsDatalist"></datalist>
+          </div>
+          <div>
+            <label style="font-size:0.76rem; color:#cbd5e1; display:block; margin-bottom:3px;">🗓️ مجلد الوقت / الفترة:</label>
+            <input type="text" id="folderTimeInput" list="timesDatalist" placeholder="مثال: نوفمبر 2026، الفصل الأول..." style="margin:0; padding:7px;" />
+            <datalist id="timesDatalist"></datalist>
+          </div>
+          <div>
+            <label style="font-size:0.76rem; color:#cbd5e1; display:block; margin-bottom:3px;">📅 تاريخ الورشة الدقيق:</label>
+            <input type="date" id="folderExactDateInput" style="width:100%; background:#1e293b; color:#f8fafc; border:1px solid #475569; border-radius:8px; padding:7px;" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+          <button type="button" class="btn btn-teal" onclick="saveCurrentWorkshopFolder()">💾 حفظ في المجلد</button>
+        </div>
+      </div>
+
+      <!-- استعراض المجلدات والتنقل بين الورش -->
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="folder-tabs-row" style="flex:1; margin:0; border:none; padding:0;">
+          <button type="button" class="folder-view-btn active" id="viewByTopicBtn" onclick="switchFolderGroupMode('topic')">📚 مجلدات الموضوعات</button>
+          <button type="button" class="folder-view-btn" id="viewByTimeBtn" onclick="switchFolderGroupMode('time')">🗓️ مجلدات الوقت</button>
+        </div>
+        <input type="text" id="folderSearchInput" oninput="renderFoldersDirectory()" placeholder="🔍 بحث في الورش..." style="width:190px; margin:0; padding:6px 10px; font-size:0.8rem;" />
+      </div>
+
+      <div id="foldersDirectoryList" style="margin-top:10px; max-height:330px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLK70DCABDbdqKgYbGYVmhOtYylT6BNF8",
+      authDomain: "mohamed-hussein-learning.firebaseapp.com",
+      projectId: "mohamed-hussein-learning",
+      storageBucket: "mohamed-hussein-learning.firebasestorage.app",
+      messagingSenderId: "572338533432",
+      appId: "1:572338533432:web:d5711be2e71f344905a2cd"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+db.settings({
+  experimentalForceLongPolling: true,
+  useFetchStreams: false
+});
+    const auth = firebase.auth();
+    const urlParams = new URLSearchParams(window.location.search);
+    const lessonCode = (urlParams.get("code") || "").trim();
+    document.getElementById("lessonCodeFooter").textContent = "كود الدخول: " + (lessonCode || "غير محدد");
+
+
+    const MAX_CAPACITY = Infinity;
+    const ROSTER_KEY = `ws_roster_dyn_${lessonCode || "default"}`;
+    const MANUAL_BONUS_KEY = `ws_manual_bonus_${lessonCode || "default"}`;
+    const SITE_SCORES_KEY = `ws_site_scores_${lessonCode || "default"}`;
+    let roster = JSON.parse(localStorage.getItem(ROSTER_KEY)) || [];
+    // manualBonus يخزن الزيادة/النقصان اليدوي المضاف فوق درجة الموقع التلقائية
+    let manualBonus = JSON.parse(localStorage.getItem(MANUAL_BONUS_KEY)) || [];
+    // siteScores يخزن الدرجة التلقائية القادمة من الموقع لكل مشارك
+    let siteScores = JSON.parse(localStorage.getItem(SITE_SCORES_KEY)) || {};
+    let scores = [];
+
+    let lastLocalSlideChangeTime = 0;
+    let pendingSlideIndex = null;
+
+    function syncCombinedScores() {
+      if (manualBonus.length < roster.length) {
+        manualBonus = [...manualBonus, ...Array(roster.length - manualBonus.length).fill(0)];
+      } else if (manualBonus.length > roster.length) {
+        manualBonus = manualBonus.slice(0, roster.length);
+      }
+      scores = roster.map((name, i) => {
+        const clean = String(name || "").trim();
+        const autoPts = Number(siteScores[clean] ?? siteScores[name]) || 0;
+        const bonusPts = Number(manualBonus[i]) || 0;
+        return Math.max(0, autoPts + bonusPts);
+      });
+    }
+
+    function getAutoScoreForName(rawName) {
+      const clean = String(rawName || "").trim();
+      return Number(siteScores[clean] ?? siteScores[rawName]) || 0;
+    }
+
+    function setSiteScore(rawName, val) {
+      const clean = String(rawName || "").trim();
+      const num = Number(val);
+      if (!clean || isNaN(num)) return;
+      const prev = Number(siteScores[clean]) || 0;
+      if (num > prev || !(clean in siteScores)) {
+        siteScores[clean] = num;
+        localStorage.setItem(SITE_SCORES_KEY, JSON.stringify(siteScores));
+      }
+    }
+
+    function extractScoreFromObj(obj) {
+      if (!obj || typeof obj !== "object") return null;
+      const keys = [
+        "siteScore", "autoScore", "totalScore", "score", "points",
+        "grade", "mark", "userScore", "participantScore", "earnedPoints", "earnedScore"
+      ];
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && obj[k] !== "" && !isNaN(Number(obj[k]))) {
+          return Number(obj[k]);
+        }
+      }
+      return null;
+    }
+
+    syncCombinedScores();
+
+    let highlightedStudent = -1;
+    let lessonDocRef = null;
+    let lessonData = null;
+    let slides = [];
+    let currentSlideIndex = 0;
+    let originalSlideIndex = 0;
+    let manualAspectMode = "16-9";
+    let commentsEnabled = true;
+    let liveResponses = [];
+    let manualCanvaUrl = localStorage.getItem(`ws_canva_${lessonCode}`) || "";
+
+    function saveScores() {
+      syncCombinedScores();
+      localStorage.setItem(MANUAL_BONUS_KEY, JSON.stringify(manualBonus));
+      localStorage.setItem(SITE_SCORES_KEY, JSON.stringify(siteScores));
+      if (lessonDocRef) {
+        const scoreMap = {};
+        const bonusMap = {};
+        roster.forEach((name, i) => {
+          if (scores[i] !== 0) scoreMap[name] = scores[i];
+          if (manualBonus[i] !== 0) bonusMap[name] = manualBonus[i];
+        });
+        lessonDocRef.update({ liveScores: scoreMap, manualBonusScores: bonusMap }).catch(() => {});
+      }
+    }
+
+    function ensureParticipant(rawName, autoScoreVal = null) {
+      const clean = String(rawName || "").trim();
+      if (!clean || isBlockedParticipant(clean)) return -1;
+      let idx = roster.findIndex(r => r.trim() === clean);
+      if (idx === -1 ) {
+        roster.push(clean);
+        manualBonus.push(0);
+        idx = roster.length - 1;
+        localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+      }
+      if (autoScoreVal !== null && !isNaN(Number(autoScoreVal))) {
+        setSiteScore(clean, Number(autoScoreVal));
+      }
+      syncCombinedScores();
+      localStorage.setItem(MANUAL_BONUS_KEY, JSON.stringify(manualBonus));
+      return idx;
+    }
+
+    function changeStudentScore(idx, delta) {
+      if (idx < 0 || idx >= roster.length) return;
+      syncCombinedScores();
+      const autoPts = getAutoScoreForName(roster[idx]);
+      const nextBonus = (Number(manualBonus[idx]) || 0) + delta;
+      // لا نسمح أن تقل الدرجة الإجمالية عن الصفر
+      manualBonus[idx] = Math.max(-autoPts, nextBonus);
+      saveScores();
+      renderRoster();
+      renderLeaderboard();
+    }
+
+    function awardSelectedStudent(delta) {
+      if (!roster.length) return;
+      const sel = document.getElementById("scoreStudentSelect") || document.getElementById("studentSelect");
+      if (!sel) return;
+      const idx = Number(sel.value);
+      changeStudentScore(idx, delta);
+    }
+
+    function resetAllScores() {
+      if (!roster.length) return;
+      if (!confirm("هل تريد تصفير التعديلات اليدوية (والدرجات اليدوية) لجميع المنضمين؟")) return;
+      manualBonus = Array(roster.length).fill(0);
+      siteScores = {};
+      localStorage.removeItem(SITE_SCORES_KEY);
+      saveScores();
+      renderRoster();
+      renderLeaderboard();
+    }
+
+    let sortByScoreDesc = false;
+    function toggleRosterSort() {
+      sortByScoreDesc = !sortByScoreDesc;
+      const btn = document.getElementById("sortRosterBtn");
+      if (btn) {
+        btn.style.background = sortByScoreDesc ? "#0d9488" : "#1e293b";
+        btn.textContent = sortByScoreDesc ? "🔢 الأصلي" : "🏆 الترتيب";
+      }
+      renderRoster();
+    }
+
+    function renderLeaderboard() {
+      syncCombinedScores();
+      const totalEl = document.getElementById("totalPointsBadge");
+      if (totalEl) {
+        const totalPts = scores.reduce((a, b) => a + (Number(b) || 0), 0);
+        totalEl.textContent = `🏆 مجموع الدرجات: ${totalPts}`;
+      }
+    }
+
+    function extractStringUrl(val) {
+      if (!val) return "";
+      if (typeof val === "string") return val.trim();
+      if (typeof val === "object") {
+        return (val.url || val.src || val.downloadURL || val.downloadUrl || val.link || val.href || val.fileUrl || val.embedUrl || val.presentationUrl || "").trim();
+      }
+      return "";
+    }
+
+    function isPresentationUrl(url) {
+      if (!url) return false;
+      return /canva\.com|docs\.google\.com|drive\.google\.com|onedrive\.live\.com|1drv\.ms|sharepoint\.com|slideshare\.net|prezi\.com|genial\.ly|\.pdf(\?|$|#)|\.pptx?(\?|$|#)/i.test(url);
+    }
+
+    function formatPresentationEmbedUrl(rawUrl) {
+      if (!rawUrl) return "";
+      let clean = rawUrl.trim();
+      const iframeMatch = clean.match(/src=["']([^"']+)["']/i);
+      if (iframeMatch) clean = iframeMatch[1];
+
+      try {
+        const yt = getYouTubeEmbed(clean);
+        if (yt) return yt;
+
+        const u = new URL(clean);
+        if (u.hostname.includes("canva.com")) {
+          if (!u.pathname.endsWith("/view") && !u.pathname.endsWith("/watch")) {
+            u.pathname = u.pathname.replace(/\/(edit|present).*$/, "") + "/view";
+          }
+          u.searchParams.set("embed", "");
+          return u.toString();
+        }
+        if (u.hostname.includes("docs.google.com") && u.pathname.includes("/presentation/")) {
+          const slideIdMatch = u.pathname.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+          if (slideIdMatch) {
+            return `https://docs.google.com/presentation/d/${slideIdMatch[1]}/embed?start=false&loop=false&delayms=3000`;
+          }
+        }
+        if (u.hostname.includes("docs.google.com") && (u.pathname.includes("/document/") || u.pathname.includes("/spreadsheets/"))) {
+          const docMatch = u.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+          if (docMatch) {
+            const kind = u.pathname.includes("/document/") ? "document" : "spreadsheets";
+            return `https://docs.google.com/${kind}/d/${docMatch[1]}/preview`;
+          }
+        }
+        if (u.hostname.includes("drive.google.com")) {
+          const dMatch = clean.match(/(?:\/file\/d\/|\/d\/|id=)([a-zA-Z0-9_-]{15,})/);
+          if (dMatch) {
+            return `https://drive.google.com/file/d/${dMatch[1]}/preview`;
+          }
+        }
+        if (/\.pptx?(\?|$|#)/i.test(u.pathname)) {
+          return `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(clean)}`;
+        }
+        if (/\.pdf(\?|$|#)/i.test(u.pathname) && !clean.startsWith("blob:") && !clean.startsWith("data:")) {
+          return `https://docs.google.com/gview?url=${encodeURIComponent(clean)}&embedded=true`;
+        }
+      } catch (e) {}
+      return clean;
+    }
+
+    function normalizeMediaUrl(rawUrl) {
+      if (!rawUrl) return "";
+      let u = rawUrl.trim();
+      if (u.startsWith("data:image/") || u.startsWith("data:video/") || u.startsWith("blob:")) return u;
+
+      const driveIdMatch = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([a-zA-Z0-9_-]{15,})/);
+      if (driveIdMatch) {
+        return `https://lh3.googleusercontent.com/d/${driveIdMatch[1]}`;
+      }
+      return u;
+    }
+
+    function getYouTubeEmbed(url) {
+      if (!url) return "";
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+    }
+
+
+async function initWorkshopLive() {
+  const box = document.getElementById("slideContentBox");
+  try {
+    if (!auth.currentUser) {
+      await auth.signInAnonymously();
+    }
+  } catch (e) {
+    if (box) box.innerHTML = `<div class="slide-text-content" style="color:#ef4444; font-size:1.2rem;">⚠️ تعذر تسجيل الدخول لقاعدة البيانات: ${escapeHtml(e.message)}</div>`;
+    return;
+  }
+
+  if (!lessonCode) {
+    document.getElementById("lessonTitleHeader").textContent = "يرجى فتح الصفحة من زر الورشة";
+    if (box) box.innerHTML = `<div class="slide-text-content">لم يتم تمرير كود الورشة في الرابط (?code=...).</div>`;
+    return;
+  }
+
+  document.getElementById("lessonTitleHeader").textContent = `كود: ${lessonCode}`;
+
+  try {
+    const collectionsToTry = ["interactiveLessons", "lessons"];
+    const numericCode = Number(lessonCode);
+    for (const colName of collectionsToTry) {
+      const directSnap = await db.collection(colName).doc(lessonCode).get();
+      if (directSnap.exists) {
+        lessonDocRef = directSnap.ref;
+        break;
+      }
+      const querySnap = await db.collection(colName).where("code", "==", lessonCode).limit(1).get();
+      if (!querySnap.empty) {
+        lessonDocRef = querySnap.docs[0].ref;
+        break;
+      }
+      if (!isNaN(numericCode)) {
+        const numSnap = await db.collection(colName).where("code", "==", numericCode).limit(1).get();
+        if (!numSnap.empty) {
+          lessonDocRef = numSnap.docs[0].ref;
+          break;
+        }
+      }
+    }
+  } catch (err) {
+    if (box) box.innerHTML = `<div class="slide-text-content" style="color:#ef4444; font-size:1.2rem;">⚠️ خطأ في صلاحيات القراءة من Firestore: ${escapeHtml(err.message)}</div>`;
+    return;
+  }
+
+  if (!lessonDocRef) {
+    if (box) box.innerHTML = `<div class="slide-text-content">لم يتم العثور على ورشة بالكود (${lessonCode}) في قاعدة البيانات.</div>`;
+    return;
+  }
+
+  lessonDocRef.onSnapshot((docSnap) => {
+    if (!docSnap.exists) return;
+    lessonData = docSnap.data();
+    document.getElementById("lessonTitleHeader").textContent = `${lessonData.title || "ورشة تدريبية"} (${lessonCode})`;
+    updateHeaderFolderBadge(lessonData.folderTopic, lessonData.folderTime);
+
+    slides = Array.isArray(lessonData.slides) ? lessonData.slides : [];
+let dbIdx = 0;
+if (typeof lessonData.currentSlideIndex === "number") {
+  dbIdx = Math.max(0, Math.min(lessonData.currentSlideIndex, Math.max(0, slides.length - 1)));
+} else if (typeof lessonData.currentSlide === "number") {
+  dbIdx = Math.max(0, Math.min(lessonData.currentSlide, Math.max(0, slides.length - 1)));
+}
+originalSlideIndex = dbIdx;
+
+const recentlyMovedLocally = (Date.now() - lastLocalSlideChangeTime) < 10000;
+const waitingForServerSync = (pendingSlideIndex !== null && pendingSlideIndex !== dbIdx);
+
+if (!recentlyMovedLocally && !waitingForServerSync) {
+  currentSlideIndex = dbIdx;
+} else if (pendingSlideIndex === dbIdx) {
+  pendingSlideIndex = null;
+}
+
+    commentsEnabled = lessonData.commentsOpen !== false && lessonData.allowResponses !== false;
+    renderRoster();
+    renderLeaderboard();
+    renderSlideUI();
+    listenToSlideResponses();
+  }, (err) => {
+    if (box) box.innerHTML = `<div class="slide-text-content" style="color:#ef4444; font-size:1.2rem;">⚠️ توقف البث المباشر: ${escapeHtml(err.message)}</div>`;
+  });
+
+  // جلب المتدربين المنضمين لحظياً من المجموعة الفرعية participants
+  lessonDocRef.collection("participants").onSnapshot((pSnap) => {
+    pSnap.forEach((doc) => {
+      const p = doc.data() || {};
+      if (p.banned || p.approved === false) return;
+      const pName = p.name || p.studentName || p.displayName;
+      if (pName) ensureParticipant(pName, extractScoreFromObj(p));
+    });
+    renderRoster();
+    renderLeaderboard();
+  });
+
+  // جمع إجمالي النقاط من جميع الشرائح والنقاط اليدوية (+1 / +5)
+  lessonDocRef.collection("responses").onSnapshot((rSnap) => {
+    const round = (lessonData && lessonData.sessionRound) || 1;
+    const totalsByName = {};
+    rSnap.forEach((doc) => {
+      const d = doc.data() || {};
+      if ((d.sessionRound || 1) !== round) return;
+      const pName = String(d.studentName || "").trim();
+      if (!pName) return;
+      const pts = Number(d.earnedPoints ?? d.score ?? d.points ?? 0) || 0;
+      totalsByName[pName] = (totalsByName[pName] || 0) + pts;
+    });
+    Object.entries(totalsByName).forEach(([pName, totalPts]) => {
+      ensureParticipant(pName);
+      siteScores[pName] = totalPts;
+    });
+    localStorage.setItem(SITE_SCORES_KEY, JSON.stringify(siteScores));
+    syncCombinedScores();
+    renderRoster();
+    renderLeaderboard();
+  });
+}
+    
+async function changeSlide(step) {
+  if (!slides.length) return;
+  const nextIdx = currentSlideIndex + step;
+  if (nextIdx < 0 || nextIdx >= slides.length) return;
+
+  lastLocalSlideChangeTime = Date.now();
+  pendingSlideIndex = nextIdx;
+  currentSlideIndex = nextIdx;
+  highlightedStudent = -1;
+  renderSlideUI();
+  listenToSlideResponses();
+
+  if (lessonDocRef) {
+    try {
+      await lessonDocRef.update({
+        currentSlideIndex: currentSlideIndex,
+        currentSlide: currentSlideIndex,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      originalSlideIndex = currentSlideIndex;
+      pendingSlideIndex = null;
+      updateSlideDifferenceBadge();
+    } catch (err) {
+      console.warn("تعذر تحديث الشريحة في Firestore:", err);
+      updateSlideDifferenceBadge();
+    }
+  }
+}
+
+    async function toggleCommentsState() {
+      commentsEnabled = !commentsEnabled;
+      renderCommentsBanner();
+      if (lessonDocRef) {
+        await lessonDocRef.update({
+          commentsOpen: commentsEnabled,
+          allowResponses: commentsEnabled
+        }).catch(() => {});
+      }
+    }
+
+    function renderCommentsBanner() {
+      const banner = document.getElementById("commentsBanner");
+      const textEl = document.getElementById("commentsStatusText");
+      const btnEl = document.getElementById("toggleCommentsBtn");
+
+      if (commentsEnabled) {
+        banner.className = "comments-status-banner open";
+        textEl.textContent = "🟢 تلقي التعليقات والإجابات مفعل الآن";
+        btnEl.textContent = "🔒 إيقاف التعليقات";
+      } else {
+        banner.className = "comments-status-banner closed";
+        textEl.textContent = "🔴 تلقي التعليقات والإجابات متوقف حالياً";
+        btnEl.textContent = "🔓 تفعيل التعليقات";
+      }
+    }
+
+    function handleImageError(imgEl, originalUrl) {
+      const driveIdMatch = originalUrl.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([a-zA-Z0-9_-]{15,})/);
+      if (driveIdMatch) {
+        const previewSrc = `https://drive.google.com/file/d/${driveIdMatch[1]}/preview`;
+        const box = document.getElementById("slideContentBox");
+        if (box) box.classList.add("embed-mode");
+        const wrapper = document.createElement("div");
+        wrapper.className = "embed-wrapper";
+        wrapper.innerHTML = `
+          <div class="embed-toolbar">
+            <a class="embed-external-btn" href="${escapeAttr(originalUrl)}" target="_blank">↗️ فتح الملف في نافذة مستقلة</a>
+          </div>
+          <iframe src="${escapeAttr(previewSrc)}" allowfullscreen="allowfullscreen" allow="fullscreen; autoplay"></iframe>
+        `;
+        imgEl.replaceWith(wrapper);
+        return;
+      }
+      const previewSrc = formatPresentationEmbedUrl(originalUrl);
+      const box = document.getElementById("slideContentBox");
+      if (box) box.classList.add("embed-mode");
+      const wrapper = document.createElement("div");
+      wrapper.className = "embed-wrapper";
+      wrapper.innerHTML = `
+        <div class="embed-toolbar">
+          <a class="embed-external-btn" href="${escapeAttr(originalUrl)}" target="_blank" rel="noopener noreferrer">↗️ فتح في نافذة جديدة</a>
+        </div>
+        <iframe src="${escapeAttr(previewSrc)}" allowfullscreen="allowfullscreen" allow="fullscreen; autoplay"></iframe>
+      `;
+      imgEl.replaceWith(wrapper);
+    }
+
+    function setBoxAspect(mode) {
+      manualAspectMode = mode;
+      const box = document.getElementById("slideContentBox");
+      box.classList.remove("ratio-1-1", "ratio-16-9", "ratio-4-3");
+      box.style.aspectRatio = "";
+      box.style.width = "";
+      box.style.height = "";
+
+      ["ratioAutoBtn", "ratio11Btn", "ratio169Btn", "ratio43Btn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.background = "#334155";
+      });
+
+      if (mode === "1-1") {
+        box.classList.add("ratio-1-1");
+        document.getElementById("ratio11Btn").style.background = "#0d9488";
+      } else if (mode === "16-9") {
+        box.classList.add("ratio-16-9");
+        document.getElementById("ratio169Btn").style.background = "#0d9488";
+      } else if (mode === "4-3") {
+        box.classList.add("ratio-4-3");
+        document.getElementById("ratio43Btn").style.background = "#0d9488";
+      } else {
+        document.getElementById("ratioAutoBtn").style.background = "#0d9488";
+        const img = box.querySelector("img");
+        if (img && img.naturalWidth && img.naturalHeight) {
+          applyNaturalRatio(img);
+        }
+      }
+    }
+
+    function applyNaturalRatio(imgEl) {
+      if (manualAspectMode !== "auto") return;
+      if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+      const box = document.getElementById("slideContentBox");
+      const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+      box.classList.remove("ratio-1-1", "ratio-16-9", "ratio-4-3");
+      box.style.aspectRatio = `${imgEl.naturalWidth} / ${imgEl.naturalHeight}`;
+      if (ratio <= 1.15) {
+        box.style.width = "auto";
+        box.style.height = "78vh";
+      } else {
+        box.style.width = "100%";
+        box.style.height = "auto";
+        box.style.maxHeight = "80vh";
+      }
+    }
+
+    function updateSlideDifferenceBadge() {
+      const displayedNum = currentSlideIndex + 1;
+      const originalNum = originalSlideIndex + 1;
+      const diff = displayedNum - originalNum;
+      const diffText = diff === 0 ? "متطابقتان (الفرق: 0)" : (diff > 0 ? `متقدمة بـ +${diff}` : `متأخرة بـ ${diff}`);
+      const badge = document.getElementById("slideDiffBadge");
+      if (badge) {
+        badge.textContent = `📍 المعروضة: ${displayedNum} | الأصلية: ${originalNum} (${diffText})`;
+      }
+    }
+
+    function openEditSlideModal() {
+      const slide = slides[currentSlideIndex] || {};
+      document.getElementById("editSlideNumLabel").textContent = currentSlideIndex + 1;
+      document.getElementById("editSlideTitleInput").value = slide.title || slide.heading || "";
+      document.getElementById("editSlideTextInput").value = slide.prompt || slide.question || slide.text || slide.content || "";
+      document.getElementById("editSlideMediaInput").value = extractStringUrl(
+        slide.canvaUrl || slide.embedUrl || slide.presentationUrl || slide.imageUrl || slide.image || slide.videoUrl || slide.mediaUrl || slide.url
+      );
+      document.getElementById("editSlideModal").style.display = "flex";
+    }
+
+    function closeEditSlideModal() {
+      document.getElementById("editSlideModal").style.display = "none";
+    }
+
+    async function saveOriginalSlideChanges() {
+      if (!slides.length) slides = [{}];
+      const target = { ...(slides[currentSlideIndex] || {}) };
+      const newTitle = document.getElementById("editSlideTitleInput").value.trim();
+      const newText = document.getElementById("editSlideTextInput").value.trim();
+      const newMedia = document.getElementById("editSlideMediaInput").value.trim();
+
+      target.title = newTitle;
+      if ("prompt" in target) target.prompt = newText;
+      else if ("question" in target) target.question = newText;
+      else target.text = newText;
+
+      if (newMedia) {
+        if (isPresentationUrl(newMedia)) {
+          target.presentationUrl = newMedia;
+          target.url = newMedia;
+        } else if (/youtube\.com|youtu\.be|\.mp4|\.webm/i.test(newMedia)) {
+          target.videoUrl = newMedia;
+          target.url = newMedia;
+        } else {
+          target.imageUrl = newMedia;
+          target.url = newMedia;
+        }
+      }
+
+      slides[currentSlideIndex] = target;
+      originalSlideIndex = currentSlideIndex;
+      renderSlideUI();
+      closeEditSlideModal();
+
+      if (lessonDocRef) {
+        await lessonDocRef.update({
+          slides: slides,
+          currentSlideIndex: currentSlideIndex,
+          currentSlide: currentSlideIndex,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(() => {});
+      }
+    }
+
+    function renderSlideUI() {
+      renderCommentsBanner();
+      updateSlideDifferenceBadge();
+
+      const total = slides.length || 1;
+      document.getElementById("slideCounter").textContent = `الشريحة ${currentSlideIndex + 1} من ${total}`;
+      document.getElementById("prevBtn").disabled = currentSlideIndex <= 0;
+      document.getElementById("nextBtn").disabled = currentSlideIndex >= total - 1;
+
+      const slide = slides[currentSlideIndex] || {};
+      const box = document.getElementById("slideContentBox");
+      box.classList.remove("embed-mode");
+
+      document.getElementById("slideHeading").textContent = slide.title || slide.heading || `الشريحة ${currentSlideIndex + 1}`;
+      const pointsText = slide.points ? ` (${slide.points} درجات)` : "";
+      document.getElementById("slideTypeBadge").textContent = `شريحة ${currentSlideIndex + 1} - ${slide.typeLabel || slide.type || "تفاعلية"}${pointsText}`;
+
+      const slideType = String(slide.type || slide.slideType || "").toLowerCase();
+      const rawBodyText = String(slide.prompt || slide.question || slide.text || slide.content || slide.description || "");
+      const urlInTextMatch = rawBodyText.match(/https?:\/\/[^\s"'<>]+/i);
+      const extractedTextUrl = urlInTextMatch ? urlInTextMatch[0] : "";
+
+      const slideSpecificUrls = [
+        slide.canvaUrl, slide.embedUrl, slide.presentationUrl, slide.slidesUrl,
+        slide.pdfUrl, slide.fileUrl, slide.mediaUrl, slide.url, slide.link, slide.src,
+        slide.imageUrl, slide.image, slide.attachment, slide.file,
+        extractedTextUrl
+      ].map(extractStringUrl).filter(Boolean);
+
+      const hasSlideSpecificMedia = Boolean(
+        slideSpecificUrls.length > 0 ||
+        extractStringUrl(slide.videoUrl || slide.video || slide.youtubeUrl) ||
+        String(slide.prompt || slide.question || slide.text || slide.content || slide.description || "").trim() ||
+        (Array.isArray(slide.options) && slide.options.length > 0) ||
+        (Array.isArray(slide.choices) && slide.choices.length > 0)
+      );
+
+      const lessonFallbackPresentationUrls = !hasSlideSpecificMedia ? [
+        lessonData && lessonData.canvaUrl,
+        lessonData && lessonData.presentationUrl,
+        lessonData && lessonData.slidesUrl,
+        lessonData && lessonData.embedUrl
+      ].map(extractStringUrl).filter(Boolean) : [];
+
+      const candidateUrls = [...slideSpecificUrls, ...lessonFallbackPresentationUrls];
+
+      const detectedPresentation = candidateUrls.find(u => isPresentationUrl(u)) ||
+        ((slideType.includes("canva") || slideType.includes("presentation") || slideType.includes("slides") || slideType.includes("pdf") || slideType.includes("drive")) && candidateUrls[0]) || "";
+
+      const activePresentation = detectedPresentation || (!hasSlideSpecificMedia ? manualCanvaUrl : "");
+
+      if (activePresentation) {
+        const embedSrc = formatPresentationEmbedUrl(activePresentation);
+        box.classList.add("embed-mode");
+        box.innerHTML = `
+          <div class="embed-wrapper">
+            <div class="embed-toolbar">
+              <a class="embed-external-btn" href="${escapeAttr(activePresentation)}" target="_blank" rel="noopener noreferrer" title="اختياري: فتح في نافذة مستقلة">↗️ فتح في نافذة جديدة</a>
+            </div>
+            <iframe src="${escapeAttr(embedSrc)}" allowfullscreen="allowfullscreen" allow="fullscreen; autoplay; clipboard-read; clipboard-write" loading="eager"></iframe>
+          </div>
+        `;
+        return;
+      }
+
+      if (!slides.length) {
+        box.innerHTML = `<div class="slide-text-content">لا توجد شرائح مضافة في هذه الورشة بعد.</div>`;
+        return;
+      }
+
+      let imgUrl = extractStringUrl(slide.imageUrl || slide.image || slide.img || slide.photo || slide.picture || slide.imageData || slide.dataUrl);
+      let videoUrl = extractStringUrl(slide.videoUrl || slide.video || slide.youtubeUrl);
+
+      const genericMedia = extractStringUrl(slide.mediaUrl || slide.fileUrl || slide.attachmentUrl || slide.url || slide.src || slide.link || slide.data);
+
+      if (!videoUrl && genericMedia && (/youtube\.com|youtu\.be|vimeo\.com|\.mp4|\.webm|\.mov/i.test(genericMedia) || slideType.includes("video"))) {
+        videoUrl = genericMedia;
+      }
+      if (!imgUrl && !videoUrl && genericMedia) {
+        imgUrl = genericMedia;
+      }
+
+      const bodyText = slide.prompt || slide.question || slide.text || slide.content || slide.description || "";
+      const options = Array.isArray(slide.options) ? slide.options : (Array.isArray(slide.choices) ? slide.choices : []);
+
+      let html = "";
+
+      if (videoUrl) {
+        const ytEmbed = getYouTubeEmbed(videoUrl);
+        if (ytEmbed) {
+          html += `<iframe src="${escapeAttr(ytEmbed)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else if (/drive\.google\.com/i.test(videoUrl)) {
+          const dMatch = videoUrl.match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{15,})/);
+          const previewUrl = dMatch ? `https://drive.google.com/file/d/${dMatch[1]}/preview` : videoUrl;
+          html += `<iframe src="${escapeAttr(previewUrl)}" allowfullscreen></iframe>`;
+        } else {
+          html += `<video src="${escapeAttr(normalizeMediaUrl(videoUrl))}" controls playsinline></video>`;
+        }
+      } else if (imgUrl) {
+        const finalImg = normalizeMediaUrl(imgUrl);
+        html += `<img src="${escapeAttr(finalImg)}" alt="محتوى الشريحة" onload="applyNaturalRatio(this)" onerror="handleImageError(this, '${escapeAttr(imgUrl)}')" />`;
+      }
+
+      if (bodyText && bodyText !== imgUrl && bodyText !== videoUrl) {
+        const hasMedia = Boolean(videoUrl || imgUrl);
+        html += `<div class="slide-text-content" style="${hasMedia ? 'margin-top:10px; font-size:1.35rem;' : ''}">${escapeHtml(bodyText)}</div>`;
+      }
+
+      if (options.length > 0) {
+        const letters = ["أ", "ب", "ج", "د", "هـ", "و"];
+        html += `<div class="slide-options-list">` + options.map((opt, idx) => {
+          const optText = typeof opt === "object" ? (opt.text || opt.label || "") : opt;
+          return `<div class="slide-option-item"><strong>${letters[idx] || (idx + 1)}.</strong> ${escapeHtml(optText)}</div>`;
+        }).join("") + `</div>`;
+      }
+
+      if (!html) {
+        html = `<div class="slide-text-content">${escapeHtml(slide.title || "شريحة عرض")}</div>`;
+      }
+
+      box.innerHTML = html + `<canvas id="annotationCanvas" class="annotation-layer"></canvas><div id="laserDot" class="laser-dot"></div>`;
+      setupAnnotationLayer();
+      refreshMcqFromCurrentSlide();
+    }
+
+    function openCanvaModal() {
+      document.getElementById("canvaUrlInput").value = manualCanvaUrl;
+      document.getElementById("canvaModal").style.display = "flex";
+    }
+    function closeCanvaModal() {
+      document.getElementById("canvaModal").style.display = "none";
+    }
+    function applyCanvaUrl() {
+      const val = document.getElementById("canvaUrlInput").value.trim();
+      manualCanvaUrl = val;
+      if (val) localStorage.setItem(`ws_canva_${lessonCode}`, val);
+      else localStorage.removeItem(`ws_canva_${lessonCode}`);
+      closeCanvaModal();
+      renderSlideUI();
+    }
+    function clearCanvaOverlay() {
+      manualCanvaUrl = "";
+      localStorage.removeItem(`ws_canva_${lessonCode}`);
+      document.getElementById("canvaUrlInput").value = "";
+      closeCanvaModal();
+      renderSlideUI();
+    }
+
+    let unsubscribeResponses = null;
+    function listenToSlideResponses() {
+      if (unsubscribeResponses) unsubscribeResponses();
+      if (!lessonDocRef) return;
+
+      unsubscribeResponses = lessonDocRef.collection("responses")
+        .where("slideIndex", "==", currentSlideIndex)
+        .onSnapshot((snap) => {
+          const remote = [];
+          snap.forEach((doc) => {
+            const data = doc.data();
+            const respScore = extractScoreFromObj(data);
+            if (data.studentName) ensureParticipant(data.studentName, respScore);
+            remote.push({ id: doc.id, ...data });
+          });
+          liveResponses = remote;
+          renderRoster();
+          renderLeaderboard();
+          renderResponsesGrid();
+        }, () => {
+          renderRoster();
+          renderResponsesGrid();
+        });
+    }
+
+    function getCombinedResponses() {
+      const localKey = `ws_local_resp_${lessonCode}_s${currentSlideIndex}`;
+      const localList = JSON.parse(localStorage.getItem(localKey)) || [];
+      return [...liveResponses, ...localList].filter(r => !isBlockedParticipant(r.studentName));
+    }
+
+    function renderRoster() {
+      const listEl = document.getElementById("studentsList");
+      const selectEl = document.getElementById("studentSelect");
+      const prevSelectVal = selectEl.value;
+
+      const responses = getCombinedResponses();
+      listEl.innerHTML = "";
+      selectEl.innerHTML = "";
+      let participatedCount = 0;
+
+      document.getElementById("joinedCountHeader").textContent = roster.length;
+
+      if (roster.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align:center; padding:24px 10px; color:#94a3b8; font-size:0.8rem; border:1px dashed #334155; border-radius:9px; margin-top:6px;">
+            <div style="font-size:1.4rem; margin-bottom:6px;">🪑</div>
+            <strong>لم ينضم أحد بعد</strong>
+            <div style="margin-top:4px; font-size:0.74rem; color:#64748b;">تستوعب القائمة ما لا نهاية تلقائياً فور انضمام المشاركين، وتظهر درجة كل مشارك بجوار اسمه مباشرة.</div>
+          </div>
+        `;
+        const emptyOpt1 = document.createElement("option");
+        emptyOpt1.value = "";
+        emptyOpt1.textContent = "— لا يوجد منضمون بعد —";
+        selectEl.appendChild(emptyOpt1);
+
+        document.getElementById("participationBadge").textContent = `تفاعل: 0`;
+        return;
+      }
+
+      const indices = roster.map((_, i) => i);
+      if (sortByScoreDesc) {
+        indices.sort((a, b) => (Number(scores[b]) || 0) - (Number(scores[a]) || 0));
+      }
+
+      const medals = ["🥇", "🥈", "🥉"];
+      indices.forEach((idx, displayPos) => {
+        const name = roster[idx];
+        const cleanName = name.trim();
+        const hasAnswered = responses.some(r =>
+          Number(r.studentIndex) === idx ||
+          (r.studentName && r.studentName.trim() === cleanName)
+        );
+        if (hasAnswered) participatedCount++;
+        syncCombinedScores();
+        const stScore = Number(scores[idx]) || 0;
+        const autoPts = getAutoScoreForName(name);
+        const bonusPts = Number(manualBonus[idx]) || 0;
+        const bonusLabel = bonusPts > 0 ? ` | إضافي: +${bonusPts}` : (bonusPts < 0 ? ` | تعديل: ${bonusPts}` : "");
+        const scoreTitle = `الإجمالي: ${stScore} (تلقائي الموقع: ${autoPts}${bonusLabel})`;
+        const badgeLabel = (sortByScoreDesc && stScore > 0 && displayPos < 3) ? medals[displayPos] : (idx + 1);
+
+        const row = document.createElement("div");
+        row.id = `roster-row-${idx}`;
+        row.className = "student-row" + (hasAnswered ? " responded" : "") + (idx === highlightedStudent ? " highlighted" : "");
+        row.innerHTML = `
+          <span class="student-num">${badgeLabel}</span>
+          <input class="student-name-input" value="${escapeAttr(name)}" onchange="updateStudentName(${idx}, this.value)" title="${escapeAttr(name)}" />
+          <div class="score-controls">
+            <button class="score-btn minus" onclick="changeStudentScore(${idx}, -1)" title="إنقاص درجة">-</button>
+            <span class="score-pill" title="${escapeAttr(scoreTitle)}">${stScore}</span>
+            <button class="score-btn plus" onclick="changeStudentScore(${idx}, 1)" title="إضافة درجة">+</button>
+          </div>
+          <button class="btn-remove-student" onclick="removeStudentAt(${idx})" title="حذف أو إزالة المشارك">✕</button>
+        `;
+        listEl.appendChild(row);
+      });
+
+      roster.forEach((name, idx) => {
+        const stScore = Number(scores[idx]) || 0;
+        const opt1 = document.createElement("option");
+        opt1.value = idx;
+        opt1.textContent = `${idx + 1}. ${name} (${stScore} د)`;
+        selectEl.appendChild(opt1);
+      });
+
+      if (prevSelectVal !== "" && Number(prevSelectVal) < roster.length) selectEl.value = prevSelectVal;
+      document.getElementById("participationBadge").textContent = `تفاعل: ${participatedCount} / ${roster.length}`;
+    }
+
+    const BLOCKED_KEY = `ws_blocked_names_${lessonCode || "default"}`;
+    let blockedNames = JSON.parse(localStorage.getItem(BLOCKED_KEY)) || [];
+
+    function saveBlockedNames() {
+      localStorage.setItem(BLOCKED_KEY, JSON.stringify(blockedNames));
+    }
+
+    function isBlockedParticipant(rawName) {
+      const clean = String(rawName || "").trim();
+      return clean ? blockedNames.includes(clean) : false;
+    }
+
+    function removeStudentAt(idx) {
+      if (idx < 0 || idx >= roster.length) return;
+      const targetName = String(roster[idx] || "").trim();
+      if (!confirm(`هل تريد حذف وإزالة "${targetName || "هذا المشارك"}" من القائمة؟`)) return;
+
+      if (targetName && !blockedNames.includes(targetName)) {
+        blockedNames.push(targetName);
+        saveBlockedNames();
+        delete siteScores[targetName];
+        localStorage.setItem(SITE_SCORES_KEY, JSON.stringify(siteScores));
+      }
+
+      roster.splice(idx, 1);
+      manualBonus.splice(idx, 1);
+      if (highlightedStudent === idx) highlightedStudent = -1;
+      else if (highlightedStudent > idx) highlightedStudent -= 1;
+
+      localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+      localStorage.setItem(MANUAL_BONUS_KEY, JSON.stringify(manualBonus));
+      syncCombinedScores();
+
+      if (lessonDocRef && targetName) {
+        lessonDocRef.update({
+          [`liveScores.${targetName}`]: firebase.firestore.FieldValue.delete(),
+          [`manualBonusScores.${targetName}`]: firebase.firestore.FieldValue.delete()
+        }).catch(() => {});
+      }
+
+      renderRoster();
+      renderLeaderboard();
+      renderResponsesGrid();
+    }
+
+    function updateStudentName(idx, val) {
+      const oldName = String(roster[idx] || "").trim();
+      const cleaned = val.trim();
+      if (!cleaned) {
+        removeStudentAt(idx);
+        return;
+      }
+      roster[idx] = cleaned;
+      if (oldName && cleaned !== oldName && siteScores[oldName] !== undefined && siteScores[cleaned] === undefined) {
+        siteScores[cleaned] = siteScores[oldName];
+        delete siteScores[oldName];
+        localStorage.setItem(SITE_SCORES_KEY, JSON.stringify(siteScores));
+      }
+      localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+      renderRoster();
+      renderLeaderboard();
+      renderResponsesGrid();
+    }
+
+    function findStudentIndexByName(name) {
+      if (!name) return -1;
+      const clean = name.trim();
+      return roster.findIndex(r => r.trim() === clean);
+    }
+
+    function renderResponsesGrid() {
+      const grid = document.getElementById("responsesGrid");
+      const responses = getCombinedResponses();
+      document.getElementById("responsesCount").textContent = responses.length;
+
+      if (responses.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:16px; color:#94a3b8; border:1px dashed #334155; border-radius:9px;">بانتظار وصول الاستجابات على هذه الشريحة...</div>`;
+        return;
+      }
+
+      grid.innerHTML = responses.map((r, i) => {
+        const stIdx = typeof r.studentIndex === "number" ? r.studentIndex : findStudentIndexByName(r.studentName);
+        const stName = r.studentName || (stIdx >= 0 ? roster[stIdx] : "مشارك");
+        const starKey = `ws_resp_star_${lessonCode}_s${currentSlideIndex}_${i}`;
+        const isStarred = localStorage.getItem(starKey) === "1";
+        const awardBtn = stIdx >= 0
+          ? `<button class="score-btn plus" style="width:auto; padding:2px 7px; font-size:0.72rem;" onclick="changeStudentScore(${stIdx}, 1)" title="منح +1 درجة">+1 ⭐</button>`
+          : "";
+        return `
+          <div class="response-card" style="${isStarred ? 'border-color:#f59e0b; box-shadow:0 0 0 1px rgba(245,158,11,0.45);' : ''}">
+            <div class="response-card-head">
+              <span>${isStarred ? '⭐' : '👤'} ${escapeHtml(stName)}</span>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <button type="button" class="timer-btn" onclick="toggleResponseStar(${i})" title="تمييز الإجابة بنجمة">${isStarred ? '★' : '☆'}</button>
+                ${awardBtn}
+                ${r.isLocal ? `<button class="btn-danger-sm" onclick="deleteLocalResponse(${i})">✕</button>` : ""}
+              </div>
+            </div>
+            <p class="response-card-body">${escapeHtml(r.text || r.answer || r.comment || "")}</p>
+          </div>
+        `;
+      }).join("");
+      if (currentWidgetTab === "wordcloud") {
+        renderWordCloud();
+      }
+    }
+
+    function addManualResponse() {
+      if (!roster.length) {
+        alert("لا يوجد منضمون في القائمة بعد. يمكنك استيراد الأسماء أو انتظار انضمام المشاركين.");
+        return;
+      }
+      const idx = Number(document.getElementById("studentSelect").value);
+      const input = document.getElementById("manualResponseInput");
+      const text = input.value.trim();
+      if (!text || isNaN(idx) || idx < 0 || idx >= roster.length) return;
+
+      const localKey = `ws_local_resp_${lessonCode}_s${currentSlideIndex}`;
+      const localList = JSON.parse(localStorage.getItem(localKey)) || [];
+      localList.push({
+        studentIndex: idx,
+        studentName: roster[idx],
+        text: text,
+        isLocal: true
+      });
+      localStorage.setItem(localKey, JSON.stringify(localList));
+
+      input.value = "";
+      highlightedStudent = -1;
+      renderRoster();
+      renderResponsesGrid();
+    }
+
+    function deleteLocalResponse(combinedIdx) {
+      const localOffset = combinedIdx - liveResponses.length;
+      if (localOffset < 0) return;
+      const localKey = `ws_local_resp_${lessonCode}_s${currentSlideIndex}`;
+      const localList = JSON.parse(localStorage.getItem(localKey)) || [];
+      localList.splice(localOffset, 1);
+      localStorage.setItem(localKey, JSON.stringify(localList));
+      renderRoster();
+      renderResponsesGrid();
+    }
+
+    function clearSlideResponses() {
+      if (!confirm("هل تريد مسح الاستجابات اليدوية المسجلة لهذه الشريحة؟")) return;
+      const localKey = `ws_local_resp_${lessonCode}_s${currentSlideIndex}`;
+      localStorage.removeItem(localKey);
+      renderRoster();
+      renderResponsesGrid();
+    }
+
+    function pickRandomStudent() {
+      if (!roster.length) {
+        alert("لا يوجد منضمون لاختيار أحدهم عشوائياً بعد.");
+        return;
+      }
+      const responses = getCombinedResponses();
+      const unresponded = roster.map((_, i) => i).filter(idx => {
+        const cleanName = roster[idx].trim();
+        return !responses.some(r => Number(r.studentIndex) === idx || (r.studentName && r.studentName.trim() === cleanName));
+      });
+      const pool = unresponded.length > 0 ? unresponded : roster.map((_, i) => i);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      highlightedStudent = chosen;
+      renderRoster();
+      document.getElementById("studentSelect").value = chosen;
+      document.getElementById("manualResponseInput").focus();
+      const row = document.getElementById(`roster-row-${chosen}`);
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function openImportModal() {
+      document.getElementById("bulkNamesTextarea").value = roster.join("\n");
+      document.getElementById("importModal").style.display = "flex";
+    }
+    function closeImportModal() {
+      document.getElementById("importModal").style.display = "none";
+    }
+    function saveBulkNames() {
+      const lines = document.getElementById("bulkNamesTextarea").value
+        .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      roster = lines;
+      manualBonus = Array(roster.length).fill(0);
+      syncCombinedScores();
+      localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+      localStorage.setItem(MANUAL_BONUS_KEY, JSON.stringify(manualBonus));
+      closeImportModal();
+      renderRoster();
+      renderLeaderboard();
+      renderResponsesGrid();
+    }
+
+    function clearAllRoster() {
+      if (!confirm("هل تريد تفريغ قائمة المنضمين بالكامل؟")) return;
+      roster = [];
+      manualBonus = [];
+      scores = [];
+      localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+      localStorage.setItem(MANUAL_BONUS_KEY, JSON.stringify(manualBonus));
+      document.getElementById("bulkNamesTextarea").value = "";
+      closeImportModal();
+      renderRoster();
+      renderLeaderboard();
+      renderResponsesGrid();
+    }
+
+    function toggleFullscreen() {
+      document.getElementById("workspaceGrid").classList.toggle("fullscreen-mode");
+    }
+
+    let timerInt = null;
+    let remSec = 180;
+    function updateTimerUI() {
+      const m = String(Math.floor(remSec / 60)).padStart(2, "0");
+      const s = String(remSec % 60).padStart(2, "0");
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${m}:${s}`;
+      el.style.color = remSec <= 15 && remSec > 0 ? "#f87171" : "#38bdf8";
+    }
+    function startTimer(sec) {
+      clearInterval(timerInt);
+      remSec = sec;
+      updateTimerUI();
+      timerInt = setInterval(() => {
+        if (remSec > 0) { remSec--; updateTimerUI(); }
+        else { clearInterval(timerInt); alert("⏰ انتهى وقت النشاط!"); }
+      }, 1000);
+    }
+    function stopTimer() {
+      clearInterval(timerInt);
+      remSec = 0;
+      updateTimerUI();
+    }
+
+    function exportAllResponses() {
+      const responses = getCombinedResponses();
+      let txt = `تقرير الورشة والدرجات (${lessonCode}) - الشريحة ${currentSlideIndex + 1}\n====================================\n\n`;
+      txt += `🏆 كشف الدرجات:\n`;
+      roster.forEach((name, i) => {
+        txt += `${i + 1}. ${name}: ${scores[i] || 0} درجة\n`;
+      });
+      txt += `\n💬 استجابات الشريحة ${currentSlideIndex + 1}:\n`;
+      responses.forEach((r, i) => {
+        txt += `${i + 1}. ${r.studentName || roster[r.studentIndex] || "مشارك"}: ${r.text || r.answer || r.comment || ""}\n`;
+      });
+      const blob = new Blob(["\uFEFF" + txt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `تقرير-ودرجات-${lessonCode}-شريحة-${currentSlideIndex + 1}.txt`;
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    let stageZoom = 1.0;
+    function adjustStageZoom(delta) {
+      stageZoom = Math.min(1.5, Math.max(0.7, Number((stageZoom + delta).toFixed(2))));
+      applyStageZoom();
+    }
+    function resetStageZoom() {
+      stageZoom = 1.0;
+      applyStageZoom();
+    }
+    function applyStageZoom() {
+      const box = document.getElementById("slideContentBox");
+      const label = document.getElementById("stageZoomLabel");
+      if (box) {
+        box.style.transform = `scale(${stageZoom})`;
+        box.style.transformOrigin = "center center";
+      }
+      if (label) label.textContent = `${Math.round(stageZoom * 100)}%`;
+    }
+
+    function insertQuickEmoji(emoji) {
+      const input = document.getElementById("manualResponseInput");
+      if (!input) return;
+      input.value = (input.value + " " + emoji).trim();
+      input.focus();
+    }
+
+    function toggleResponseStar(idx) {
+      const starKey = `ws_resp_star_${lessonCode}_s${currentSlideIndex}_${idx}`;
+      const curr = localStorage.getItem(starKey) === "1";
+      if (curr) localStorage.removeItem(starKey);
+      else localStorage.setItem(starKey, "1");
+      renderResponsesGrid();
+    }
+
+    let sigDataUrl = localStorage.getItem(`ws_sig_${lessonCode || "default"}`) || "";
+    let isDrawingSig = false;
+
+    function initSignatureCanvas() {
+      const canvas = document.getElementById("signatureCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f172a";
+
+      if (sigDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          syncSignatureToCert();
+        };
+        img.src = sigDataUrl;
+      }
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+
+      canvas.onmousedown = (e) => {
+        isDrawingSig = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      canvas.onmousemove = (e) => {
+        if (!isDrawingSig) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      canvas.onmouseup = canvas.onmouseleave = () => {
+        if (!isDrawingSig) return;
+        isDrawingSig = false;
+        sigDataUrl = canvas.toDataURL("image/png");
+        localStorage.setItem(`ws_sig_${lessonCode || "default"}`, sigDataUrl);
+        syncSignatureToCert();
+      };
+
+      canvas.ontouchstart = (e) => {
+        e.preventDefault();
+        isDrawingSig = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      canvas.ontouchmove = (e) => {
+        e.preventDefault();
+        if (!isDrawingSig) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      canvas.ontouchend = () => {
+        isDrawingSig = false;
+        sigDataUrl = canvas.toDataURL("image/png");
+        localStorage.setItem(`ws_sig_${lessonCode || "default"}`, sigDataUrl);
+        syncSignatureToCert();
+      };
+    }
+
+    function applySignatureDataUrl(dataUrl, statusMsg) {
+      sigDataUrl = dataUrl;
+      localStorage.setItem(`ws_sig_${lessonCode || "default"}`, sigDataUrl);
+      const canvas = document.getElementById("signatureCanvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const pad = 8;
+          const scale = Math.min((canvas.width - pad * 2) / img.width, (canvas.height - pad * 2) / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          const x = (canvas.width - w) / 2;
+          const y = (canvas.height - h) / 2;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, x, y, w, h);
+        };
+        img.src = sigDataUrl;
+      }
+      const hint = document.getElementById("sigStatusHint");
+      if (hint && statusMsg) {
+        hint.textContent = statusMsg;
+        hint.style.color = "#4ade80";
+      }
+      syncSignatureToCert();
+    }
+
+    function handleSignatureUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        applySignatureDataUrl(ev.target.result, `✅ تم تحميل ملف التوقيع: ${file.name}`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function tryAutoLoadLocalSignature() {
+      const candidates = [
+        "signature.png", "signature.jpg", "signature.jpeg", "signature.webp", "signature",
+        "./signature.png", "./signature.jpg", "./signature.webp",
+        "assets/signature.png", "assets/signature.jpg", "images/signature.png", "images/signature.jpg"
+      ];
+      let i = 0;
+      const testNext = () => {
+        if (i >= candidates.length) return;
+        const path = candidates[i++];
+        const probe = new Image();
+        probe.onload = () => {
+          const tempCanvas = document.createElement("canvas");
+          tempCanvas.width = probe.naturalWidth || 400;
+          tempCanvas.height = probe.naturalHeight || 120;
+          const tctx = tempCanvas.getContext("2d");
+          tctx.drawImage(probe, 0, 0);
+          try {
+            const url = tempCanvas.toDataURL("image/png");
+            applySignatureDataUrl(url, `✅ تم جلب التوقيع تلقائياً من: ${path}`);
+          } catch (e) {
+            sigDataUrl = path;
+            syncSignatureToCert();
+          }
+        };
+        probe.onerror = testNext;
+        probe.src = path + "?v=" + Date.now();
+      };
+      testNext();
+    }
+
+    function isSafeSignatureSrc(srcVal) {
+      if (!srcVal || typeof srcVal !== "string") return false;
+      const clean = srcVal.trim();
+      return /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(clean) ||
+        /^(?:\.\/|\/|assets\/|images\/)?[a-zA-Z0-9_./-]+(?:\?.*)?$/.test(clean);
+    }
+
+    function clearSignaturePad() {
+      sigDataUrl = "";
+      try {
+        localStorage.removeItem(`ws_sig_${lessonCode || "default"}`);
+      } catch (e) {}
+
+      const fileInput = document.getElementById("certSigFileInput");
+      if (fileInput) fileInput.value = "";
+
+      const canvas = document.getElementById("signatureCanvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      syncSignatureToCert();
+    }
+
+    function syncSignatureToCert() {
+      const imgEl = document.getElementById("certSigPreviewImg");
+      if (!imgEl) return;
+      if (isSafeSignatureSrc(sigDataUrl)) {
+        imgEl.src = sigDataUrl;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.style.display = "none";
+      }
+    }
+
+    function getTopThreeParticipants() {
+      if (typeof syncCombinedScores === "function") syncCombinedScores();
+      const safeRoster = Array.isArray(roster) ? roster : [];
+      const safeScores = Array.isArray(scores) ? scores : [];
+
+      const ranked = safeRoster
+        .map((name, idx) => ({
+          name: String(name || "").trim(),
+          score: Number(safeScores[idx]) || 0,
+          idx
+        }))
+        .filter((item) => item.name);
+
+      ranked.sort((a, b) => b.score - a.score);
+      return ranked.slice(0, 3);
+    }
+
+    function openCertificateModal() {
+      const top3 = getTopThreeParticipants();
+      const sel = document.getElementById("certWinnerSelect");
+      if (!sel) return;
+
+      sel.innerHTML = "";
+      const medals = ["🥇 المركز الأول", "🥈 المركز الثاني", "🥉 المركز الثالث"];
+
+      if (top3.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "0";
+        opt.textContent = "لا يوجد مشاركون بعد";
+        sel.appendChild(opt);
+      } else {
+        top3.forEach((item, rIdx) => {
+          const opt = document.createElement("option");
+          opt.value = String(rIdx);
+          opt.textContent = `${medals[rIdx] || ("المركز " + (rIdx + 1))}: ${item.name} (${item.score} درجة)`;
+          sel.appendChild(opt);
+        });
+      }
+
+      const dateEl = document.getElementById("certDateVal");
+      if (dateEl) dateEl.textContent = new Date().toLocaleDateString("ar-SA");
+
+      const titleText = (typeof lessonData !== "undefined" && lessonData && lessonData.title)
+        ? lessonData.title
+        : ((typeof lessonCode !== "undefined" && lessonCode) || "الورشة التفاعلية");
+      const wsLabel = document.getElementById("certWorkshopLabel");
+      if (wsLabel) wsLabel.textContent = `الورشة: ${titleText}`;
+
+      const modal = document.getElementById("certificateModal");
+      if (modal) modal.style.display = "flex";
+
+      if (!sigDataUrl && typeof tryAutoLoadLocalSignature === "function") {
+        tryAutoLoadLocalSignature();
+      }
+      if (typeof initSignatureCanvas === "function") {
+        initSignatureCanvas();
+      }
+      updateCertificatePreview();
+    }
+
+    function closeCertificateModal() {
+      const modal = document.getElementById("certificateModal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function updateCertificatePreview() {
+      const top3 = getTopThreeParticipants();
+      const selEl = document.getElementById("certWinnerSelect");
+      const rIdx = selEl ? (Number(selEl.value) || 0) : 0;
+      const medals = ["🥇 المركز الأول", "🥈 المركز الثاني", "🥉 المركز الثالث"];
+      const chosen = top3[rIdx] || { name: "—", score: 0 };
+
+      const rankEl = document.getElementById("certRankBadge");
+      const nameEl = document.getElementById("certRecipientName");
+      const ptsEl = document.getElementById("certPointsVal");
+      const signerNameInput = document.getElementById("certSignerName");
+      const signerRoleInput = document.getElementById("certSignerRole");
+      const signerPreviewName = document.getElementById("certSignerPreviewName");
+      const signerPreviewRole = document.getElementById("certSignerPreviewRole");
+
+      if (rankEl) rankEl.textContent = medals[rIdx] || `المركز ${rIdx + 1}`;
+      if (nameEl) nameEl.textContent = chosen.name;
+      if (ptsEl) ptsEl.textContent = chosen.score;
+      if (signerPreviewName) {
+        signerPreviewName.textContent = (signerNameInput && signerNameInput.value.trim()) || "مقدم الورشة";
+      }
+      if (signerPreviewRole) {
+        signerPreviewRole.textContent = (signerRoleInput && signerRoleInput.value.trim()) || "";
+      }
+      syncSignatureToCert();
+    }
+
+    function buildCertificateMarkupForRank(rIdx, isLast = true) {
+      const top3 = getTopThreeParticipants();
+      const medals = ["🥇 المركز الأول", "🥈 المركز الثاني", "🥉 المركز الثالث"];
+      const chosen = top3[rIdx] || { name: "—", score: 0 };
+      const signerNameInput = document.getElementById("certSignerName");
+      const signerRoleInput = document.getElementById("certSignerRole");
+
+      const safeEscape = typeof escapeHtml === "function"
+        ? escapeHtml
+        : (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+      const signerName = safeEscape((signerNameInput && signerNameInput.value.trim()) || "مقدم الورشة");
+      const signerRole = safeEscape((signerRoleInput && signerRoleInput.value.trim()) || "");
+      const dateVal = safeEscape(new Date().toLocaleDateString("ar-SA"));
+      const titleText = safeEscape(
+        (typeof lessonData !== "undefined" && lessonData && lessonData.title)
+          ? lessonData.title
+          : ((typeof lessonCode !== "undefined" && lessonCode) || "الورشة التفاعلية")
+      );
+
+      const sigImgHtml = isSafeSignatureSrc(sigDataUrl)
+        ? `<img src="${safeEscape(sigDataUrl)}" alt="توقيع" style="max-height:52px; max-width:160px; display:block; margin:0 auto 4px;" />`
+        : "";
+
+      const breakStyle = isLast ? "" : "page-break-after:always; break-after:page;";
+
+      return `
+        <div style="background:linear-gradient(135deg,#fffdf7 0%,#f8fafc 100%); color:#0f172a; border:4px double #d97706; border-radius:14px; padding:22px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,0.12); ${breakStyle}">
+          <div style="font-size:0.82rem; font-weight:800; color:#b45309; letter-spacing:1px;">✨ شهادة استحقاق وتميز ✨</div>
+          <div style="font-size:1.35rem; font-weight:900; color:#0f172a; margin:6px 0;">${medals[rIdx] || ("المركز " + (rIdx + 1))}</div>
+          <div style="font-size:0.88rem; color:#475569; margin-bottom:6px;">تُمنح بكل فخر وتقدير إلى:</div>
+          <div style="font-size:1.45rem; font-weight:900; color:#0f766e; padding:6px 14px; border-bottom:2px solid #e2e8f0; display:inline-block; margin-bottom:8px;">${safeEscape(chosen.name)}</div>
+          <div style="font-size:0.88rem; color:#334155; line-height:1.6; max-width:520px; margin:0 auto 14px;">
+            نظير التميز والتفاعل الفعّال وتحقيق مركز متقدم برصيد <strong>${Number(chosen.score) || 0}</strong> درجة في الورشة / الحصة التفاعلية.
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px dashed #cbd5e1; padding-top:12px; gap:12px; flex-wrap:wrap;">
+            <div style="text-align:right; font-size:0.78rem; color:#64748b;">
+              <div>التاريخ: <strong>${dateVal}</strong></div>
+              <div style="margin-top:2px;">الورشة: ${titleText}</div>
+            </div>
+            <div style="text-align:center; min-width:170px;">
+              ${sigImgHtml}
+              <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">${signerName}</div>
+              <div style="font-size:0.75rem; color:#64748b;">${signerRole}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPrintWindowWithCards(cardsHtml) {
+      const win = window.open("", "_blank", "width=850,height=650");
+      if (!win) {
+        alert("يرجى السماح بفتح النوافذ المنبثقة لطباعة الشهادة.");
+        return;
+      }
+
+      const docHtml = [
+        "<!DOCTYPE html>",
+        '<html lang="ar" dir="rtl">',
+        "<head>",
+        '<meta charset="UTF-8" />',
+        "<title>شهادات الاستحقاق</title>",
+        "<style>",
+        "body { margin: 0; padding: 28px; background: #f1f5f9; font-family: 'Segoe UI', Tahoma, sans-serif; }",
+        ".cert-stack { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }",
+        "@media print { body { background: #ffffff; padding: 0; } .cert-stack { gap: 0; } }",
+        "</style>",
+        "</head>",
+        "<body>",
+        '<div class="cert-stack">' + cardsHtml + "</div>",
+        "<script>",
+        "(function(){",
+        "  function triggerPrint() {",
+        "    var imgs = Array.prototype.slice.call(document.images || []);",
+        "    var pending = imgs.filter(function(img){ return !img.complete; });",
+        "    if (pending.length === 0) { window.focus(); window.print(); return; }",
+        "    var done = 0;",
+        "    pending.forEach(function(img){",
+        "      img.addEventListener('load', check, { once: true });",
+        "      img.addEventListener('error', check, { once: true });",
+        "    });",
+        "    function check(){ done++; if (done >= pending.length) { window.focus(); window.print(); } }",
+        "    setTimeout(function(){ window.focus(); window.print(); }, 800);",
+        "  }",
+        "  if (document.readyState === 'complete') triggerPrint(); else window.addEventListener('load', triggerPrint, { once: true });",
+        "})();",
+        "<" + "/script>",
+        "</body>",
+        "</html>"
+      ].join("");
+
+      win.document.open();
+      win.document.write(docHtml);
+      win.document.close();
+    }
+
+    function printCertificate() {
+      const selEl = document.getElementById("certWinnerSelect");
+      const rIdx = selEl ? (Number(selEl.value) || 0) : 0;
+      openPrintWindowWithCards(buildCertificateMarkupForRank(rIdx, true));
+    }
+
+    function printAllTopThreeCertificates() {
+      const top3 = getTopThreeParticipants();
+      const count = Math.max(1, Math.min(3, top3.length));
+      const allCards = Array.from({ length: count }, (_, i) => buildCertificateMarkupForRank(i, i === count - 1)).join("");
+      openPrintWindowWithCards(allCards);
+    }
+
+    
+    // ==================== أدوات الشرح والرسم والليزر فوق الشريحة ====================
+    let annoTool = "none"; // none | pen | highlighter | laser
+    let annoColor = "#ef4444";
+    let isDrawingAnno = false;
+    let annoStrokesBySlide = JSON.parse(localStorage.getItem(`ws_anno_${lessonCode || "default"}`) || "{}");
+
+    function setAnnotationTool(tool) {
+      annoTool = tool;
+      ["toolCursorBtn", "toolPenBtn", "toolHighlighterBtn", "toolLaserBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("active-tool");
+      });
+      const mapBtn = {
+        none: "toolCursorBtn",
+        pen: "toolPenBtn",
+        highlighter: "toolHighlighterBtn",
+        laser: "toolLaserBtn"
+      };
+      const activeEl = document.getElementById(mapBtn[tool]);
+      if (activeEl) activeEl.classList.add("active-tool");
+      applyAnnotationCursorState();
+    }
+
+    function applyAnnotationCursorState() {
+      const canvas = document.getElementById("annotationCanvas");
+      const dot = document.getElementById("laserDot");
+      if (!canvas) return;
+      canvas.classList.remove("active-draw", "active-laser");
+      if (annoTool === "pen" || annoTool === "highlighter") {
+        canvas.classList.add("active-draw");
+      } else if (annoTool === "laser") {
+        canvas.classList.add("active-laser");
+      }
+      if (dot && annoTool !== "laser") dot.style.display = "none";
+    }
+
+    function redrawSlideAnnotations() {
+      const canvas = document.getElementById("annotationCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const list = annoStrokesBySlide[currentSlideIndex] || [];
+      list.forEach(st => {
+        if (!st.points || st.points.length < 2) return;
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (st.tool === "highlighter") {
+          ctx.globalAlpha = 0.36;
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = "#facc15";
+        } else {
+          ctx.globalAlpha = 0.95;
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = st.color || "#ef4444";
+        }
+        ctx.beginPath();
+        ctx.moveTo(st.points[0].x, st.points[0].y);
+        for (let i = 1; i < st.points.length; i++) {
+          ctx.lineTo(st.points[i].x, st.points[i].y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function clearAnnotationCanvas() {
+      delete annoStrokesBySlide[currentSlideIndex];
+      localStorage.setItem(`ws_anno_${lessonCode || "default"}`, JSON.stringify(annoStrokesBySlide));
+      redrawSlideAnnotations();
+    }
+
+    function setupAnnotationLayer() {
+      const box = document.getElementById("slideContentBox");
+      const canvas = document.getElementById("annotationCanvas");
+      const dot = document.getElementById("laserDot");
+      if (!box || !canvas) return;
+
+      const syncSize = () => {
+        const rect = box.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = Math.round(rect.width);
+          canvas.height = Math.round(rect.height);
+          redrawSlideAnnotations();
+        }
+      };
+      syncSize();
+      window.addEventListener("resize", syncSize);
+
+      const getLocalPoint = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+        const scale = (typeof stageZoom === "number" && stageZoom > 0) ? stageZoom : 1;
+        return {
+          x: (clientX - rect.left) / scale,
+          y: (clientY - rect.top) / scale
+        };
+      };
+
+      let currentStroke = null;
+
+      canvas.onpointerdown = (e) => {
+        if (annoTool === "laser") {
+          const pt = getLocalPoint(e);
+          if (dot) {
+            dot.style.display = "block";
+            dot.style.left = pt.x + "px";
+            dot.style.top = pt.y + "px";
+            dot.style.background = `radial-gradient(circle, #ffffff 0%, ${annoColor} 45%, rgba(0,0,0,0) 75%)`;
+          }
+          return;
+        }
+        if (annoTool !== "pen" && annoTool !== "highlighter") return;
+        isDrawingAnno = true;
+        const pt = getLocalPoint(e);
+        currentStroke = { tool: annoTool, color: annoColor, points: [pt] };
+        if (!annoStrokesBySlide[currentSlideIndex]) annoStrokesBySlide[currentSlideIndex] = [];
+        annoStrokesBySlide[currentSlideIndex].push(currentStroke);
+      };
+
+      canvas.onpointermove = (e) => {
+        if (annoTool === "laser") {
+          const pt = getLocalPoint(e);
+          if (dot) {
+            dot.style.display = "block";
+            dot.style.left = pt.x + "px";
+            dot.style.top = pt.y + "px";
+          }
+          return;
+        }
+        if (!isDrawingAnno || !currentStroke) return;
+        const pt = getLocalPoint(e);
+        currentStroke.points.push(pt);
+        redrawSlideAnnotations();
+      };
+
+      canvas.onpointerup = canvas.onpointerleave = () => {
+        if (annoTool === "laser" && dot) {
+          dot.style.display = "none";
+        }
+        if (isDrawingAnno) {
+          isDrawingAnno = false;
+          currentStroke = null;
+          localStorage.setItem(`ws_anno_${lessonCode || "default"}`, JSON.stringify(annoStrokesBySlide));
+        }
+      };
+
+      applyAnnotationCursorState();
+    }
+
+    // ==================== الأنشطة التفاعلية: سحابة الكلمات، الاستطلاع، الاختيارات، Q&A ====================
+    let currentWidgetTab = "wordcloud";
+    function switchWidgetTab(tab) {
+      currentWidgetTab = tab;
+      ["wordcloud", "poll", "mcq", "qa"].forEach(k => {
+        const pane = document.getElementById("widgetPane" + k.charAt(0).toUpperCase() + k.slice(1));
+        const btn = document.getElementById("tabBtn" + k.charAt(0).toUpperCase() + k.slice(1));
+        if (pane) pane.style.display = (k === tab) ? "block" : "none";
+        if (btn) btn.classList.toggle("active", k === tab);
+      });
+      if (tab === "wordcloud") renderWordCloud();
+      if (tab === "poll") renderPollWidget();
+      if (tab === "mcq") renderMcqWidget();
+      if (tab === "qa") renderQaWidget();
+    }
+
+    // 1. سحابة الكلمات (Word Cloud)
+    const WC_KEY = `ws_wc_${lessonCode || "default"}`;
+    let customWordCounts = JSON.parse(localStorage.getItem(WC_KEY) || "{}");
+    const stopWords = new Set(["من", "في", "على", "إلى", "عن", "مع", "هذا", "هذه", "التي", "الذي", "كان", "ما", "لا", "لم", "لن", "قد", "أو", "و", "ثم", "أن", "إن", "كل", "تم"]);
+
+    function computeWordFrequency() {
+      const freq = { ...customWordCounts };
+      const responses = getCombinedResponses();
+      responses.forEach(r => {
+        const raw = String(r.text || r.answer || r.comment || "").trim();
+        if (!raw) return;
+        const tokens = raw.split(/[\s،,.!?؟؛:()\[\]"'\/\\-]+/).map(w => w.trim()).filter(w => w.length >= 2 && !stopWords.has(w));
+        tokens.forEach(w => {
+          freq[w] = (freq[w] || 0) + 1;
+        });
+      });
+      return freq;
+    }
+
+    function addWordCloudEntry() {
+      const inp = document.getElementById("wordCloudInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      customWordCounts[val] = (customWordCounts[val] || 0) + 1;
+      localStorage.setItem(WC_KEY, JSON.stringify(customWordCounts));
+      inp.value = "";
+      renderWordCloud();
+    }
+
+    function syncWordCloudFromResponses() {
+      renderWordCloud();
+    }
+
+    function clearWordCloud() {
+      customWordCounts = {};
+      localStorage.removeItem(WC_KEY);
+      renderWordCloud();
+    }
+
+    function renderWordCloud() {
+      const box = document.getElementById("wordCloudBox");
+      if (!box) return;
+      const freq = computeWordFrequency();
+      const entries = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 32);
+      if (!entries.length) {
+        box.innerHTML = `<span style="color:#64748b; font-size:0.88rem;">أضف كلمات أو استقبل إجابات المشاركين لتظهر سحابة الكلمات الأكثر تكراراً هنا.</span>`;
+        return;
+      }
+      const maxCount = entries[0][1] || 1;
+      const palette = ["#0f766e", "#0284c7", "#7c3aed", "#b45309", "#be123c", "#1d4ed8"];
+      box.innerHTML = entries.map(([word, count], idx) => {
+        const ratio = count / maxCount;
+        const fontSize = (0.95 + ratio * 1.45).toFixed(2);
+        const color = palette[idx % palette.length];
+        return `<span class="word-cloud-tag" style="font-size:${fontSize}rem; color:${color};" title="التكرار: ${count}">${escapeHtml(word)} <small style="font-size:0.72rem; opacity:0.8;">(${count})</small></span>`;
+      }).join("");
+    }
+
+    // 2. الاستطلاعات السريعة (Live Polls)
+    const POLL_KEY = `ws_poll_${lessonCode || "default"}`;
+    let pollState = JSON.parse(localStorage.getItem(POLL_KEY) || "null") || {
+      question: "ما تقييمك لمستوى التفاعل والوضوح في هذه الفقرة؟",
+      options: [
+        { label: "ممتاز وواضح جداً", votes: 0 },
+        { label: "جيد ويحتاج مثالاً إضافياً", votes: 0 },
+        { label: "بحاجة إلى إعادة توضيح", votes: 0 }
+      ]
+    };
+
+    function savePollConfig() {
+      const qInp = document.getElementById("pollQuestionInput");
+      if (qInp) pollState.question = qInp.value;
+      localStorage.setItem(POLL_KEY, JSON.stringify(pollState));
+    }
+
+    function addPollOption() {
+      const inp = document.getElementById("pollNewOptionInput");
+      if (!inp) return;
+      const label = inp.value.trim();
+      if (!label) return;
+      pollState.options.push({ label, votes: 0 });
+      inp.value = "";
+      localStorage.setItem(POLL_KEY, JSON.stringify(pollState));
+      renderPollWidget();
+    }
+
+    function votePollOption(idx) {
+      if (!pollState.options[idx]) return;
+      pollState.options[idx].votes = (Number(pollState.options[idx].votes) || 0) + 1;
+      localStorage.setItem(POLL_KEY, JSON.stringify(pollState));
+      renderPollWidget();
+    }
+
+    function resetPollVotes() {
+      pollState.options.forEach(o => { o.votes = 0; });
+      localStorage.setItem(POLL_KEY, JSON.stringify(pollState));
+      renderPollWidget();
+    }
+
+    function renderPollWidget() {
+      const qInp = document.getElementById("pollQuestionInput");
+      const listEl = document.getElementById("pollResultsList");
+      if (!listEl) return;
+      if (qInp && document.activeElement !== qInp) {
+        qInp.value = pollState.question || "";
+      }
+      const totalVotes = pollState.options.reduce((sum, o) => sum + (Number(o.votes) || 0), 0);
+      listEl.innerHTML = pollState.options.map((opt, idx) => {
+        const v = Number(opt.votes) || 0;
+        const pct = totalVotes > 0 ? Math.round((v / totalVotes) * 100) : 0;
+        return `
+          <div class="poll-bar-row">
+            <div class="poll-bar-top">
+              <span>${escapeHtml(opt.label)}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="color:#38bdf8; font-weight:900;">${pct}% (${v} صوت)</span>
+                <button type="button" class="timer-btn" onclick="votePollOption(${idx})" style="background:#0d9488; color:#fff;">+ صوت</button>
+              </div>
+            </div>
+            <div class="poll-progress-track">
+              <div class="poll-progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 3. الأسئلة متعددة الخيارات مع إظهار نسبة التصويت مباشرة (MCQ Live %)
+    const MCQ_KEY = `ws_mcq_${lessonCode || "default"}`;
+    let mcqVotesBySlide = JSON.parse(localStorage.getItem(MCQ_KEY) || "{}");
+    let customMcqOptionsBySlide = {};
+
+    function getCurrentMcqOptions() {
+      if (customMcqOptionsBySlide[currentSlideIndex] && customMcqOptionsBySlide[currentSlideIndex].length) {
+        return customMcqOptionsBySlide[currentSlideIndex];
+      }
+      const slide = slides[currentSlideIndex] || {};
+      const opts = Array.isArray(slide.options) ? slide.options : (Array.isArray(slide.choices) ? slide.choices : []);
+      if (opts.length) {
+        return opts.map(o => typeof o === "object" ? (o.text || o.label || "") : String(o));
+      }
+      return ["الخيار الأول (أ)", "الخيار الثاني (ب)", "الخيار الثالث (ج)", "الخيار الرابع (د)"];
+    }
+
+    function refreshMcqFromCurrentSlide() {
+      const slide = slides[currentSlideIndex] || {};
+      const lbl = document.getElementById("mcqCurrentQuestionLabel");
+      if (lbl) lbl.textContent = slide.prompt || slide.question || slide.title || `سؤال الشريحة ${currentSlideIndex + 1}`;
+      if (currentWidgetTab === "mcq") renderMcqWidget();
+    }
+
+    function addMcqOption() {
+      const inp = document.getElementById("mcqCustomOptionInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      const curr = [...getCurrentMcqOptions(), val];
+      customMcqOptionsBySlide[currentSlideIndex] = curr;
+      inp.value = "";
+      renderMcqWidget();
+    }
+
+    function voteMcqOption(idx) {
+      if (!mcqVotesBySlide[currentSlideIndex]) mcqVotesBySlide[currentSlideIndex] = {};
+      mcqVotesBySlide[currentSlideIndex][idx] = (Number(mcqVotesBySlide[currentSlideIndex][idx]) || 0) + 1;
+      localStorage.setItem(MCQ_KEY, JSON.stringify(mcqVotesBySlide));
+      renderMcqWidget();
+    }
+
+    function resetMcqVotes() {
+      mcqVotesBySlide[currentSlideIndex] = {};
+      localStorage.setItem(MCQ_KEY, JSON.stringify(mcqVotesBySlide));
+      renderMcqWidget();
+    }
+
+    function renderMcqWidget() {
+      const listEl = document.getElementById("mcqOptionsLiveList");
+      if (!listEl) return;
+      const opts = getCurrentMcqOptions();
+      const slideVotes = mcqVotesBySlide[currentSlideIndex] || {};
+      const responses = getCombinedResponses();
+      const letters = ["أ", "ب", "ج", "د", "هـ", "و"];
+
+      const counts = opts.map((optText, idx) => {
+        let c = Number(slideVotes[idx]) || 0;
+        const letter = letters[idx];
+        responses.forEach(r => {
+          const ans = String(r.text || r.answer || r.comment || "").trim();
+          if (ans === optText.trim() || (letter && ans === letter)) c += 1;
+        });
+        return c;
+      });
+
+      const total = counts.reduce((a, b) => a + b, 0);
+      listEl.innerHTML = opts.map((optText, idx) => {
+        const c = counts[idx];
+        const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+        return `
+          <div class="poll-bar-row">
+            <div class="poll-bar-top">
+              <span><strong>${letters[idx] || (idx + 1)}.</strong> ${escapeHtml(optText)}</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="color:#4ade80; font-weight:900;">${pct}% (${c})</span>
+                <button type="button" class="timer-btn" onclick="voteMcqOption(${idx})" style="background:#0284c7; color:#fff;">تصويت</button>
+              </div>
+            </div>
+            <div class="poll-progress-track">
+              <div class="poll-progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 4. صندوق أسئلة الجمهور (Q&A) مع التصويت وإخفاء الاسم
+    const QA_KEY = `ws_qa_${lessonCode || "default"}`;
+    let qaItems = JSON.parse(localStorage.getItem(QA_KEY) || "[]");
+
+    function addQaQuestion() {
+      const qInp = document.getElementById("qaQuestionInput");
+      const aInp = document.getElementById("qaAuthorInput");
+      const anonChk = document.getElementById("qaAnonymousCheck");
+      if (!qInp) return;
+      const questionText = qInp.value.trim();
+      if (!questionText) return;
+      const isAnon = Boolean(anonChk && anonChk.checked);
+      const authorName = isAnon ? "مشارك مجهول (مخفي الاسم)" : ((aInp && aInp.value.trim()) || "مشارك");
+
+      qaItems.push({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        author: authorName,
+        isAnonymous: isAnon,
+        text: questionText,
+        votes: 0,
+        answered: false
+      });
+      qInp.value = "";
+      localStorage.setItem(QA_KEY, JSON.stringify(qaItems));
+      renderQaWidget();
+    }
+
+    function upvoteQaQuestion(id) {
+      const item = qaItems.find(q => q.id === id);
+      if (!item) return;
+      item.votes = (Number(item.votes) || 0) + 1;
+      localStorage.setItem(QA_KEY, JSON.stringify(qaItems));
+      renderQaWidget();
+    }
+
+    function toggleQaAnswered(id) {
+      const item = qaItems.find(q => q.id === id);
+      if (!item) return;
+      item.answered = !item.answered;
+      localStorage.setItem(QA_KEY, JSON.stringify(qaItems));
+      renderQaWidget();
+    }
+
+    function renderQaWidget() {
+      const listEl = document.getElementById("qaQuestionsList");
+      if (!listEl) return;
+      if (!qaItems.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:12px; color:#94a3b8; border:1px dashed #334155; border-radius:9px; font-size:0.82rem;">لا توجد أسئلة من الجمهور بعد. أضف سؤالاً أو فعّل خيار «إخفاء الاسم» عند الرغبة.</div>`;
+        return;
+      }
+      const sorted = [...qaItems].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
+      listEl.innerHTML = sorted.map(q => `
+        <div class="qa-card ${q.answered ? 'answered' : ''}">
+          <div>
+            <div style="font-size:0.78rem; color:#38bdf8; font-weight:800; margin-bottom:3px;">
+              ${q.isAnonymous ? '🕵️ ' : '👤 '}${escapeHtml(q.author)} ${q.answered ? '<span style="color:#4ade80;">• تمت الإجابة</span>' : ''}
+            </div>
+            <div style="font-size:0.88rem; color:#f8fafc; line-height:1.45;">${escapeHtml(q.text)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+            <button type="button" class="qa-upvote-btn" onclick="upvoteQaQuestion('${escapeAttr(q.id)}')">▲ ${Number(q.votes) || 0}</button>
+            <button type="button" class="timer-btn" onclick="toggleQaAnswered('${escapeAttr(q.id)}')" title="تحديد كتمت الإجابة">${q.answered ? '↩️' : '✓'}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderWordCloud();
+    renderPollWidget();
+    renderMcqWidget();
+    renderQaWidget();
+
+
+    // ==================== نظام تنظيم الورش في مجلدات حسب الوقت والموضوع ====================
+    const FOLDERS_INDEX_KEY = "ws_folders_directory_v1";
+    let folderGroupMode = "topic"; // topic | time
+    let allWorkshopsDirectory = JSON.parse(localStorage.getItem(FOLDERS_INDEX_KEY) || "[]");
+
+    function getDefaultMonthFolder() {
+      const now = new Date();
+      return now.toLocaleDateString("ar-SA", { year: "numeric", month: "long" });
+    }
+
+    function updateHeaderFolderBadge(topic, timeLabel) {
+      const badge = document.getElementById("currentFolderBadge");
+      if (!badge) return;
+      const t = (topic || "").trim();
+      const tm = (timeLabel || "").trim();
+      if (!t && !tm) {
+        badge.textContent = "📂 غير مصنفة";
+        return;
+      }
+      badge.textContent = `📂 ${t || "عام"} • 🗓️ ${tm || "بدون وقت"}`;
+    }
+
+    function upsertLocalWorkshopDirectory(entry) {
+      if (!entry || !entry.code) return;
+      const idx = allWorkshopsDirectory.findIndex(w => w.code === entry.code);
+      if (idx >= 0) {
+        allWorkshopsDirectory[idx] = { ...allWorkshopsDirectory[idx], ...entry };
+      } else {
+        allWorkshopsDirectory.unshift(entry);
+      }
+      localStorage.setItem(FOLDERS_INDEX_KEY, JSON.stringify(allWorkshopsDirectory));
+    }
+
+    async function loadAllWorkshopsFromFirestore() {
+      const merged = new Map();
+      allWorkshopsDirectory.forEach(item => merged.set(item.code, item));
+
+      for (const colName of ["interactiveLessons", "lessons"]) {
+        try {
+          const snap = await db.collection(colName).limit(100).get();
+          snap.forEach(doc => {
+            const d = doc.data() || {};
+            const code = (d.code || doc.id || "").trim();
+            if (!code) return;
+            merged.set(code, {
+              code,
+              title: d.title || `ورشة (${code})`,
+              folderTopic: d.folderTopic || "غير مصنف",
+              folderTime: d.folderTime || "غير محدد الوقت",
+              workshopDate: d.workshopDate || ""
+            });
+          });
+        } catch (e) {}
+      }
+
+      allWorkshopsDirectory = Array.from(merged.values());
+      localStorage.setItem(FOLDERS_INDEX_KEY, JSON.stringify(allWorkshopsDirectory));
+      populateFolderDatalists();
+      renderFoldersDirectory();
+    }
+
+    function populateFolderDatalists() {
+      const topicsSet = new Set(["التعليم المتمايز", "الذكاء الاصطناعي", "تطوير المهارات", "الإدارة الصفية"]);
+      const timesSet = new Set([getDefaultMonthFolder(), "الفصل الدراسي الأول 2026", "الفصل الدراسي الثاني 2026"]);
+
+      allWorkshopsDirectory.forEach(w => {
+        if (w.folderTopic && w.folderTopic !== "غير مصنف") topicsSet.add(w.folderTopic);
+        if (w.folderTime && w.folderTime !== "غير محدد الوقت") timesSet.add(w.folderTime);
+      });
+
+      const tList = document.getElementById("topicsDatalist");
+      const tmList = document.getElementById("timesDatalist");
+      if (tList) tList.innerHTML = Array.from(topicsSet).map(v => `<option value="${escapeAttr(v)}">`).join("");
+      if (tmList) tmList.innerHTML = Array.from(timesSet).map(v => `<option value="${escapeAttr(v)}">`).join("");
+    }
+
+    function openFoldersModal() {
+      document.getElementById("folderCurrentCodeLabel").textContent = lessonCode || "غير محدد";
+      const currentMeta = allWorkshopsDirectory.find(w => w.code === lessonCode) || {};
+      document.getElementById("folderTopicInput").value =
+        (lessonData && lessonData.folderTopic) || currentMeta.folderTopic || "";
+      document.getElementById("folderTimeInput").value =
+        (lessonData && lessonData.folderTime) || currentMeta.folderTime || getDefaultMonthFolder();
+      document.getElementById("folderExactDateInput").value =
+        (lessonData && lessonData.workshopDate) || currentMeta.workshopDate || new Date().toISOString().split("T")[0];
+
+      populateFolderDatalists();
+      renderFoldersDirectory();
+      document.getElementById("foldersModal").style.display = "flex";
+      loadAllWorkshopsFromFirestore();
+    }
+
+    function closeFoldersModal() {
+      document.getElementById("foldersModal").style.display = "none";
+    }
+
+    async function saveCurrentWorkshopFolder() {
+      const topic = document.getElementById("folderTopicInput").value.trim() || "عام";
+      const timeLabel = document.getElementById("folderTimeInput").value.trim() || getDefaultMonthFolder();
+      const exactDate = document.getElementById("folderExactDateInput").value || "";
+      const title = (lessonData && lessonData.title) || `ورشة (${lessonCode})`;
+
+      updateHeaderFolderBadge(topic, timeLabel);
+
+      if (lessonCode) {
+        upsertLocalWorkshopDirectory({
+          code: lessonCode,
+          title,
+          folderTopic: topic,
+          folderTime: timeLabel,
+          workshopDate: exactDate
+        });
+      }
+
+      if (lessonDocRef) {
+        await lessonDocRef.update({
+          folderTopic: topic,
+          folderTime: timeLabel,
+          workshopDate: exactDate,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(() => {});
+      }
+
+      populateFolderDatalists();
+      renderFoldersDirectory();
+    }
+
+    function switchFolderGroupMode(mode) {
+      folderGroupMode = mode;
+      document.getElementById("viewByTopicBtn").classList.toggle("active", mode === "topic");
+      document.getElementById("viewByTimeBtn").classList.toggle("active", mode === "time");
+      renderFoldersDirectory();
+    }
+
+    function renderFoldersDirectory() {
+      const container = document.getElementById("foldersDirectoryList");
+      if (!container) return;
+
+      const query = (document.getElementById("folderSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = allWorkshopsDirectory.filter(w => {
+        if (!query) return true;
+        return (
+          (w.title || "").toLowerCase().includes(query) ||
+          (w.code || "").toLowerCase().includes(query) ||
+          (w.folderTopic || "").toLowerCase().includes(query) ||
+          (w.folderTime || "").toLowerCase().includes(query)
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="text-align:center; padding:18px; color:#94a3b8; border:1px dashed #334155; border-radius:9px; font-size:0.82rem;">لا توجد ورش مطابقة في المجلدات بعد.</div>`;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(item => {
+        const key = folderGroupMode === "topic"
+          ? (item.folderTopic || "غير مصنف")
+          : (item.folderTime || "غير محدد الوقت");
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
+      });
+
+      const icon = folderGroupMode === "topic" ? "📁" : "🗓️";
+      container.innerHTML = Object.entries(groups).map(([folderName, items]) => {
+        const rowsHtml = items.map(ws => {
+          const isCurrent = ws.code === lessonCode;
+          const subTag = folderGroupMode === "topic"
+            ? `🗓️ ${escapeHtml(ws.folderTime || "—")}${ws.workshopDate ? ` (${ws.workshopDate})` : ""}`
+            : `📚 ${escapeHtml(ws.folderTopic || "—")}`;
+          return `
+            <div class="folder-workshop-item" style="${isCurrent ? 'background:rgba(20,184,166,0.14);' : ''}">
+              <div>
+                <div style="font-weight:800; color:#f8fafc;">
+                  ${isCurrent ? "🟢 " : ""}${escapeHtml(ws.title || ws.code)}
+                  <span style="color:#5eead4; font-size:0.74rem;">(${escapeHtml(ws.code)})</span>
+                </div>
+                <div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">${subTag}</div>
+              </div>
+              ${isCurrent
+                ? `<span style="font-size:0.74rem; color:#4ade80; font-weight:800;">مفتوحة حالياً</span>`
+                : `<a href="?code=${encodeURIComponent(ws.code)}" class="btn btn-teal" style="text-decoration:none; padding:4px 9px; font-size:0.75rem;">فتح الورشة ↗️</a>`
+              }
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="folder-group-card">
+            <div class="folder-group-header">
+              <span>${icon} ${escapeHtml(folderName)}</span>
+              <span style="background:#0f172a; color:#cbd5e1; padding:2px 8px; border-radius:999px; font-size:0.74rem;">${items.length} ورشة</span>
+            </div>
+            <div>${rowsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderRoster();
+    renderLeaderboard();
+    initWorkshopLive();
+  </script>
+<!-- زر فتح نافذة إصدار الشهادات داخل صفحة التدريب -->
+<button id="openTrainingCertBtn" type="button" style="
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
+  background: #8c6d46;
+  color: #ffffff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+">
+  🎓 إصدار الشهادات
+</button>
+
+<!-- نافذة إعداد ومعاينة الشهادة -->
+<div id="trainingCertModal" style="
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  z-index: 10000;
+  overflow-y: auto;
+  padding: 20px;
+  direction: rtl;
+">
+  <div style="
+    max-width: 920px;
+    margin: auto;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  ">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px;">
+      <h2 style="margin: 0; font-size: 20px;">إصدار شهادة إتمام / حضور التدريب</h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <label for="tcTemplateUpload" style="
+          background: #0f766e;
+          color: #fff;
+          padding: 8px 14px;
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: bold;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+        ">
+          🖼️ رفع قالب
+        </label>
+        <input id="tcTemplateUpload" type="file" accept="image/*" style="display: none;">
+
+        <button id="resetCertTemplateBtn" type="button" style="
+          background: #f1f5f9;
+          color: #334155;
+          border: 1px solid #cbd5e1;
+          padding: 8px 12px;
+          border-radius: 8px;
+          font-size: 13px;
+          cursor: pointer;
+        ">
+          إعادة القالب الافتراضي
+        </button>
+
+        <button id="closeTrainingCertBtn" type="button" style="
+          background: #ef4444;
+          color: #fff;
+          border: none;
+          padding: 8px 12px;
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: bold;
+          cursor: pointer;
+        ">
+          إغلاق ✕
+        </button>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;">
+      <div>
+        <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">اسم المتدرب / المشارك</label>
+        <input id="tcNameInput" type="text" placeholder="مثال: أ. محمد حسين جمعة" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+      </div>
+
+      <div>
+        <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">عنوان التدريب / الورشة</label>
+        <input id="tcCourseInput" type="text" value="التعليم المتمايز والفروق الفردية" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+      </div>
+
+      <div>
+        <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">الجهة / المدرب</label>
+        <input id="tcIssuerInput" type="text" value="التدريب المهني وتطوير المهارات" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+      </div>
+
+      <div>
+        <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">التاريخ</label>
+        <input id="tcDateInput" type="date" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+      <label for="tcSignatureUpload" style="
+        background: #fef3c7;
+        color: #78350f;
+        border: 1px solid #f59e0b;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+      ">
+        ✍️ رفع التوقيع
+      </label>
+      <input id="tcSignatureUpload" type="file" accept="image/*" style="display: none;">
+
+      <button id="clearTcSignatureBtn" type="button" style="
+        background: #fff;
+        color: #64748b;
+        border: 1px solid #cbd5e1;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+      ">
+        إزالة التوقيع
+      </button>
+    </div>
+
+    <div id="tcPrintableSheet" style="
+      position: relative;
+      min-height: 520px;
+      border: 2px solid #d6c3a5;
+      border-radius: 12px;
+      background-color: #fbf8f3;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 46px 36px;
+      text-align: center;
+      overflow: hidden;
+      box-sizing: border-box;
+      margin-bottom: 18px;
+    ">
+      <div id="tcOverlayTint" style="
+        position: relative;
+        z-index: 2;
+        background: rgba(251, 248, 243, 0.84);
+        border: 1px solid rgba(180, 148, 102, 0.45);
+        border-radius: 10px;
+        padding: 32px 26px;
+      ">
+        <div style="font-size: 14px; color: #8c6d46; font-weight: bold; margin-bottom: 6px;">شهادة إتمام وحضور</div>
+        <h1 style="margin: 0 0 10px; font-size: 32px; color: #292524;">شهادة تقدير</h1>
+        <p style="margin: 0 0 18px; font-size: 15px; color: #57534e;">تُمنح هذه الشهادة بكل تقدير إلى:</p>
+
+        <div id="tcPreviewName" style="
+          font-size: 28px;
+          font-weight: bold;
+          color: #78350f;
+          border-bottom: 2px dashed #d6c3a5;
+          display: inline-block;
+          padding: 4px 26px 10px;
+          margin-bottom: 18px;
+        ">اسم المشارك</div>
+
+        <p style="margin: 0 auto 28px; max-width: 640px; line-height: 1.85; font-size: 16px; color: #44403c;">
+          تقديراً لحضوره ومشاركته الفاعلة وإتمامه متطلبات البرنامج التدريبي بعنوان:
+          <strong id="tcPreviewCourse" style="color: #1c1917;">التعليم المتمايز والفروق الفردية</strong>
+        </p>
+
+        <div style="
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          align-items: end;
+          border-top: 1px solid #e7e5e4;
+          padding-top: 18px;
+          font-size: 14px;
+          color: #57534e;
+        ">
+          <div style="text-align: right;">
+            <div>الجهة / المدرب:</div>
+            <strong id="tcPreviewIssuer" style="color: #1c1917;">التدريب المهني وتطوير المهارات</strong>
+          </div>
+
+          <div style="text-align: center;">
+            <div style="margin-bottom: 6px;">التوقيع:</div>
+            <img id="tcPreviewSignature" alt="التوقيع" style="
+              display: none;
+              max-height: 58px;
+              max-width: 150px;
+              object-fit: contain;
+              margin: 0 auto;
+            ">
+            <span id="tcSignaturePlaceholder" style="color: #a8a29e; font-size: 12px;">لم يُرفع توقيع</span>
+          </div>
+
+          <div style="text-align: left;">
+            <div>التاريخ:</div>
+            <strong id="tcPreviewDate" style="color: #1c1917;"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+      <button id="tcPrintBtn" type="button" style="
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+      ">
+        🖨️ طباعة / حفظ PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  @media print {
+    @page {
+      size: landscape;
+      margin: 10mm;
+    }
+
+    html,
+    body {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    body * {
+      visibility: hidden !important;
+    }
+
+    #tcPrintableSheet,
+    #tcPrintableSheet * {
+      visibility: visible !important;
+    }
+
+    #tcPrintableSheet {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const STORAGE_TEMPLATE_KEY = 'workshop_custom_cert_template_v1';
+    const STORAGE_SIGNATURE_KEY = 'workshop_custom_cert_signature_v1';
+
+    const openBtn = document.getElementById('openTrainingCertBtn');
+    const closeBtn = document.getElementById('closeTrainingCertBtn');
+    const modal = document.getElementById('trainingCertModal');
+
+    const templateInput = document.getElementById('tcTemplateUpload');
+    const resetTemplateBtn = document.getElementById('resetCertTemplateBtn');
+    const signatureInput = document.getElementById('tcSignatureUpload');
+    const clearSigBtn = document.getElementById('clearTcSignatureBtn');
+    const printBtn = document.getElementById('tcPrintBtn');
+
+    const nameInput = document.getElementById('tcNameInput');
+    const courseInput = document.getElementById('tcCourseInput');
+    const issuerInput = document.getElementById('tcIssuerInput');
+    const dateInput = document.getElementById('tcDateInput');
+
+    const sheet = document.getElementById('tcPrintableSheet');
+    const previewName = document.getElementById('tcPreviewName');
+    const previewCourse = document.getElementById('tcPreviewCourse');
+    const previewIssuer = document.getElementById('tcPreviewIssuer');
+    const previewDate = document.getElementById('tcPreviewDate');
+    const previewSig = document.getElementById('tcPreviewSignature');
+    const sigPlaceholder = document.getElementById('tcSignaturePlaceholder');
+
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.value = today;
+
+    function applyTemplate(dataUrl) {
+      if (dataUrl) {
+        sheet.style.backgroundImage = `url("${dataUrl}")`;
+      } else {
+        sheet.style.backgroundImage = 'none';
+      }
+    }
+
+    function applySignature(dataUrl) {
+      if (dataUrl) {
+        previewSig.src = dataUrl;
+        previewSig.style.display = 'block';
+        sigPlaceholder.style.display = 'none';
+      } else {
+        previewSig.removeAttribute('src');
+        previewSig.style.display = 'none';
+        sigPlaceholder.style.display = 'inline';
+      }
+    }
+
+    function syncFields() {
+      previewName.textContent = nameInput.value.trim() || 'اسم المشارك';
+      previewCourse.textContent = courseInput.value.trim() || 'عنوان التدريب';
+      previewIssuer.textContent = issuerInput.value.trim() || 'الجهة التدريبية';
+      previewDate.textContent = dateInput.value || today;
+    }
+
+    templateInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(STORAGE_TEMPLATE_KEY, reader.result);
+        } catch (err) {}
+        applyTemplate(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetTemplateBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_TEMPLATE_KEY);
+      } catch (err) {}
+      templateInput.value = '';
+      applyTemplate('');
+    });
+
+    signatureInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(STORAGE_SIGNATURE_KEY, reader.result);
+        } catch (err) {}
+        applySignature(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    clearSigBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_SIGNATURE_KEY);
+      } catch (err) {}
+      signatureInput.value = '';
+      applySignature('');
+    });
+
+    [nameInput, courseInput, issuerInput, dateInput].forEach((el) => {
+      el.addEventListener('input', syncFields);
+      el.addEventListener('change', syncFields);
+    });
+
+    openBtn.addEventListener('click', () => {
+      syncFields();
+      modal.style.display = 'block';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    printBtn.addEventListener('click', () => {
+      syncFields();
+      window.print();
+    });
+
+    try {
+      const savedTemplate = localStorage.getItem(STORAGE_TEMPLATE_KEY);
+      if (savedTemplate) applyTemplate(savedTemplate);
+      const savedSig = localStorage.getItem(STORAGE_SIGNATURE_KEY);
+      if (savedSig) applySignature(savedSig);
+    } catch (err) {}
+
+    syncFields();
+  })();
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("openTrainingCertBtn");
+    if (!btn) return;
+
+    const cleanBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(cleanBtn, btn);
+
+    cleanBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const modal = document.getElementById("trainingCertModal");
+      if (modal) modal.style.display = "none";
+
+      const currentCode = new URLSearchParams(window.location.search).get("code") || "";
+      const targetUrl = currentCode
+        ? `certificate.html?code=${encodeURIComponent(currentCode)}`
+        : "certificate.html";
+
+      window.location.href = targetUrl;
+    });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("openTrainingCertBtn");
+    if (!btn) return;
+
+    const cleanBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(cleanBtn, btn);
+
+    cleanBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const modal = document.getElementById("trainingCertModal");
+      if (modal) modal.style.display = "none";
+
+      const params = new URLSearchParams();
+      const currentCode = new URLSearchParams(window.location.search).get("code") || "";
+      if (currentCode) params.set("code", currentCode);
+
+      const workshopTitleEl =
+        document.getElementById("workshopTitle") ||
+        document.querySelector("[data-workshop-title]");
+      if (workshopTitleEl && workshopTitleEl.textContent.trim()) {
+        params.set("event", workshopTitleEl.textContent.trim());
+      }
+
+      const qs = params.toString();
+      window.location.href = qs ? `certificate.html?${qs}` : "certificate.html";
+    });
+  });
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const findTopThreeCertButton = () => {
+      const byId = document.getElementById("openTrainingCertBtn");
+      if (byId) return byId;
+
+      const candidates = Array.from(
+        document.querySelectorAll("button, a, [role='button'], [data-bs-target='#certificateModal'], [data-target='#certificateModal']")
+      );
+
+      return candidates.find((el) => {
+        const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+        const target = el.getAttribute("data-bs-target") || el.getAttribute("data-target") || el.getAttribute("onclick") || "";
+        return text.includes("شهادات الثلاثة الأوائل") || target.includes("certificateModal");
+      }) || null;
+    };
+
+    const btn = findTopThreeCertButton();
+    if (!btn) return;
+
+    const cleanBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(cleanBtn, btn);
+
+    cleanBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const modal = document.getElementById("certificateModal");
+      if (modal) {
+        modal.style.display = "none";
+        modal.classList.remove("show", "active", "open");
+      }
+
+      const params = new URLSearchParams();
+      const currentCode = new URLSearchParams(window.location.search).get("code") || "";
+      if (currentCode) params.set("code", currentCode);
+
+      const workshopTitleEl =
+        document.getElementById("workshopTitle") ||
+        document.querySelector("[data-workshop-title]") ||
+        document.querySelector("header h1, h1");
+      if (workshopTitleEl && workshopTitleEl.textContent.trim()) {
+        params.set("event", workshopTitleEl.textContent.trim());
+      }
+
+      const qs = params.toString();
+      window.location.href = qs ? `certificate.html?${qs}` : "certificate.html";
+    });
+  });
+</script>
+</body>
+</html>
