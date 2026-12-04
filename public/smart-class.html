@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإدارة الذكية للحصة التفاعلية</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: rgba(255, 255, 255, 0.1);
+      --primary: #38bdf8;
+      --accent: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .header h1 { margin: 0 0 8px; color: var(--primary); font-size: 1.6rem; }
+    .header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 16px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      animation: fadeIn 0.3s ease;
+    }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .phase-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .phase-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--primary); }
+    .phase-time {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .timer-box {
+      text-align: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 4px;
+      font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+    .quiz-item { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .quiz-option {
+      display: block;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .quiz-option:hover { border-color: var(--primary); }
+    .result-banner {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 الإدارة الذكية للحصة التفاعلية</h1>
+      <p>الانتقال من التلقين التقليدي إلى تصميم تجربة تعلم نشطة ومضبوطة زمنياً</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('lesson', this)">📘 المحتوى التفاعلي</button>
+      <button class="tab-btn" onclick="openTab('timer', this)">⏱️ مؤقت إدارة الحصة</button>
+      <button class="tab-btn" onclick="openTab('quiz', this)">✅ التقييم الذاتي</button>
+    </div>
+
+    <!-- القسم الأول: المحتوى -->
+    <div id="lesson" class="panel active">
+      <h2>التوزيع الزمني الذكي للحصة (45 دقيقة)</h2>
+      <p>تشير الدراسات التربوية إلى أن انتباه الطلاب يبلغ ذروته في الدقائق العشر الأولى؛ لذا يوزع التخطيط الذكي الحصة إلى أربع محطات متوازنة:</p>
+      
+      <div class="timeline-grid">
+        <div class="phase-card">
+          <span class="phase-time">5 دقائق</span>
+          <h3>1. التهيئة وجذب الانتباه</h3>
+          <p>طرح سؤال مثير للتفكير، لغز بصري، أو ربط الدرس بموقف حياتي مباشر لكسر الجمود.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-time">12 دقيقة</span>
+          <h3>2. العرض المركز والمفاهيم</h3>
+          <p>تقديم الفكرة الأساسية بوضوح مع أمثلة بصرية دون إطالة تفقد المتعلم تركيزه.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-time">20 دقيقة</span>
+          <h3>3. التعلم النشط والتطبيق</h3>
+          <p>أنشطة تعاونية، حل مشكلات، أو مهام تفاعلية يكون فيها الطالب هو المحور الأساسي.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-time">8 دقائق</span>
+          <h3>4. الغلق والتقويم الختامي</h3>
+          <p>تلخيص ما تم تعلمه عبر بطاقة خروج (Exit Ticket) أو سؤال تقويمي سريع لقياس الأثر.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- القسم الثاني: المؤقت التفاعلي -->
+    <div id="timer" class="panel">
+      <h2>⏱️ محاكي ضبط إيقاع الحصة</h2>
+      <p>اختر المرحلة التعليمية لتشغيل المؤقت المخصص لها أثناء تطبيق الدرس:</p>
+      <div class="timer-box">
+        <div>
+          <button class="btn btn-outline" onclick="setTimer(5, 'التهيئة وجذب الانتباه')">التهيئة (5 د)</button>
+          <button class="btn btn-outline" onclick="setTimer(12, 'العرض المركز')">العرض (12 د)</button>
+          <button class="btn btn-outline" onclick="setTimer(20, 'التعلم النشط والتطبيق')">التطبيق (20 د)</button>
+          <button class="btn btn-outline" onclick="setTimer(8, 'الغلق والتقويم')">الغلق (8 د)</button>
+        </div>
+        <div id="phaseLabel" style="margin-top: 12px; color: var(--primary); font-weight: bold;">المرحلة الحالية: التهيئة وجذب الانتباه</div>
+        <div class="timer-display" id="timerDisplay">05:00</div>
+        <div>
+          <button class="btn btn-accent" onclick="startTimer()">▶ بدء</button>
+          <button class="btn btn-outline" onclick="pauseTimer()">⏸ إيقاف مؤقت</button>
+          <button class="btn btn-outline" onclick="resetTimer()">🔄 إعادة ضبط</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- القسم الثالث: الاختبار القصير -->
+    <div id="quiz" class="panel">
+      <h2>✅ اختبر فهمك للوحدة</h2>
+      <div class="quiz-item">
+        <p><strong>1. متى يبلغ انتباه الطلاب ذروته خلال الحصة الدراسية؟</strong></p>
+        <label class="quiz-option"><input type="radio" name="q1" value="0"> في منتصف الحصة تماماً</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="1"> في الدقائق العشر الأولى من الحصة</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="0"> في الدقائق الخمس الأخيرة</label>
+      </div>
+
+      <div class="quiz-item">
+        <p><strong>2. ما النسبة الأكبر من زمن الحصة في الإدارة الذكية؟</strong></p>
+        <label class="quiz-option"><input type="radio" name="q2" value="0"> الشرح النظري المتواصل من المعلم</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="1"> التعلم النشط والتطبيق العملي للطلاب</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="0"> تسجيل الحضور والانصراف</label>
+      </div>
+
+      <button class="btn btn-primary" onclick="checkQuiz()">عرض النتيجة</button>
+      <div id="quizResult" class="result-banner"></div>
+    </div>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    let defaultSeconds = 300;
+    let remainingSeconds = 300;
+    let timerInterval = null;
+
+    function updateDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function setTimer(minutes, label) {
+      pauseTimer();
+      defaultSeconds = minutes * 60;
+      remainingSeconds = defaultSeconds;
+      document.getElementById('phaseLabel').textContent = `المرحلة الحالية: ${label}`;
+      updateDisplay();
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateDisplay();
+        } else {
+          pauseTimer();
+          alert("⏰ انتهى الوقت المخصص لهذه المرحلة!");
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = defaultSeconds;
+      updateDisplay();
+    }
+
+    function checkQuiz() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const res = document.getElementById('quizResult');
+      if (!q1 || !q2) {
+        res.style.display = 'block';
+        res.style.background = 'rgba(239, 68, 68, 0.2)';
+        res.style.color = '#fca5a5';
+        res.textContent = '⚠️ يرجى الإجابة على جميع الأسئلة أولاً.';
+        return;
+      }
+      const score = Number(q1.value) + Number(q2.value);
+      res.style.display = 'block';
+      if (score === 2) {
+        res.style.background = 'rgba(16, 185, 129, 0.2)';
+        res.style.color = '#6ee7b7';
+        res.textContent = '🎉 أحسنت! إجاباتك صحيحة بالكامل (2/2).';
+      } else {
+        res.style.background = 'rgba(245, 158, 11, 0.2)';
+        res.style.color = '#fcd34d';
+        res.textContent = `📊 نتيجتك: ${score} من 2 — راجع التوزيع الزمني وحاول مرة أخرى.`;
+      }
+    }
+  </script>
+</body>
+</html>

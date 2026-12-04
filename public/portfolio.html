@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السيرة الذاتية وملف الإنجاز المهني — الأستاذ محمد حسين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --bg: #090e1a;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --gold: #d97706;
+      --gold-light: #fbbf24;
+      --emerald: #059669;
+      --emerald-light: #34d399;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(251, 191, 36, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #172540 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 70px;
+    }
+    .cv-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* ترويسة السيرة الذاتية الفاخرة */
+    .cv-header {
+      background: linear-gradient(135deg, #0f172a 0%, #17253b 60%, #0d2b2a 100%);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .cv-header::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold-light), var(--emerald-light), var(--gold-light));
+    }
+    .header-main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .monogram {
+      width: 82px; height: 82px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: #090e1a;
+      font-size: 28px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+      flex-shrink: 0;
+    }
+    .cv-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-light);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.3px; }
+    .role-title { margin: 4px 0 8px; color: #e2e8f0; font-size: 15px; font-weight: 600; }
+    .meta-pills {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .meta-pills span {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 12px; border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-actions {
+      display: flex; flex-direction: column; gap: 10px; min-width: 190px;
+    }
+    .btn-print {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090e1a; border: none; border-radius: 12px;
+      padding: 12px 18px; font-family: inherit; font-size: 14px; font-weight: 800;
+      cursor: pointer; text-align: center;
+      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
+    }
+    .btn-platform {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px; padding: 9px 16px;
+      text-decoration: none; font-size: 13px; font-weight: 700; text-align: center;
+    }
+
+    /* الملخص المهني والإحصائيات */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      padding-top: 20px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .summary-strip { grid-template-columns: 1fr; }
+    }
+    .bio-box h2 {
+      margin: 0 0 6px; font-size: 15px; color: var(--gold-light);
+    }
+    .bio-box p {
+      margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.75;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .kpi {
+      background: rgba(9, 14, 26, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px; padding: 12px; text-align: center;
+    }
+    .kpi strong { display: block; font-size: 22px; font-weight: 900; color: var(--gold-light); }
+    .kpi span { font-size: 11.5px; color: var(--muted); }
+
+    /* شريط الفلاتر وطريقة العرض */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      background: var(--surface-2); color: #cbd5e1;
+      border: 1px solid transparent; border-radius: 999px;
+      padding: 6px 14px; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: 0.2s;
+    }
+    .pill.active {
+      background: var(--emerald); color: #042f2e; font-weight: 800;
+    }
+    .search-box {
+      background: #090e1a; color: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px; padding: 8px 14px;
+      font-family: inherit; font-size: 13px; min-width: 230px;
+    }
+
+    /* أقسام السيرة الذاتية */
+    .cv-section { margin-bottom: 34px; }
+    .section-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid rgba(251, 191, 36, 0.25);
+      padding-bottom: 8px; margin-bottom: 18px;
+    }
+    .section-heading h3 {
+      margin: 0; font-size: 19px; font-weight: 800; color: var(--gold-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-count {
+      background: rgba(251, 191, 36, 0.15); color: var(--gold-light);
+      padding: 2px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+
+    /* بطاقات الشواهد مع المعاينة المباشرة */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .evidence-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 195px;
+      background: #090e1a;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .preview-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+    .preview-frame img:hover { transform: scale(1.03); }
+    .preview-frame iframe {
+      width: 100%; height: 100%; border: none; background: #fff;
+    }
+    .doc-placeholder {
+      text-align: center; padding: 16px; color: var(--muted);
+    }
+    .doc-placeholder .icon { font-size: 38px; display: block; margin-bottom: 6px; }
+    .preview-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(9, 14, 26, 0.82); color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+    .card-body {
+      padding: 16px 18px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .card-top-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 8px; font-size: 11.5px;
+    }
+    .cat-pill {
+      color: var(--emerald-light); font-weight: 700;
+    }
+    .date-pill { color: var(--muted); }
+    .card-title {
+      margin: 0 0 6px; font-size: 16.5px; font-weight: 800; color: #fff; line-height: 1.45;
+    }
+    .card-desc {
+      margin: 0 0 14px; font-size: 13px; color: #cbd5e1; line-height: 1.65; flex: 1;
+    }
+    .card-footer {
+      display: flex; gap: 8px; padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .btn-sm {
+      flex: 1; text-align: center; text-decoration: none;
+      padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+    }
+    .btn-open { background: var(--surface-2); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .btn-save { background: rgba(16, 185, 129, 0.18); color: var(--emerald-light); border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    /* نافذة تكبير الصورة عند النقر */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0, 0, 0, 0.88); align-items: center; justify-content: center;
+      padding: 20px; cursor: zoom-out;
+    }
+    .lightbox img { max-width: 95%; max-height: 92vh; border-radius: 12px; box-shadow: 0 12px 40px #000; }
+
+    /* تنسيق الطباعة الاحترافي كوثيقة سيرة ذاتية رسمية A4 */
+    @media print {
+      @page { size: A4 portrait; margin: 14mm 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        font-size: 11pt;
+      }
+      .header-actions, .controls-bar, .card-footer, .preview-badge, .lightbox {
+        display: none !important;
+      }
+      .cv-header {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 2px solid #0f172a !important;
+        box-shadow: none !important;
+        padding: 18px !important;
+        margin-bottom: 16px !important;
+        border-radius: 10px !important;
+      }
+      .cv-header::before { display: none; }
+      .monogram {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        width: 60px; height: 60px; font-size: 20px;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .cv-tag {
+        background: #e2e8f0 !important; color: #0f172a !important; border: 1px solid #94a3b8 !important;
+      }
+      h1, .role-title, .bio-box h2, .bio-box p { color: #0f172a !important; }
+      .meta-pills span {
+        background: #ffffff !important; color: #334155 !important; border: 1px solid #cbd5e1 !important;
+      }
+      .kpi {
+        background: #ffffff !important; border: 1px solid #94a3b8 !important; padding: 8px !important;
+      }
+      .kpi strong { color: #0f172a !important; font-size: 16pt !important; }
+      .kpi span { color: #475569 !important; }
+      .section-heading {
+        border-bottom: 2px solid #0f172a !important;
+        margin-top: 14px !important;
+        break-after: avoid; page-break-after: avoid;
+      }
+      .section-heading h3 { color: #0f172a !important; font-size: 14pt !important; }
+      .section-count {
+        background: #e2e8f0 !important; color: #0f172a !important;
+      }
+      .evidence-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+      }
+      .evidence-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+      }
+      .preview-frame {
+        height: 140px !important;
+        background: #f1f5f9 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+      }
+      .preview-frame iframe { display: none !important; }
+      .card-title { color: #0f172a !important; font-size: 11.5pt !important; }
+      .card-desc { color: #334155 !important; font-size: 9.5pt !important; margin-bottom: 4px !important; }
+      .cat-pill, .date-pill { color: #475569 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-wrapper">
+    <!-- ترويسة السيرة الذاتية -->
+    <header class="cv-header">
+      <div class="header-main">
+        <div class="identity">
+          <div class="monogram">م ح</div>
+          <div>
+            <span class="cv-tag">السيرة الذاتية وملف الإنجاز المهني الموثق</span>
+            <h1>الأستاذ محمد حسين</h1>
+            <div class="role-title">معلم الدراسات الاجتماعية (الجغرافيا والتاريخ)</div>
+            <div class="meta-pills">
+              <span>🎓 التخصص: الدراسات الاجتماعية</span>
+              <span>💻 التحول الرقمي والتعلم النشط</span>
+              <span>📋 ملف شواهد الأداء الوظيفي</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ السيرة PDF</button>
+          <a href="index.html" class="btn-platform">الانتقال للمنصة التعليمية ↗</a>
+        </div>
+      </div>
+
+      <div class="summary-strip">
+        <div class="bio-box">
+          <h2>الملخص المهني</h2>
+          <p>
+            معلم متخصص في تدريس الجغرافيا والتاريخ، مهتم بتوظيف التقنية الحديثة واستراتيجيات التعلم النشط والتقويم الإلكتروني في رفع نواتج التعلم، وتنفيذ المبادرات التربوية وبرامج التطوير المهني المستمر.
+          </p>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><strong id="stTotal">0</strong><span>إجمالي الشواهد الموثقة</span></div>
+          <div class="kpi"><strong id="stTeach" style="color:#34d399;">0</strong><span>التدريس والتعلم النشط</span></div>
+          <div class="kpi"><strong id="stPd" style="color:#38bdf8;">0</strong><span>التطوير المهني والورش</span></div>
+          <div class="kpi"><strong id="stHonor" style="color:#c084fc;">0</strong><span>المبادرات وشهادات الشكر</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- شريط التصفية والبحث (يختفي تلقائياً عند الطباعة) -->
+    <div class="controls-bar">
+      <div class="pills" id="filterBar">
+        <button class="pill active" data-cat="all">عرض السيرة الكاملة (مقسمة)</button>
+        <button class="pill" data-cat="التخطيط">التخطيط والتدريس</button>
+        <button class="pill" data-cat="التعلم">التعلم النشط والتقنية</button>
+        <button class="pill" data-cat="التقويم">التقويم والاختبارات</button>
+        <button class="pill" data-cat="التطوير">التطوير المهني</button>
+        <button class="pill" data-cat="المبادرات">المبادرات</button>
+        <button class="pill" data-cat="الشكر">شهادات الشكر</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="🔍 ابحث في الشواهد..." />
+    </div>
+
+    <!-- حاوية عرض السيرة الذاتية والشواهد -->
+    <main id="cvSectionsContainer">
+      <p style="color:#94a3b8; text-align:center;">جاري تحميل الشواهد والمنجزات الموثقة...</p>
+    </main>
+  </div>
+
+  <!-- عارض تكبير الصور -->
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <img id="lightboxImg" src="" alt="معاينة الشاهد" />
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLK70DCABDbdqKgYbGYVmhOtYylT6BNF8",
+      authDomain: "mohamed-hussein-learning.firebaseapp.com",
+      projectId: "mohamed-hussein-learning",
+      storageBucket: "mohamed-hussein-learning.firebasestorage.app",
+      messagingSenderId: "572338533432",
+      appId: "1:572338533432:web:d5711be2e71f344905a2cd"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    let allItems = [];
+    let activeCat = "all";
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").style.display = "flex";
+    }
+
+    // بناء معاينة بصرية مباشرة للشاهد داخل البطاقة دون الحاجة للضغط على الرابط
+    function buildPreviewHTML(item) {
+      const url = (item.url || "").trim();
+      if (!url) {
+        return `<div class="doc-placeholder"><span class="icon">📄</span><span>شاهد موثق نصياً</span></div>`;
+      }
+
+      const lower = url.toLowerCase();
+
+      // 1. روابط الصور المباشرة
+      if (/\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(lower)) {
+        return `
+          <span class="preview-badge">🖼️ صورة موثقة</span>
+          <img src="${esc(url)}" alt="${esc(item.title)}" loading="lazy" onclick="openLightbox('${esc(url)}')" />
+        `;
+      }
+
+      // 2. روابط Google Drive (تحويلها لمعاينة بصرية مصغرة وصورة مصغرة عند الطباعة)
+      const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        const fileId = driveMatch[1];
+        const thumbUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+        return `
+          <span class="preview-badge">📎 معاينة المستند</span>
+          <img src="${thumbUrl}" alt="${esc(item.title)}" loading="lazy" onclick="openLightbox('${thumbUrl}')"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="doc-placeholder" style="display:none;"><span class="icon">📑</span><span>مستند Google Drive</span></div>
+        `;
+      }
+
+      // 3. روابط YouTube
+      const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        const ytThumb = `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`;
+        return `
+          <span class="preview-badge">🎬 مقطع فيديو</span>
+          <img src="${ytThumb}" alt="${esc(item.title)}" loading="lazy" onclick="window.open('${esc(url)}','_blank')" />
+        `;
+      }
+
+      // 4. ملفات PDF المباشرة
+      if (/\.pdf(\?|$)/i.test(lower)) {
+        return `
+          <span class="preview-badge">📕 ملف PDF</span>
+          <iframe src="${esc(url)}#toolbar=0&navpanes=0&scrollbar=0" loading="lazy"></iframe>
+          <div class="doc-placeholder"><span class="icon">📕</span><span>وثيقة PDF مرفقة</span></div>
+        `;
+      }
+
+      // 5. أي رابط خارجي آخر
+      return `
+        <span class="preview-badge">🔗 رابط إلكتروني</span>
+        <div class="doc-placeholder"><span class="icon">🌐</span><span>شاهد تفاعلي عبر الإنترنت</span></div>
+      `;
+    }
+
+    function renderCard(item) {
+      return `
+        <article class="evidence-card">
+          <div class="preview-frame">
+            ${buildPreviewHTML(item)}
+          </div>
+          <div class="card-body">
+            <div class="card-top-row">
+              <span class="cat-pill">${esc(item.category || "شاهد مهني")}</span>
+              <span class="date-pill">${item.dateLabel ? "📅 " + esc(item.dateLabel) : ""}</span>
+            </div>
+            <h4 class="card-title">${esc(item.title)}</h4>
+            <p class="card-desc">${esc(item.desc || "")}</p>
+            ${item.url ? `
+              <div class="card-footer">
+                <a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn-sm btn-open">👁️ فتح بالحجم الكامل</a>
+                <a href="${esc(item.url)}" download target="_blank" rel="noopener" class="btn-sm btn-save">⬇️ تحميل</a>
+              </div>
+            ` : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCV() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("cvSectionsContainer");
+
+      const filtered = allItems.filter(item => {
+        const matchCat = activeCat === "all" || (item.category || "").includes(activeCat);
+        const matchQ = !q || (item.title || "").toLowerCase().includes(q) || (item.desc || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:#94a3b8; text-align:center;">لا توجد شواهد مطابقة للبحث الحالي.</p>`;
+        return;
+      }
+
+      // عند اختيار "عرض السيرة الكاملة": تقسيم الشواهد إلى محاور احترافية منظمة
+      if (activeCat === "all" && !q) {
+        const groups = [
+          { title: "أولاً: التخطيط والتدريس واستراتيجيات التعلم", icon: "📘", test: c => /التخطيط|التدريس|التعلم|التقويم/.test(c) },
+          { title: "ثانياً: التطوير المهني والورش التدريبية", icon: "🎓", test: c => /التطوير|الورش/.test(c) },
+          { title: "ثالثاً: المبادرات التربوية وشهادات الشكر والتقدير", icon: "🏅", test: c => /المبادرات|الشكر/.test(c) }
+        ];
+
+        let html = "";
+        const usedIds = new Set();
+
+        groups.forEach(g => {
+          const groupItems = filtered.filter(i => g.test(i.category || ""));
+          groupItems.forEach(i => usedIds.add(i.id));
+          if (groupItems.length) {
+            html += `
+              <section class="cv-section">
+                <div class="section-heading">
+                  <h3>${g.icon} ${g.title}</h3>
+                  <span class="section-count">${groupItems.length} شواهد</span>
+                </div>
+                <div class="evidence-grid">
+                  ${groupItems.map(renderCard).join("")}
+                </div>
+              </section>
+            `;
+          }
+        });
+
+        const remaining = filtered.filter(i => !usedIds.has(i.id));
+        if (remaining.length) {
+          html += `
+            <section class="cv-section">
+              <div class="section-heading">
+                <h3>📂 شواهد ومنجزات إضافية</h3>
+                <span class="section-count">${remaining.length}</span>
+              </div>
+              <div class="evidence-grid">
+                ${remaining.map(renderCard).join("")}
+              </div>
+            </section>
+          `;
+        }
+
+        container.innerHTML = html;
+      } else {
+        container.innerHTML = `
+          <section class="cv-section">
+            <div class="evidence-grid">
+              ${filtered.map(renderCard).join("")}
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderCV();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCV);
+
+    db.collection("portfolioItems").orderBy("createdAt", "desc").onSnapshot(snap => {
+      allItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById("stTotal").textContent = allItems.length;
+      document.getElementById("stTeach").textContent = allItems.filter(i => /التخطيط|التدريس|التعلم|التقويم/.test(i.category || "")).length;
+      document.getElementById("stPd").textContent = allItems.filter(i => /التطوير|الورش/.test(i.category || "")).length;
+      document.getElementById("stHonor").textContent = allItems.filter(i => /المبادرات|الشكر/.test(i.category || "")).length;
+      renderCV();
+    }, err => {
+      document.getElementById("cvSectionsContainer").innerHTML = `<p style="color:#f87171;">تعذر تحميل البيانات: ${esc(err.message)}</p>`;
+    });
+  </script>
+</body>
+</html>
